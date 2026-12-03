@@ -23,6 +23,18 @@ public class Modern {
         return false;
     }
 
+    /** ¿Están dados estos permisos? Antes de Android 6 se dan al instalar: siempre true. */
+    public static boolean hasPermissions(Activity a, String... perms) {
+        if (android.os.Build.VERSION.SDK_INT < 23) return true;
+        for (String p : perms) if (a.checkSelfPermission(p) != PackageManager.PERMISSION_GRANTED) return false;
+        return true;
+    }
+
+    public static void requestPermissions(Activity a, int req, String... perms) {
+        if (android.os.Build.VERSION.SDK_INT < 23) return;
+        a.requestPermissions(perms, req);
+    }
+
     /** Android 8+: permiso por app para instalar APKs. */
     public static boolean canInstall(Activity a) {
         if (android.os.Build.VERSION.SDK_INT < 26) return true;
@@ -32,6 +44,15 @@ public class Modern {
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         } catch (Throwable ignored) { }
         return false;
+    }
+
+    /** Android 7+: el permiso está dado pero el sistema no conectó el lector (pasa en algunas pantallas): pedirlo otra vez. */
+    public static void rebindListener(Context c) {
+        if (android.os.Build.VERSION.SDK_INT < 24) return;
+        try {
+            android.service.notification.NotificationListenerService.requestRebind(
+                new android.content.ComponentName(c, MediaListener.class));
+        } catch (Throwable ignored) { }
     }
 
     public static boolean notificationAccess(Context c) {
@@ -46,5 +67,34 @@ public class Modern {
         if (rm == null || !rm.isRoleAvailable(android.app.role.RoleManager.ROLE_HOME)) return false;
         a.startActivityForResult(rm.createRequestRoleIntent(android.app.role.RoleManager.ROLE_HOME), req);
         return true;
+    }
+
+    /** 2.31: nombre del producto USB (Android 5+), para mostrar el cable del escáner. */
+    static String usbProductName(android.hardware.usb.UsbDevice d) {
+        return d.getProductName();
+    }
+
+    /** 2.35: la miniatura que Android ya tiene hecha de un video (Android 10+, API 29). */
+    static android.graphics.Bitmap videoThumb(android.content.Context c, long id, int w, int h) throws java.io.IOException {
+        return c.getContentResolver().loadThumbnail(android.content.ContentUris.withAppendedId(
+                android.provider.MediaStore.Video.Media.EXTERNAL_CONTENT_URI, id), new android.util.Size(w, h), null);
+    }
+
+    /** 2.35: cuadro de un video ya achicado (Android 8.1+, API 27): no arma la imagen a tamaño completo en memoria. */
+    static android.graphics.Bitmap scaledFrame(android.media.MediaMetadataRetriever r, long us, int w, int h) {
+        return r.getScaledFrameAtTime(us, android.media.MediaMetadataRetriever.OPTION_CLOSEST_SYNC, w, h);
+    }
+
+    /** 2.35 r5: tamaño máximo que declara un decodificador de video (Android 5+, API 21), p. ej. «≤1920×1088». */
+    static String videoMax(android.media.MediaCodecInfo.CodecCapabilities c) {
+        android.media.MediaCodecInfo.VideoCapabilities v = c.getVideoCapabilities();
+        if (v == null) return "";
+        return "≤" + v.getSupportedWidths().getUpper() + "×" + v.getSupportedHeights().getUpper();
+    }
+
+    /** 2.35 r5: ¿el decodificador declara que puede con ese tamaño? (Android 5+, API 21) */
+    static boolean videoSizeOk(android.media.MediaCodecInfo.CodecCapabilities c, int w, int h) {
+        android.media.MediaCodecInfo.VideoCapabilities v = c.getVideoCapabilities();
+        return v == null || w <= 0 || h <= 0 || v.isSizeSupported(w, h);
     }
 }

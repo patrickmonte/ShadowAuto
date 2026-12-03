@@ -934,3 +934,1100 @@ Gris suave	柔和灰
 Ámbar	琥珀色
 Ver ahora	立即预览
 Toca la pantalla para volver	点按屏幕返回
+# 2.23: navegación en el mapa de StradaOS (código base de nothanks91, PR #31/#35)
+Ir a…	前往…
+Recalculando…	正在重新规划…
+Llegaste a tu destino	您已到达目的地
+Activa el mapa en vivo en Ajustes → Mapa y clima	请在 设置 → 地图和天气 中开启实时地图
+Escribe una dirección o lugar	输入地址或地点
+RECIENTES	最近
+¿A dónde vamos?	去哪里？
+Buscar	搜索
+Detener	停止
+Buscando…	正在搜索…
+No se pudo buscar	搜索失败
+No se encontraron resultados	未找到结果
+Resultados	结果
+Esperando señal GPS para calcular la ruta	正在等待 GPS 信号以计算路线
+Calculando ruta…	正在计算路线…
+No se pudo calcular la ruta	无法计算路线
+Cambiar destino	更改目的地
+Silenciar voz de guía	关闭语音导航
+Activar voz de guía	开启语音导航
+Vista Norte arriba	北向朝上
+Vista en dirección de marcha	车头朝上
+Abrir en otra app	在其他应用中打开
+Detener navegación	停止导航
+Navegación en el mapa	地图导航
+Voz activada	语音已开启
+Voz silenciada	语音已静音
+En el mapa de StradaOS	在 StradaOS 地图中
+Se abre con el botón del mapa (Waze, Maps, OsmAnd… o integrada en el mapa)	通过地图按钮打开（Waze、Maps、OsmAnd… 或地图内置导航）
+Voz de navegación	导航语音
+Indicaciones paso a paso habladas durante el recorrido	行程中逐步语音提示
+★  En el mapa de StradaOS (integrada)	★  在 StradaOS 地图中（内置）
+Guardado: Navegación en el mapa	已保存：地图导航
+Coordenadas	坐标
+No se encontró ruta	未找到路线
+Ruta recalculada	路线已重新规划
+Sal por {}	从 {} 出发
+Inicia el recorrido	开始行程
+En la rotonda, salida {} hacia {}	在环岛从第 {} 出口驶向 {}
+En la rotonda, toma la salida {}	在环岛从第 {} 出口驶出
+En la rotonda, sigue hacia {}	在环岛继续驶向 {}
+En la rotonda, toma la salida	在环岛驶出
+Haz un giro en U en {}	在 {} 掉头
+Haz un giro en U	掉头
+Gira levemente a la derecha en {}	稍向右转进入 {}
+Gira levemente a la derecha	稍向右转
+Gira a la derecha en {}	右转进入 {}
+Gira a la derecha	右转
+Gira fuerte a la derecha en {}	向右急转进入 {}
+Gira fuerte a la derecha	向右急转
+Gira levemente a la izquierda en {}	稍向左转进入 {}
+Gira levemente a la izquierda	稍向左转
+Gira a la izquierda en {}	左转进入 {}
+Gira a la izquierda	左转
+Gira fuerte a la izquierda en {}	向左急转进入 {}
+Gira fuerte a la izquierda	向左急转
+Incorpórate a {}	汇入 {}
+Toma el desvío	驶入匝道
+Continúa por {}	沿 {} 继续行驶
+Sigue recto	直行
+En {}	{}后
+Sin conexión · vuelve a la ruta	离线 · 请返回路线
+Casa	家
+Trabajo	公司
+Toca para guardar GPS	点按以保存当前 GPS
+Ir ahora	立即前往
+Actualizar con GPS actual	用当前 GPS 更新
+Eliminado	已删除
+Esperando señal GPS para guardar ubicación	正在等待 GPS 信号以保存位置
+Guardado en Casa	已保存为家
+Guardado en Trabajo	已保存为公司
+Gasolina	加油
+Salud	医疗
+Parqueo	停车
+Comida	餐饮
+FAVORITOS	收藏
+Quitar de favoritos	从收藏中移除
+Añadir a favoritos	添加到收藏
+Guardar como Casa	保存为家
+Guardar como Trabajo	保存为公司
+Añadido a favoritos	已添加到收藏
+Quitado de favoritos	已从收藏中移除
+Ruta aproximada (mapa local sin conexión)	大致路线（本地离线地图）
+Ruta guardada (sin conexión)	已保存的路线（离线）
+Recalcular ruta	重新计算路线
+ruta guardada	已保存的路线
+sin conexión · aproximada	离线 · 大致
+aproximada	大致
+Para rutas largas o sin mapa local hace falta internet	长途路线或没有本地地图时需要联网
+Mapa local	本地地图
+Pueblo	城镇
+Barrio	街区
+Calle	街道
+Estación de servicio	加油站
+Hospital	医院
+Clínica	诊所
+Farmacia	药店
+Parqueadero	停车场
+Restaurante	餐厅
+Cafetería	咖啡馆
+Supermercado	超市
+Hotel	酒店
+Aeropuerto	机场
+Estación	车站
+Lugar	地点
+con tráfico	含路况
+Tráfico en vivo activado	已开启实时路况
+Tráfico en vivo	实时路况
+Muestra congestión en el mapa y evita trancones (usa clave gratis de TomTom)	在地图上显示拥堵并避开堵车（使用免费的 TomTom 密钥）
+Clave gratis de TomTom	免费 TomTom 密钥
+Para capas de tráfico y rutas con tráfico (regístrate gratis en developer.tomtom.com)	用于路况图层和路况路线（在 developer.tomtom.com 免费注册）
+Clave API gratis de TomTom	免费 TomTom API 密钥
+Capa de tráfico propia (avanzado)	自定义路况图层（高级）
+URL transparente de tráfico con {z}/{x}/{y}	带 {z}/{x}/{y} 的透明路况网址
+URL capa de tráfico {z}/{x}/{y} (vacío = automático)	路况图层网址 {z}/{x}/{y}（留空 = 自动）
+Servidor de rutas OSRM (avanzado)	OSRM 路线服务器（高级）
+URL propia compatible con OSRM (vacío = automático)	兼容 OSRM 的自定义网址（留空 = 自动）
+URL servidor OSRM (vacío = automático)	OSRM 服务器网址（留空 = 自动）
+Compatibilidad TLS en rutas	路线 TLS 兼容
+Para radios antiguas donde falle el HTTPS de rutas o búsqueda	适用于路线或搜索 HTTPS 失败的旧车机
+Mostrando hora de llegada	显示到达时间
+Mostrando tiempo restante	显示剩余时间
+Ir a Casa	回家
+Ir a Trabajo	去公司
+Configura «{}» primero en Navegación	请先在导航中设置“{}”
+PARADAS	途经点
+Limpiar	清除
+Modo parada activo: elige una parada	途经点模式已开启：请选择途经点
+Buscar parada intermedia	搜索途经点
+Añadir parada en ruta	在路线上添加途经点
+Elegir destino final	选择最终目的地
+Añadir como parada	添加为途经点
+Parada añadida	已添加途经点
+Elegir parada	选择途经点
+Elegir ruta	选择路线
+Ruta	路线
+Más rápida	最快
+Mostrar tiempo restante	显示剩余时间
+Mostrar hora de llegada	显示到达时间
+Evitar peajes	避开收费路段
+Intenta evitar vías de peaje al calcular la ruta	计算路线时尽量避开收费道路
+Evitar autopistas	避开高速公路
+Intenta evitar autopistas o vías rápidas	尽量避开高速公路和快速路
+Rutas alternativas	备选路线
+Muestra 2 o 3 opciones de ruta antes de iniciar	出发前显示 2 到 3 条路线
+Muestra la hora estimada en lugar del tiempo restante	显示预计到达时间而非剩余时间
+En 500 metros	500 米后
+En 150 metros	150 米后
+En 500 pies	500 英尺后
+En un cuarto de milla	四分之一英里后
+Parada intermedia	途经点
+# 2.24: Personalización (temas)
+Personalización	个性化
+Cambia el aspecto de la pantalla de inicio con un toque. Puedes seguir ajustando cada detalle en las demás secciones.	轻点一下即可更改主屏幕的外观。你仍可在其他部分调整每个细节。
+Temas gratis	免费主题
+Temas premium	高级主题
+Próximamente	即将推出
+Temas exclusivos para quienes apoyan StradaOS con una donación. Todas las funciones siguen siendo gratis.	为通过捐赠支持 StradaOS 的用户提供的专属主题。所有功能仍然免费。
+En uso	使用中
+Tema aplicado:	已应用主题：
+Clásico	经典
+Música a la izquierda	音乐在左侧
+Mapa amplio	宽地图
+Minimalista	极简
+Vehículo a la izquierda, mapa en el centro y música a la derecha	车辆在左、地图居中、音乐在右
+Mapa arriba; debajo, vehículo a la izquierda y música a la derecha	地图在上；下方车辆在左、音乐在右
+Música a la izquierda, mapa en el centro y vehículo a la derecha	音乐在左、地图居中、车辆在右
+Mapa arriba; debajo, música a la izquierda y vehículo a la derecha	地图在上；下方音乐在左、车辆在右
+Sin tarjeta del vehículo: mapa más ancho, velocímetro abajo a la izquierda y música a la derecha	不显示车辆卡片：地图更宽，车速表在左下角，音乐在右
+Sin tarjeta del vehículo: mapa más alto con el velocímetro abajo a la izquierda y la música a lo ancho	不显示车辆卡片：地图更高，车速表在左下角，音乐占满宽度
+Música a la izquierda, velocímetro abajo a la derecha, panel de conexión plegado y barra compacta	音乐在左，车速表在右下角，连接面板收起，紧凑栏
+Mapa casi completo: velocímetro abajo a la derecha, panel de conexión plegado, música a lo ancho y barra compacta	几乎全屏地图：车速表在右下角，连接面板收起，音乐占满宽度，紧凑栏
+Cada tema se adapta solo a la orientación de la pantalla.	每个主题都会自动适应屏幕方向。
+Tema premium	高级主题
+Aurora en uso	Aurora 使用中
+El tema arma la pantalla de inicio. Las tarjetas, la barra y el velocímetro de aquí se usan otra vez al quitarlo en Personalización.	该主题会排布主屏幕。移除它（在个性化中）后，这里的卡片、栏和车速表会重新生效。
+Tema premium quitado	已移除高级主题
+Premium	高级
+Fondo con un arco de color difuminado y granulado, tarjetas translúcidas, la hora en grande con música, vehículo y clima arriba, el mapa a lo ancho y una barra tipo píldora. El botón «Solo mapa» agranda el mapa.	柔和带颗粒的彩色弧形背景、半透明卡片、大号时钟，顶部有音乐、车辆和天气，全宽地图和胶囊形栏。「仅地图」按钮可放大地图。
+Sigue el modo claro u oscuro de Apariencia.	跟随外观中的浅色或深色模式。
+Quitar el tema premium	移除高级主题
+Aplicar	应用
+Versión de prueba: se puede aplicar sin código.	测试版：无需代码即可应用。
+Disponible pronto con una donación. Todas las funciones siguen siendo gratis.	即将通过捐赠提供。所有功能仍然免费。
+Cobalto	钴蓝
+Azul noche en tres columnas: el mapa se difumina hasta el reproductor de carátula redonda, y tu vehículo muestra el velocímetro arriba, su foto en el medio y el mantenimiento abajo. La temperatura va sobre el mapa.	三栏夜蓝风格：地图渐隐到圆形封面的播放器，车辆卡片上方是车速表、中间是车辆照片、下方是保养。温度显示在地图上方。
+Gratis	免费
+Gratis para todos. Los próximos temas premium se desbloquearán con una donación.	对所有人免费。之后的高级主题将通过捐赠解锁。
+Radar	测速摄像头
++ Añadir parada intermedia	+ 添加途经点
+incidente	事件
+incidentes	事件
+incidente en la ruta	路线上的事件
+incidentes en la ruta	路线上的事件
+Incidentes en la ruta	路线事件
+Consulta cierres o accidentes una sola vez al calcular ruta (TomTom)	计算路线时查询一次封路或事故（TomTom）
+Límite y alerta de velocidad	限速与提醒
+Muestra la señal de límite en el mapa y avisa al excederlo	在地图上显示限速标志，超速时提醒
+Tolerancia de exceso	超速容差
+Margen sobre el límite antes de activar alerta	触发提醒前允许超出限速的幅度
+Sonido al exceder límite	超速提示音
+Pitido de alerta cuando superas la tolerancia	超出容差时发出提示音
+Alertas de radares sin conexión	离线测速摄像头提醒
+Avisa al acercarse a radares del mapa local .map	接近本地 .map 地图中的测速摄像头时提醒
+Vía cerrada	道路封闭
+Carril cerrado	车道封闭
+Accidente	事故
+Obras en la vía	道路施工
+Tráfico detenido	交通停滞
+Incidente en la vía	道路事件
+Radar de velocidad adelante	前方测速摄像头
+Brillo de la pantalla	屏幕亮度
+Amanecer y atardecer: se calcula con el GPS, sin internet. Brillo: para pantallas que bajan el brillo al encender las luces	日出和日落：用 GPS 计算，无需联网。亮度：适用于开车灯时会调暗的屏幕
+Brillo actual	当前亮度
+Prende y apaga las luces del carro para ver cuánto cambia	开关车灯，看看亮度变化多少
+Oscuro con brillo menor a	亮度低于此值时为深色
+Elige un nivel entre el brillo de día y el de noche	在白天和夜间亮度之间选一个值
+Esta pantalla no informa su brillo	此屏幕不提供亮度信息
+Países del Golfo	海湾国家
+Irlanda del Norte	北爱尔兰
+Islas Canarias	加那利群岛
+Tiempo en StradaOS: {}	StradaOS 中的时间：{}
+Último tiempo por Bluetooth: {}	蓝牙最后一次的时间：{}
+# Bloque 16 (2.25): tema premium Faro
+Fondo carbón (o perla en claro) con un haz de luz diagonal. A la izquierda, el velocímetro y un carro visto desde arriba que enciende los faros de noche; en el centro, el mapa integrado al fondo; a la derecha, el clima por horas y tus próximos mantenimientos, con el reproductor y la barra de apps debajo.	炭黑背景（浅色模式下为珍珠白），一道光束斜向穿过。左侧是车速表和一辆俯视的汽车，夜间会打开前灯；中间是融入背景的地图；右侧是逐小时天气和即将到来的保养项目，下方是播放器和应用栏。
+Color del carro	车身颜色
+El carro del tema Faro, visto desde arriba. También se cambia con una presión larga sobre el carro.	Faro 主题中的俯视汽车。也可以长按汽车来更换。
+Intensidad del mapa	地图浓度
+Qué tan visible es el mapa sobre el fondo. Auto lo pone más fuerte en las pantallas sencillas de los radios y suave en las de alta gama. Súbela si al sol no se ve bien.	地图在背景上的清晰程度。“自动”会在车机的普通屏幕上加强显示，在高端屏幕上保持柔和。如果在阳光下看不清，请调高。
+Baja	低
+Media	中
+Alta	高
+Negro	黑色
+Sin mantenimientos programados	没有已安排的保养
+Toca para agregar uno	点按即可添加
+Navegar	导航
+# 2.25: canción de las apps (acceso a notificaciones)
+Música sonando	正在播放音乐
+Toca para ver la canción	点按查看歌曲
+Ver la canción de tus apps	查看应用中的歌曲
+Para mostrar la canción, el artista y la carátula de Spotify, YouTube Music y otras apps, StradaOS necesita «Acceso a notificaciones». Solo lo usa para leer lo que suena: no guarda ni envía nada.	要显示 Spotify、YouTube Music 等应用的歌曲、歌手和封面，StradaOS 需要“通知使用权”。它只用来读取正在播放的内容：不会保存或发送任何信息。
+No volver a mostrar	不再显示
+Esta pantalla no tiene el ajuste de «Acceso a notificaciones». Se puede activar una sola vez desde una computadora con ADB:	此屏幕没有“通知使用权”设置。可以用装有 ADB 的电脑开启一次：
+Spotify, YouTube Music y otras apps de la pantalla (acceso a notificaciones)	屏幕上的 Spotify、YouTube Music 和其他应用（通知使用权）
+# Pantallas FYT: tema según las luces, espera para cambiar de tema y datos del carro
+Encendidas	开启
+Apagadas	关闭
+Espera para pasar a oscuro	切换到深色前的等待
+Cuánto debe durar el cambio (luces encendidas, poco brillo…) antes de oscurecer	变化（车灯开启、亮度降低……）需持续多久才切换到深色
+Espera para pasar a claro	切换到浅色前的等待
+Útil si al apagar el carro de noche se apagan las luces y la pantalla pasa a claro de golpe	适用于夜间熄火时车灯熄灭、屏幕突然变成浅色的情况
+Sin espera	不等待
+Marca de la pantalla	屏幕品牌
+Genérica	通用
+Detectada:	已检测到：
+No se detectó una marca con funciones propias	未检测到具有专属功能的品牌
+Datos del carro	车辆数据
+Lectura actual	当前读数
+Servicio com.syu.ms:	com.syu.ms 服务：
+sin caja CAN	无 CAN 盒
+Esperando datos	等待数据
+Luces del carro	车灯
+Sin datos	无数据
+sin conectar	未连接
+conectando	正在连接
+conectado	已连接
+desconectado	已断开
+no se encontró com.syu.ms	未找到 com.syu.ms
+com.syu.ms no respondió	com.syu.ms 无响应
+com.syu.ms se reinició	com.syu.ms 已重启
+Tema según las luces, batería y temperatura exterior	随车灯切换主题、电瓶电压和车外温度
+Pantallas FYT (com.syu.ms)	FYT 屏幕 (com.syu.ms)
+luces detectadas	已检测到车灯
+Auto: por horario. Sistema: sigue las luces del carro (pantalla FYT)	自动：按时间表。系统：跟随车灯（FYT 屏幕）
+Espera para cambiar de tema	主题切换等待
+Evita cambios de golpe, p. ej. al apagar el carro de noche	避免突然切换，例如夜间熄火时
+Para seguirlas, elige Apariencia → Tema → Modo → Sistema	如需跟随，请选择 外观 → 主题 → 模式 → 系统
+Elige qué datos del carro se ven arriba, junto al Wi-Fi	选择在顶部 Wi-Fi 旁显示哪些车辆数据
+Tensión de la batería	电瓶电压
+Medida por la pantalla; no necesita la caja CAN	由屏幕测量；无需 CAN 盒
+Temperatura exterior	车外温度
+Del sensor del carro; necesita la caja CAN	来自车辆传感器；需要 CAN 盒
+pantalla FYT detectada: elígela en Tu vehículo → Equipo	检测到 FYT 屏幕：请在 你的车辆 → 车机 中选择
+esta pantalla no informa las luces	此屏幕不提供车灯信息
+# 2.26: escáner OBD-II (panel del vehículo y ajustes)
+Escáner OBD-II	OBD-II 诊断仪
+Enciende el monitor del motor en «Escáner OBD-II»	请在“OBD-II 诊断仪”中打开发动机监测
+Conectando…	正在连接…
+Monitor del motor	发动机监测
+Está apagado: enciéndelo para conectar el escáner	已关闭：打开后即可连接诊断仪
+Estado	状态
+Abrir el panel del vehículo	打开车辆面板
+Medidores, alertas y códigos encima del tema que tengas	在当前主题之上显示仪表、警报和故障码
+Diagnóstico	诊断
+Qué vigila StradaOS y cuándo avisa por voz	StradaOS 监测哪些数据以及何时语音提醒
+Todo normal	一切正常
+Qué significan y qué hacer; borrarlos con el motor apagado	含义与处理方法；请在发动机熄火时清除
+Cada dato que entrega tu auto, con gráficos	车辆提供的每项数据，附图表
+Más	更多
+Opcional: explica los códigos para tu auto en particular	可选：针对你的车辆解释故障码
+Motor, protocolo, panel y escaneo completo	发动机、协议、面板和完整扫描
+Bluetooth emparejado, Wi-Fi (IP y puerto) o un auto simulado para probar	已配对的蓝牙、Wi-Fi（IP 和端口）或用于测试的模拟车辆
+Empareja el escáner sin salir de StradaOS (clave 1234 o 0000)	无需离开 StradaOS 即可配对诊断仪（PIN 1234 或 0000）
+Reconectar	重新连接
+Conectar al iniciar StradaOS	StradaOS 启动时连接
+Las alertas funcionan aunque estés en otra app (con una notificación fija)	即使在其他应用中警报也能工作（带常驻通知）
+Cómo conectar el escáner	如何连接诊断仪
+1. Enchufa el escáner ELM327 en el conector OBD (bajo el volante) y pon el contacto.\n2. Bluetooth: emparéjalo con la clave 1234 o 0000. Wi-Fi: conecta la pantalla a la red del escáner y escribe su IP y puerto (casi siempre 192.168.0.10:35000).\n3. Elígelo arriba en «Escáner».	1. 将 ELM327 诊断仪插入 OBD 接口（方向盘下方）并打开点火开关。\n2. 蓝牙：用 PIN 1234 或 0000 配对。Wi-Fi：将车机连接到诊断仪的网络并输入其 IP 和端口（几乎总是 192.168.0.10:35000）。\n3. 在上方“诊断仪”中选择它。
+Lo que respondió el escáner (para reportar un problema)	诊断仪的回复（用于报告问题）
+Todo normal por ahora	目前一切正常
+Alerta	警报
+Aviso	提醒
+Avisos	提醒
+Habla aunque estés en Waze o con música	使用 Waze 或播放音乐时也会播报
+Abrir el panel con una alerta grave	出现严重警报时打开面板
+Por ejemplo, el motor muy caliente o la batería que no carga	例如发动机过热或电瓶不充电
+Más de 4 °C por minuto con el motor caliente	发动机热车时每分钟上升超过 4 °C
+Cuándo avisa cada dato	各项数据何时报警
+Códigos guardados en el auto	车辆中保存的故障码
+El auto no tiene códigos guardados	车辆没有保存的故障码
+Se revisan al conectar y cada 30 segundos	连接时及每 30 秒检查一次
+Luz del motor encendida	发动机故障灯亮
+El computador del motor confirmó una falla	发动机电脑已确认故障
+Con el motor apagado y el contacto puesto. Anota los códigos antes: no se puede deshacer	发动机熄火、点火开关打开时进行。请先记下故障码：此操作无法撤销
+Conecta el escáner para ver los datos	连接诊断仪以查看数据
+Gráficos	图表
+Hasta 3 datos a la vez, de 1 a 30 minutos	最多同时 3 项数据，1 至 30 分钟
+La tuya: cada consulta la cobra tu proveedor	使用你自己的密钥：每次请求由服务商计费
+Privacidad	隐私
+Qué se envía	发送哪些内容
+Solo el código, el vehículo que escribas y los datos del motor de ese momento; nunca tu ubicación. Las respuestas se guardan en la pantalla	仅发送故障码、你填写的车辆信息及当时的发动机数据；绝不发送你的位置。回答保存在车机上
+Tu vehículo (para la IA)	你的车辆（供 AI 使用）
+Marca, modelo, año, motor y caja	品牌、型号、年份、发动机和变速箱
+Identifica tu auto de forma única. Apagado por defecto	可唯一识别你的车辆。默认关闭
+Probar	测试
+Pregunta por un código de ejemplo	询问一个示例故障码
+Motor	发动机
+Para calcular el consumo en motores sin sensor MAF	用于计算没有 MAF 传感器的发动机油耗
+Automático casi siempre; fuerza uno si el escáner no lo detecta	几乎总是自动；若诊断仪检测不到可强制指定
+Panel del vehículo	车辆面板
+Lado del panel	面板位置
+Pestaña en el borde	边缘拉手
+Toca o desliza la pestaña para abrir el panel. Sin ella, ábrelo con un botón de la barra	点按或滑动拉手打开面板。没有拉手时，可用快捷栏按钮打开
+Informe de cada dato estándar y los propios de la marca. Solo lee	报告每项标准数据及品牌专有数据。只读
+Ver el último informe	查看最近的报告
+Con un escáner ELM327 por Wi-Fi o Bluetooth: temperatura, batería, alertas por voz y códigos de falla	使用 Wi-Fi 或蓝牙 ELM327 诊断仪：温度、电瓶、语音警报和故障码
+También con la pestaña del borde o con un botón de la barra	也可通过边缘拉手或快捷栏按钮打开
+Vehículo (OBD-II)	车辆 (OBD-II)
+Sin elegir	未选择
+Apagada	关闭
+Alerta sobre	高于时警报
+Alerta bajo	低于时警报
+Alerta sobre ±	高于 ± 时警报
+No	否
+Para que una IA explique los códigos, pon tu API key (Claude, Groq, Gemini u otra) en Ajustes → Tu vehículo → Escáner OBD-II → Inteligencia artificial. Las explicaciones se guardan en el equipo y después funcionan sin internet.	要让 AI 解释故障码，请在 设置 → 你的车辆 → OBD-II 诊断仪 → 人工智能 中填写你的 API 密钥（Claude、Groq、Gemini 或其他）。解释会保存在设备上，之后无需联网即可查看。
+Se apaga la luz del motor y se borran los datos que usa el taller para diagnosticar; también se reinician los monitores de emisiones. No se puede deshacer y, si la falla sigue, el código volverá a aparecer. Anota los códigos antes.	发动机故障灯会熄灭，维修厂用于诊断的数据会被清除，排放监测也会重置。此操作无法撤销，若故障仍在，故障码会再次出现。请先记下故障码。
+Ej.: Kia Picanto 2019 1.2 gasolina mecánico	例如：Kia Picanto 2019 1.2 汽油 手动挡
+Sin poner	未设置
+Escaneando… el avance se ve en el estado del escáner	正在扫描… 进度显示在诊断仪状态中
+Todavía no hay un informe	还没有报告
+Sin monitor activo	没有运行中的监测
+Sin códigos guardados	没有保存的故障码
+Se revisan al conectar	连接时检查
+Ver todo	查看全部
+1 activa	1 个
+{} activas	{} 个
+Vehículo	车辆
+Monitor del vehículo	车辆监测
+Batería	电瓶
+Carga del motor	发动机负荷
+Acelerador	节气门
+Aire de admisión	进气温度
+Combustible	燃油
+Mezcla corta	短期燃油修正
+Mezcla larga	长期燃油修正
+Flujo de aire	空气流量
+Presión del múltiple	进气歧管压力
+Consumo del motor	发动机油耗
+Consumo por hora	每小时油耗
+Aceite del motor	机油
+Datos del motor	发动机数据
+Cilindrada del motor	发动机排量
+Cilindrada del motor (litros)	发动机排量（升）
+Protocolo	协议
+CAN 11 bits · 500 kbps	CAN 11 位 · 500 kbps
+CAN 29 bits · 500 kbps	CAN 29 位 · 500 kbps
+CAN 11 bits · 250 kbps	CAN 11 位 · 250 kbps
+CAN 29 bits · 250 kbps	CAN 29 位 · 250 kbps
+Escribe un número entre 0,5 y 8	请输入 0.5 到 8 之间的数字
+Conectando con el escáner…	正在连接诊断仪…
+Conectado	已连接
+Esperando al auto (¿contacto apagado?)	等待车辆（点火开关关闭？）
+Escáner conectado. Vigilando el motor.	诊断仪已连接。正在监测发动机。
+Se perdió la conexión con el escáner.	与诊断仪的连接已断开。
+Códigos borrados.	故障码已清除。
+El auto no aceptó borrar los códigos.	车辆不接受清除故障码。
+El escáner no logra hablar con el auto. ¿Está el contacto puesto?	诊断仪无法与车辆通信。点火开关打开了吗？
+El escáner no responde	诊断仪无响应
+El escáner cerró la conexión	诊断仪关闭了连接
+El Bluetooth está apagado	蓝牙已关闭
+Este equipo no tiene Bluetooth	此设备没有蓝牙
+No se pudo conectar	无法连接
+Motor sobrecalentado: {}	发动机过热：{}
+Refrigerante alto: {}	冷却液温度高：{}
+El refrigerante sube rápido: {} °C	冷却液温度快速上升：{} °C
+Voltaje alto: {}	电压过高：{}
+Voltaje bajo: {}	电压过低：{}
+RPM muy altas: {}	转速过高：{}
+Motor muy exigido: {}	发动机负荷过大：{}
+Aire de admisión muy caliente: {}	进气温度过高：{}
+Poco combustible: {}	燃油不足：{}
+Aceite del motor muy caliente: {}	机油温度过高：{}
+Código de falla {}	故障码 {}
+Código pendiente {}	待定故障码 {}
+revisa el detalle en la pantalla	请查看屏幕上的详情
+Detente en un lugar seguro y apaga el motor. No abras la tapa del radiador en caliente. Espera que enfríe y revisa el nivel de refrigerante, el electroventilador y la correa.	请在安全处停车并熄火。发动机热时不要打开水箱盖。待冷却后检查冷却液液位、电子风扇和皮带。
+Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y, si sigue subiendo, pon la calefacción al máximo y busca dónde parar.	降低负荷：换低挡、关闭空调；若仍在上升，把暖风开到最大并寻找停车地点。
+Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y vigila que el electroventilador encienda.	降低负荷：换低挡、关闭空调，并确认电子风扇已启动。
+El alternador está cargando de más y puede dañar la batería. Revísalo pronto.	发电机充电过度，可能损坏电瓶。请尽快检查。
+El alternador no está cargando bien: apaga lo que no necesites (aire, luces extra) y ve a un taller antes de que se descargue la batería. Revisa la correa.	发电机充电不正常：关闭不需要的设备（空调、额外灯光），在电瓶耗尽前前往维修厂。检查皮带。
+Baja la velocidad o usa una marcha más alta. En bajadas, frena con motor sin pasar la zona roja.	减速或换高挡。下坡时用发动机制动，不要进入红区。
+El motor va al máximo hace rato. En cuestas largas usa una marcha más baja y deja descansar el motor y la caja.	发动机已满负荷运转一段时间。长上坡时换低挡，让发动机和变速箱休息。
+El aire que entra al motor está muy caliente: pierde potencia. Si estás detenido, avanza para que circule aire.	进入发动机的空气很热，因此动力下降。如果停着，请移到通风处。
+Carga combustible en la próxima estación. En la montaña puede no haber más adelante.	请在下一个加油站加油。山区可能再没有加油站。
+El motor recibe menos combustible del que necesita: puede ser una fuga de vacío, el filtro de combustible o el sensor MAF. Puede perder fuerza en subidas.	发动机得到的燃油少于所需：可能是真空泄漏、燃油滤清器或 MAF 传感器问题。上坡时可能无力。
+El motor recibe más combustible del necesario: revisa el filtro de aire, el sensor MAF o un inyector que gotee.	发动机得到的燃油多于所需：检查空气滤清器、MAF 传感器或是否有喷油嘴泄漏。
+Baja la exigencia y revisa el nivel de aceite cuando puedas parar.	降低负荷，能停车时检查机油液位。
+código	个故障码
+códigos	个故障码
+Carrocería (airbag, cinturones, luces, cierre…)	车身（安全气囊、安全带、灯光、门锁…）
+Chasis (frenos ABS, dirección, suspensión, 4x4)	底盘（ABS 制动、转向、悬挂、四驱）
+Comunicación entre computadores del auto	车辆各电脑之间的通信
+Motor: mezcla de aire y combustible	发动机：空燃混合
+Motor: encendido y fallas de encendido	发动机：点火与失火
+Control de emisiones	排放控制
+Velocidad, ralentí y entradas auxiliares	车速、怠速和辅助输入
+Computador del motor y sus salidas	发动机电脑及其输出
+Caja de cambios	变速箱
+Motor o caja (sistema híbrido u otro)	发动机或变速箱（混动或其他）
+código propio de la marca	厂商专用故障码
+La API key no es válida	API 密钥无效
+La IA está ocupada o sin saldo. Intenta más tarde.	AI 繁忙或余额不足。请稍后再试。
+La IA no quiso responder	AI 拒绝回答
+La IA respondió vacío	AI 返回了空回答
+Luz del motor	发动机故障灯
+Conectar	连接
+Auto simulado	模拟车辆
+Apagado	关闭
+En vivo	实时
+Alertas	警报
+Códigos de falla	故障码
+Pendiente	待定
+Grave	严重
+Leve	轻微
+Revisar	需检查
+Borrar códigos	清除故障码
+Qué hacer	处理方法
+Explicación de la IA	AI 解释
+Este código no está en la tabla sin conexión: suele ser un código propio de la marca. La IA puede explicarlo.	此故障码不在离线表中：通常是厂商专用故障码。AI 可以解释它。
+Ojo: los códigos de airbag, ABS y carrocería normalmente no se leen con OBD-II genérico; si aparece aquí es porque el auto lo reporta al computador del motor.	注意：安全气囊、ABS 和车身故障码通常无法通过通用 OBD-II 读取；若出现在这里，说明车辆将其上报给了发动机电脑。
+Volver a preguntar a la IA	再次询问 AI
+Explicar con IA	用 AI 解释
+Preguntando a la IA…	正在询问 AI…
+No se pudo consultar la IA	无法连接 AI
+Apaga el motor y deja solo el contacto puesto para borrar los códigos.	请熄火并只保持点火开关打开以清除故障码。
+¿Borrar los códigos de falla?	清除故障码？
+Escáner	诊断仪
+Inteligencia artificial	人工智能
+Sin configurar	未设置
+Avisos por voz	语音警报
+Sí	是
+Registro de la conexión	连接日志
+Ajustes del vehículo	车辆设置
+Tu vehículo: marca, modelo, año, motor y caja	你的车辆：品牌、型号、年份、发动机和变速箱
+Escáner Wi-Fi (escribir IP y puerto)	Wi-Fi 诊断仪（输入 IP 和端口）
+Auto simulado (para probar)	模拟车辆（用于测试）
+No hay escáneres Bluetooth emparejados: emparéjalo en los ajustes del equipo	没有已配对的蓝牙诊断仪：请在车机设置中配对
+Elige tu escáner	选择你的诊断仪
+IP y puerto del escáner Wi-Fi	Wi-Fi 诊断仪的 IP 和端口
+Escribe IP:puerto, por ejemplo 192.168.0.10:35000	请输入 IP:端口，例如 192.168.0.10:35000
+Proveedor	服务商
+Modelo	模型
+Dirección de la API	API 地址
+Borrar la API key	删除 API 密钥
+Aviso sobre	高于时提醒
+Aviso bajo	低于时提醒
+Aviso sobre ±	高于 ± 时提醒
+Otra compatible con OpenAI	其他兼容 OpenAI 的服务
+elegir…	选择…
+Probar la IA	测试 AI
+Primero escribe la API key	请先输入 API 密钥
+Buscando los modelos del proveedor…	正在获取服务商的模型…
+recomendado	推荐
+Escribir otro…	输入其他…
+Preguntando por el código de ejemplo P0711…	正在询问示例故障码 P0711…
+La IA funciona · P0711 de ejemplo	AI 工作正常 · 示例 P0711
+Volver	返回
+Elige el modelo de la IA en los ajustes	请在设置中选择 AI 模型
+Escribe la dirección de la API en los ajustes	请在设置中填写 API 地址
+Escaneando	正在扫描
+Escaneo terminado.	扫描完成。
+El escaneo se cortó	扫描已中断
+Escanear todo lo que entrega el auto	扫描车辆提供的全部数据
+Conecta el escáner con el contacto puesto (mejor con el motor en marcha) y vuelve a intentarlo.	请在点火开关打开（最好发动机运转）时连接诊断仪，然后重试。
+Pregunta al auto por cada dato estándar y por los datos propios de la marca del motor y la caja. Tarda hasta 2 minutos y mientras tanto las alertas se pausan: hazlo detenido. Solo lee, no cambia nada en el auto.	向车辆询问每项标准数据以及品牌专有的发动机和变速箱数据。最多需要 2 分钟，期间警报暂停：请在停车时进行。只读取，不会更改车辆任何设置。
+Escanear	扫描
+Guardado en	已保存到
+Lo que entrega tu auto	你的车辆提供的数据
+Consumo	油耗
+calculado	计算值
+Panel	仪表盘
+Todos los datos	全部数据
+Datos en vivo	实时数据
+Monitores de emisiones	排放监测
+✓ listo · ✗ aún no termina su prueba (normal después de borrar códigos o desconectar la batería).	✓ 就绪 · ✗ 测试尚未完成（清除故障码或断开电瓶后属正常）。
+Catalizador	三元催化器
+Preguntar a la IA	询问 AI
+Ajustar esta alerta	调整此警报
+Alertas a vigilar	要监测的警报
+Subida rápida del refrigerante	冷却液温度快速上升
+Códigos de falla nuevos (aviso por voz)	新故障码（语音提醒）
+aviso	提醒
+alerta	警报
+bajo	低
+Vigilar	监测
+Valores de fábrica	出厂值
+Escribe un número	请输入数字
+Datos del motor cuando se registró la falla	记录故障时的发动机数据
+Buscar escáneres Bluetooth cercanos	搜索附近的蓝牙诊断仪
+Emparejado	已配对
+emparejado	已配对
+No se pudo emparejar. Prueba con la clave 1234 o 0000.	无法配对。请尝试 PIN 1234 或 0000。
+Sin el permiso de ubicación Android no deja buscar equipos Bluetooth	没有位置权限时，Android 不允许搜索蓝牙设备
+No se encontraron equipos. ¿Está el escáner enchufado y el contacto puesto?	未找到设备。诊断仪已插好且点火开关已打开吗？
+Buscando… (enchufa el escáner y pon el contacto)	正在搜索…（插好诊断仪并打开点火开关）
+Emparejando… si pide clave, escribe 1234 o 0000	正在配对… 若要求 PIN，请输入 1234 或 0000
+Emparéjalo en los ajustes de Bluetooth del equipo	请在车机的蓝牙设置中配对
+Los escáneres suelen llamarse OBDII, OBD2, V-LINK o Vgate.	诊断仪通常名为 OBDII、OBD2、V-LINK 或 Vgate。
+Buscar de nuevo	重新搜索
+Gráficos en vivo	实时图表
+Desliza el dedo sobre un gráfico para ver el valor de cada momento. Toca los datos de arriba para comparar hasta 3.	在图表上滑动手指可查看每一时刻的数值。点按上方数据最多可比较 3 项。
+mín	最小
+máx	最大
+prom	平均
+ahora	现在
+hace	前
+Esperando datos…	等待数据…
+Monitor apagado · toca para conectar	监测已关闭 · 点按连接
+monitor apagado	监测已关闭
+Monitor apagado	监测已关闭
+Listo	完成
+límite	限值
+ancho	宽度
+APPS	应用
+normal	正常
+Avance del encendido	点火提前角
+Sonda O2 banco 1	氧传感器 第1列
+Sonda O2 banco 1 sensor 2	氧传感器 第1列 传感器2
+Tiempo de marcha	运行时间
+Distancia con la luz del motor	故障灯亮后的行驶距离
+EGR comandada	EGR 指令值
+Arranques desde borrar códigos	清码后的暖机次数
+Distancia desde borrar códigos	清码后的行驶距离
+Presión barométrica	大气压力
+Catalizador banco 1	催化器 第1列
+Catalizador banco 1 sensor 2	催化器 第1列 传感器2
+Carga absoluta	绝对负荷
+Mezcla comandada	指令当量比
+Acelerador relativo	相对节气门
+Acelerador B	节气门 B
+Pedal D	踏板 D
+Pedal E	踏板 E
+Acelerador comandado	指令节气门
+Tiempo con la luz del motor	故障灯亮的时间
+Tiempo desde borrar códigos	清码后的时间
+Mezcla O2 banco 1	氧修正 第1列
+Mezcla O2 banco 1 sensor 2	氧修正 第1列 传感器2
+API key	API 密钥
+Enviar el VIN a la IA	将 VIN 发送给 AI
+RPM	转速
+
+# 2.26: alertas de mezcla y explicación de los códigos de falla más comunes (assets/obd/dtc_es.tsv)
+Mezcla pobre ({}): {}	混合气过稀（{}）：{}
+Mezcla rica ({}): {}	混合气过浓（{}）：{}
+Árbol de levas de admisión adelantado más de lo esperado (variador CVVT).	进气凸轮轴提前超出预期（CVVT 调节器）。
+Revisa nivel y estado del aceite: el variador funciona con presión de aceite. Si el aceite está bien, revisar la válvula solenoide OCV.	检查机油液位和状态：调节器靠机油压力工作。若机油正常，检查 OCV 电磁阀。
+Árbol de levas de admisión atrasado más de lo esperado (variador CVVT).	进气凸轮轴滞后超出预期（CVVT 调节器）。
+Revisa nivel y estado del aceite. Si sigue, revisar la válvula OCV y la cadena de distribución.	检查机油液位和状态。若仍存在，检查 OCV 阀和正时链条。
+Árbol de levas de escape adelantado más de lo esperado.	排气凸轮轴提前超出预期。
+Revisa nivel y estado del aceite. Si sigue, revisar la válvula OCV de escape.	检查机油液位和状态。若仍存在，检查排气 OCV 阀。
+La posición del cigüeñal y del árbol de levas no coinciden.	曲轴与凸轮轴位置不一致。
+Puede ser la cadena de distribución estirada o saltada. Evita exigir el motor y llévalo al taller pronto.	可能是正时链条拉长或跳齿。避免让发动机高负荷运转，尽快送修。
+El sensor de flujo de aire (MAF) marca fuera de lo esperado.	空气流量传感器（MAF）读数异常。
+Revisa el filtro de aire y que no haya mangueras sueltas después del sensor. Limpiar el MAF con limpiador especial.	检查空气滤清器，并确认传感器后方没有松脱的管路。用专用清洁剂清洗 MAF。
+Señal baja del sensor de flujo de aire (MAF).	空气流量传感器（MAF）信号过低。
+Revisa el conector y el cableado del MAF.	检查 MAF 的插头和线束。
+Señal alta del sensor de flujo de aire (MAF).	空气流量传感器（MAF）信号过高。
+El sensor de presión del múltiple (MAP) marca fuera de lo esperado.	进气歧管压力传感器（MAP）读数异常。
+Revisa mangueras de vacío y el conector del sensor MAP.	检查真空管和 MAP 传感器插头。
+El sensor de temperatura del aire de admisión marca fuera de lo esperado.	进气温度传感器读数异常。
+Revisa el conector del sensor. No suele dejarte botado.	检查传感器插头。一般不会导致抛锚。
+Señal baja del sensor de temperatura del aire de admisión.	进气温度传感器信号过低。
+Revisa el conector y el cableado del sensor.	检查传感器的插头和线束。
+Señal alta del sensor de temperatura del aire de admisión.	进气温度传感器信号过高。
+El sensor de temperatura del refrigerante marca fuera de lo esperado.	冷却液温度传感器读数异常。
+No confíes en el indicador de temperatura hasta revisarlo. Vigila que el electroventilador encienda.	检修前不要相信水温表。留意散热风扇是否启动。
+Señal baja del sensor de temperatura del refrigerante.	冷却液温度传感器信号过低。
+Sin este dato el motor puede sobrecalentarse sin avisar. Revisa nivel de refrigerante y el conector del sensor.	没有这个数据，发动机可能在无提示的情况下过热。检查冷却液液位和传感器插头。
+Señal alta del sensor de temperatura del refrigerante.	冷却液温度传感器信号过高。
+El sensor de posición del acelerador marca fuera de lo esperado.	节气门位置传感器读数异常。
+El motor puede entrar en modo de emergencia (poca potencia). Revisa el cuerpo de aceleración y su conector.	发动机可能进入跛行模式（动力不足）。检查节气门体及其插头。
+Señal baja del sensor de posición del acelerador.	节气门位置传感器信号过低。
+Puede entrar en modo de emergencia. Revisa el conector del cuerpo de aceleración.	可能进入跛行模式。检查节气门体插头。
+Señal alta del sensor de posición del acelerador.	节气门位置传感器信号过高。
+El motor tarda mucho en llegar a temperatura para el control de mezcla.	发动机达到混合气控制所需温度的时间过长。
+Suele ser el termostato abierto o el sensor de temperatura. Revisa en el taller.	通常是节温器常开或温度传感器故障。请到维修厂检查。
+El refrigerante no llega a la temperatura del termostato.	冷却液达不到节温器开启温度。
+Casi siempre es el termostato pegado abierto. Gasta más combustible y calienta poco la cabina; cámbialo cuando puedas.	几乎总是节温器卡在常开状态。油耗增加、暖风不热；有空时更换。
+Falla en el circuito del sensor de oxígeno delantero (banco 1).	前氧传感器电路故障（第 1 列）。
+Revisa el conector del sensor. Gastarás algo más de combustible.	检查传感器插头。油耗会略有增加。
+El sensor de oxígeno delantero responde lento.	前氧传感器响应缓慢。
+El sensor está viejo. Cámbialo cuando puedas.	传感器已老化。有空时更换。
+Falla en el calentador del sensor de oxígeno delantero.	前氧传感器加热器故障。
+Revisa el fusible y el conector del sensor. Se puede seguir.	检查保险丝和传感器插头。可以继续行驶。
+Falla en el calentador del sensor de oxígeno trasero.	后氧传感器加热器故障。
+Mezcla pobre: entra más aire o llega menos combustible de lo que debería.	混合气过稀：进入的空气过多或供油不足。
+Busca fugas de vacío (mangueras, junta de admisión), revisa el MAF, la presión de combustible y el filtro. En subidas largas puede perder fuerza.	检查真空泄漏（管路、进气歧管垫），检查 MAF、燃油压力和滤清器。长上坡时可能动力不足。
+Mezcla rica: llega más combustible del que debería.	混合气过浓：供油过多。
+Revisa el filtro de aire, el MAF, inyectores que goteen y el regulador de presión.	检查空气滤清器、MAF、滴漏的喷油嘴和压力调节器。
+Temperatura del motor excesiva.	发动机温度过高。
+Detente en un lugar seguro y apaga el motor. No abras la tapa del radiador en caliente. Revisa refrigerante, ventilador y correa.	在安全的地方停车并熄火。发动机热时不要打开水箱盖。检查冷却液、风扇和皮带。
+Falla en el circuito del relé de la bomba de combustible.	燃油泵继电器电路故障。
+El motor puede apagarse sin aviso. Revisa relé y fusible de la bomba.	发动机可能突然熄火。检查油泵继电器和保险丝。
+Falla en el inyector del cilindro {}.	{} 缸喷油嘴故障。
+Puede fallar el cilindro {}. Revisa el conector del inyector.	{} 缸可能缺火。检查喷油嘴插头。
+Fallas de encendido en varios cilindros.	多个气缸缺火。
+Si la luz del motor parpadea, baja la velocidad y no exijas el motor: el catalizador se puede dañar. Revisa bujías, bobinas, combustible y fugas de vacío.	若发动机故障灯闪烁，请减速并避免高负荷：三元催化器可能损坏。检查火花塞、点火线圈、燃油和真空泄漏。
+Falla de encendido en el cilindro {}.	{} 缸缺火。
+Si la luz parpadea, no exijas el motor. Intercambia la bobina del cilindro {} con otra para ver si la falla se mueve; revisa la bujía.	若故障灯闪烁，避免高负荷。把 {} 缸的点火线圈与其他气缸对调，看故障是否跟着转移；检查火花塞。
+Falla en el circuito del sensor de detonación.	爆震传感器电路故障。
+El motor se protege atrasando el encendido: tendrá menos fuerza. Usa el combustible recomendado y revisa el conector del sensor.	发动机通过推迟点火来自我保护：动力会下降。使用推荐标号的燃油并检查传感器插头。
+Falla en el sensor de posición del cigüeñal.	曲轴位置传感器故障。
+El motor puede apagarse o no volver a arrancar. Evita lugares aislados y revisa el sensor y su conector.	发动机可能熄火或无法再次启动。避开偏僻地方，检查传感器及其插头。
+El sensor de posición del cigüeñal marca fuera de lo esperado.	曲轴位置传感器读数异常。
+El motor puede apagarse o no volver a arrancar. Revisa el sensor y su conector.	发动机可能熄火或无法再次启动。检查传感器及其插头。
+Falla en el sensor de posición del árbol de levas.	凸轮轴位置传感器故障。
+Puede costar arrancar o apagarse. Revisa el sensor y su conector.	可能难以启动或熄火。检查传感器及其插头。
+El sensor del árbol de levas marca fuera de lo esperado.	凸轮轴传感器读数异常。
+Revisa el sensor, su conector y la distribución.	检查传感器、插头和正时。
+Falla en el circuito de la bobina del cilindro {}.	{} 缸点火线圈电路故障。
+Puede fallar el cilindro {}. Revisa la bobina y su conector.	{} 缸可能缺火。检查点火线圈及其插头。
+El catalizador (banco 1) ya no limpia los gases como debería.	三元催化器（第 1 列）净化效率不足。
+Se puede seguir manejando. Antes de cambiarlo, descarta fallas de encendido, fugas de escape y sensores de oxígeno.	可以继续驾驶。更换前先排除缺火、排气泄漏和氧传感器问题。
+Flujo incorrecto en el sistema de vapores de combustible (EVAP).	燃油蒸发系统（EVAP）流量不正确。
+No afecta cómo maneja. Revisa la válvula de purga.	不影响驾驶。检查炭罐电磁阀。
+Pequeña fuga en el sistema de vapores de combustible (EVAP).	燃油蒸发系统（EVAP）小泄漏。
+Revisa que la tapa del estanque cierre bien. No afecta cómo maneja.	检查油箱盖是否拧紧。不影响驾驶。
+Fuga grande en el sistema de vapores de combustible (EVAP).	燃油蒸发系统（EVAP）大泄漏。
+Revisa que la tapa del estanque esté puesta y bien cerrada.	检查油箱盖是否装上并拧紧。
+Fuga muy pequeña en el sistema de vapores de combustible (EVAP).	燃油蒸发系统（EVAP）极小泄漏。
+Revisa la tapa del estanque. No afecta cómo maneja.	检查油箱盖。不影响驾驶。
+Falla en el sensor de velocidad del vehículo.	车速传感器故障。
+La caja automática puede cambiar mal y el velocímetro fallar. Revisa el sensor y su conector.	自动变速箱可能换挡异常，车速表可能失灵。检查传感器及其插头。
+Falla en el control de ralentí.	怠速控制故障。
+El motor puede quedar acelerado o apagarse en ralentí. Limpia el cuerpo de aceleración.	发动机可能怠速过高或怠速熄火。清洗节气门体。
+Ralentí más bajo de lo esperado.	怠速低于预期。
+Limpia el cuerpo de aceleración y revisa fugas de vacío.	清洗节气门体并检查真空泄漏。
+Ralentí más alto de lo esperado.	怠速高于预期。
+Suele ser una fuga de vacío o el cuerpo de aceleración sucio.	通常是真空泄漏或节气门体脏污。
+Voltaje del sistema bajo.	系统电压过低。
+El alternador puede no estar cargando. Revisa la correa, los bornes de la batería y el alternador antes de un viaje largo.	发电机可能没有充电。长途出行前检查皮带、电瓶接线柱和发电机。
+Voltaje del sistema alto.	系统电压过高。
+El regulador del alternador puede estar fallando y dañar la batería. Revísalo pronto.	发电机调节器可能故障并损坏电瓶。请尽快检查。
+Falla de comunicación interna del computador del motor.	发动机电脑内部通信故障。
+Revisa masas (tierras) y conectores del computador.	检查电脑的搭铁和插头。
+Falla de memoria del computador del motor.	发动机电脑存储器故障。
+Llévalo al taller.	请送修。
+La caja automática registró una falla (pide leer el computador de la caja).	自动变速箱记录了故障（请读取变速箱电脑）。
+Hay otro código guardado en el computador de la caja. Si la caja queda en un solo cambio (modo de emergencia), maneja suave hasta el taller.	变速箱电脑里还存有其他故障码。若变速箱只剩一个挡位（跛行模式），请平稳驾驶到维修厂。
+Falla en el sensor de posición de la palanca de cambios.	挡位开关（换挡杆位置）传感器故障。
+Puede no arrancar en P o N o mostrar mal el cambio. Revisa el interruptor de rango.	可能在 P 或 N 挡无法启动，或显示错误挡位。检查挡位开关。
+Falla en el circuito del sensor de temperatura del aceite de la caja automática.	自动变速箱油温传感器电路故障。
+La caja puede cambiar brusco. Revisa el nivel y el color del aceite de la caja y el conector del sensor. Evita remolcar o subir pendientes largas exigiendo la caja.	变速箱可能换挡冲击。检查变速箱油的液位和颜色以及传感器插头。避免拖车或长时间大负荷爬坡。
+El sensor de temperatura del aceite de la caja automática marca fuera de lo esperado.	自动变速箱油温传感器读数异常。
+La caja puede cambiar brusco o quedar en modo de emergencia. Revisa nivel y color del aceite de la caja (oscuro u olor a quemado es mala señal) y el conector del sensor. En subidas largas usa una marcha baja y descansa la caja.	变速箱可能换挡冲击或进入跛行模式。检查变速箱油的液位和颜色（发黑或有焦味是不好的迹象）以及传感器插头。长上坡时用低挡并让变速箱休息。
+Señal baja del sensor de temperatura del aceite de la caja automática.	自动变速箱油温传感器信号过低。
+Revisa el conector y el cableado del sensor. La caja puede cambiar brusco.	检查传感器的插头和线束。变速箱可能换挡冲击。
+Señal alta del sensor de temperatura del aceite de la caja automática.	自动变速箱油温传感器信号过高。
+Falla en el sensor de velocidad de entrada de la caja.	变速箱输入转速传感器故障。
+La caja puede cambiar brusco o quedar en modo de emergencia. Revisa el sensor y su conector.	变速箱可能换挡冲击或进入跛行模式。检查传感器及其插头。
+Falla en el sensor de velocidad de salida de la caja.	变速箱输出转速传感器故障。
+La caja puede cambiar brusco y el velocímetro fallar. Revisa el sensor y su conector.	变速箱可能换挡冲击，车速表可能失灵。检查传感器及其插头。
+La relación de cambios no es la correcta (la caja patina).	传动比不正确（变速箱打滑）。
+Revisa el nivel del aceite de la caja de inmediato. Maneja suave: seguir exigiéndola puede dañarla.	立即检查变速箱油液位。平稳驾驶：继续大负荷可能损坏变速箱。
+Relación incorrecta en 1ª: la caja patina en primera.	1 挡传动比错误：变速箱在一挡打滑。
+Revisa el nivel del aceite de la caja. Maneja suave hasta el taller.	检查变速箱油液位。平稳驾驶到维修厂。
+Relación incorrecta en 2ª: la caja patina en segunda.	2 挡传动比错误：变速箱在二挡打滑。
+Relación incorrecta en 3ª: la caja patina en tercera.	3 挡传动比错误：变速箱在三挡打滑。
+Relación incorrecta en 4ª: la caja patina en cuarta.	4 挡传动比错误：变速箱在四挡打滑。
+Falla en el circuito del embrague del convertidor de torque.	变矩器锁止离合器电路故障。
+Gastará más combustible y la caja se calentará más. Revisa el aceite de la caja.	油耗会增加，变速箱温度会升高。检查变速箱油。
+El embrague del convertidor de torque no acopla o patina.	变矩器锁止离合器无法锁止或打滑。
+La caja se calienta más: evita subidas largas exigentes y revisa el aceite de la caja.	变速箱温度更高：避免长时间大负荷爬坡并检查变速箱油。
+Falla eléctrica en el embrague del convertidor de torque.	变矩器锁止离合器电气故障。
+Revisa el conector de la caja. Gastará más combustible.	检查变速箱插头。油耗会增加。
+Falla en el solenoide de cambio {}.	换挡电磁阀 {} 故障。
+La caja puede quedar en un solo cambio. Maneja suave hasta el taller.	变速箱可能只剩一个挡位。平稳驾驶到维修厂。
+El sensor de oxígeno trasero ve mezcla pobre después del catalizador.	后氧传感器在三元催化器后检测到混合气过稀。
+Revisa fugas de escape antes del sensor.	检查传感器前方是否有排气泄漏。
+El sensor de oxígeno trasero ve mezcla rica después del catalizador.	后氧传感器在三元催化器后检测到混合气过浓。
+Revisa sensores de oxígeno y el catalizador.	检查氧传感器和三元催化器。
+Mezcla pobre en ralentí.	怠速时混合气过稀。
+Suele ser una fuga de vacío. Revisa mangueras y la válvula PCV.	通常是真空泄漏。检查管路和 PCV 阀。
+Mezcla rica en ralentí.	怠速时混合气过浓。
+Revisa inyectores y la válvula de purga del EVAP.	检查喷油嘴和 EVAP 炭罐电磁阀。
+
+# 2.26: monitores de emisiones y avance del escaneo
+Fallas de encendido	缺火
+Sistema de combustible	燃油系统
+Componentes	综合部件
+Catalizador calefaccionado	加热型催化器
+Vapores de combustible (EVAP)	燃油蒸发（EVAP）
+Aire secundario	二次空气
+Sensores de oxígeno	氧传感器
+Calefactor de sensores de oxígeno	氧传感器加热器
+Recirculación de gases (EGR)	废气再循环（EGR）
+Escaneando: {}	正在扫描：{}
+Datos estándar (modo 01)…	标准数据（模式 01）…
+Información del vehículo (modo 09)…	车辆信息（模式 09）…
+Modo 01 · PID {}	模式 01 · PID {}
+Sin conexión	未连接
+Interrumpido	已中断
+Dirección no válida: {}	地址无效：{}
+Apps	应用
+Guía del escáner	诊断仪指南
+Guía	指南
+Qué comprar, cómo conectarlo y qué significa cada cosa · sin internet	买什么、怎么连接、每项是什么意思 · 无需联网
+Desbloquear	解锁
+Se desbloquea con una donación. Todas las funciones de StradaOS siguen siendo gratis.	通过捐赠解锁。StradaOS 的所有功能仍然免费。
+Desbloqueado en esta pantalla. ¡Gracias por tu donación!	已在此屏幕解锁。感谢你的捐赠！
+Prueba: volver a aplicar sin código	测试：再次无需代码直接应用
+Prueba: desbloquear como en la versión normal	测试：像正式版一样解锁
+1. Dona 5 USD en Ko-fi: escanea el código con tu celular o entra a {}.	1. 在 Ko-fi 捐赠 5 美元：用手机扫描二维码，或访问 {}。
+2. En el mensaje de la donación escribe el ID de esta pantalla:	2. 在捐赠留言中写下这块屏幕的 ID：
+3. Te enviamos un código STRD-XXXX-XXXX, casi siempre el mismo día. Escríbelo en «Tengo un código».	3. 我们会发给你一个 STRD-XXXX-XXXX 代码，通常当天就到。在“我有代码”中输入。
+El tema queda en esta pantalla. Si cambias de radio o la restableces, escríbenos con el ID nuevo y te enviamos otro código sin costo.	主题只在这块屏幕上有效。如果你更换车机或恢复出厂设置，请把新的 ID 发给我们，我们会免费再发一个代码。
+Desbloquear {}	解锁{}
+Tengo un código	我有代码
+Archivo por USB	通过 USB 导入文件
+ID de esta pantalla: {}. Necesitas internet solo esta vez.	这块屏幕的 ID：{}。只有这一次需要联网。
+Escribe tu código	输入你的代码
+El código tiene 8 letras o números después de STRD, por ejemplo STRD-7KQ2-M9XA.	代码在 STRD 后面有 8 个字母或数字，例如 STRD-7KQ2-M9XA。
+Comprobando el código…	正在验证代码…
+No hay internet. Conéctate un momento (por ejemplo, con el celular como módem) y vuelve a intentarlo, o pide el archivo de licencia y pásalo por USB.	没有网络。请暂时联网（例如用手机热点）后重试，或索取许可证文件并通过 USB 导入。
+No encontramos ese código para esta pantalla. Revisa que esté bien escrito y que el ID que enviaste sea {}.	没有找到这块屏幕对应的代码。请检查是否输入正确，以及你发送的 ID 是否为 {}。
+No se pudo desbloquear	无法解锁
+Intentar de nuevo	重试
+Buscando la licencia en la pantalla y en las USB…	正在屏幕和 U 盘中查找许可证…
+No encontramos la licencia	未找到许可证
+Copia el archivo que te enviamos (stradaos-licencia.txt) en la raíz de una USB, conéctala y vuelve a intentarlo. Tiene que ser para el ID {}.	把我们发给你的文件（stradaos-licencia.txt）复制到 U 盘根目录，插上后重试。文件必须对应 ID {}。
+¡Listo!	完成！
+{} quedó desbloqueado en esta pantalla. Gracias por apoyar StradaOS.	{}已在此屏幕解锁。感谢支持 StradaOS。
+Aplicar ahora	立即应用
+1. Dona en Ko-fi 5 USD por un tema o 8 USD por dos: escanea el código con tu celular o entra a {}.	1. 在 Ko-fi 捐赠：一个主题 5 美元，两个 8 美元。用手机扫描二维码，或访问 {}。
+2. En el mensaje de la donación escribe el ID de esta pantalla y qué temas quieres:	2. 在捐赠留言中写下这块屏幕的 ID 和你想要的主题：
+Se desbloquea con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de StradaOS siguen siendo gratis.	捐赠 5 美元解锁，两个主题 8 美元。StradaOS 的所有功能仍然免费。
+Usar la velocidad del escáner	使用扫描仪的车速
+Con el escáner conectado, el inicio muestra la velocidad del carro en vez de la del GPS: más exacta y sin retraso	连接扫描仪后，主屏幕显示汽车的车速而不是 GPS 车速：更准确，无延迟
+1. Enchufa el escáner ELM327 en el conector OBD (bajo el volante) y pon el contacto.\n2. Bluetooth: emparéjalo con la clave 1234 o 0000. Wi-Fi: conecta la pantalla a la red del escáner y escribe su IP y puerto (casi siempre 192.168.0.10:35000). Cable USB: conéctalo a la pantalla y acepta el permiso que pide Android.\n3. Elígelo arriba en «Escáner».	1. 将 ELM327 诊断仪插入 OBD 接口（方向盘下方）并打开点火开关。\n2. 蓝牙：用 PIN 1234 或 0000 配对。Wi-Fi：将车机连接到诊断仪的网络并输入其 IP 和端口（几乎总是 192.168.0.10:35000）。USB 线：插到屏幕上，并允许 Android 请求的权限。\n3. 在上方“诊断仪”中选择它。
+Escáner por cable USB	USB 线诊断仪
+Cable ELM327 USB (chips CH340, FTDI, PL2303 o CP2102)	ELM327 USB 线（CH340、FTDI、PL2303 或 CP2102 芯片）
+Bluetooth emparejado, Wi-Fi (IP y puerto), cable USB o un auto simulado para probar	已配对的蓝牙、Wi-Fi（IP 和端口）、USB 线或用于测试的模拟车辆
+No veo ningún escáner USB conectado. Conecta el cable ELM327 USB a la pantalla (si hace falta, con un adaptador OTG), enchúfalo en el conector OBD con el contacto puesto y vuelve a intentar. Sirven los cables con chip CH340, FTDI, PL2303 o CP2102.	没有看到已连接的 USB 诊断仪。把 ELM327 USB 线插到屏幕上（需要时用 OTG 转接头），在打开点火的情况下插入 OBD 接口，然后重试。带 CH340、FTDI、PL2303 或 CP2102 芯片的线都可以。
+No veo el cable USB del escáner: revisa que esté conectado	看不到诊断仪的 USB 线：请检查是否已连接
+Falta el permiso para usar el cable USB: acéptalo en la pantalla	缺少使用 USB 线的权限：请在屏幕上允许
+El cable USB no responde como un escáner ELM327	USB 线没有像 ELM327 诊断仪那样响应
+Este cable USB no parece un escáner	这条 USB 线看起来不是诊断仪
+Android no dejó abrir el cable USB	Android 不允许打开 USB 线
+Este equipo no tiene USB para accesorios	此设备没有用于配件的 USB
+No se pudo preparar el cable USB	无法设置 USB 线
+El cable USB no tiene canal de datos	USB 线没有数据通道
+Otra app está usando el cable USB	另一个应用正在使用 USB 线
+El cable USB no aceptó la velocidad	USB 线不接受该速率
+Se desconectó el cable USB	USB 线已断开
+Panel de datos	数据面板
+Datos del panel	面板数据
+Máximo 6 datos	最多 6 项
+Hasta 6 datos del escáner, por ejemplo RPM, velocidad, refrigerante y consumo	最多 6 项诊断仪数据，例如转速、车速、冷却液和油耗
+Conecta tu escáner OBD-II	连接你的 OBD-II 诊断仪
+1. Enchufa el escáner ELM327 en el conector OBD (bajo el volante) y pon el contacto.\n2. Si es Bluetooth, emparéjalo primero en los ajustes de Bluetooth del equipo (clave 1234 o 0000).\n3. Toca ⚙ para elegirlo y luego Conectar.\n\nStradaOS vigila la temperatura, el voltaje, la mezcla y los códigos de falla, y te avisa por voz aunque estés en otra app.	1. 把 ELM327 诊断仪插入 OBD 接口（方向盘下方），打开点火开关。\n2. 如果是蓝牙的，先在车机的蓝牙设置里配对（密码 1234 或 0000）。\n3. 点 ⚙ 选择它，然后点连接。\n\nStradaOS 会监测温度、电压、混合气和故障码，即使你在别的应用里也会语音提醒。
+Elegir escáner	选择诊断仪
+Probar con un auto simulado	用模拟车辆试试
+Todo normal por ahora.	目前一切正常。
+Sin monitor activo.	监测未开启。
+El auto no tiene códigos guardados.	车辆没有存储的故障码。
+Se revisan al conectar y cada 30 segundos.	连接时及每 30 秒检查一次。
+Toca para ver qué hacer	点击查看怎么做
+Hace {} min	{} 分钟前
+Para que una IA explique los códigos, pon tu API key (Claude, Groq, Gemini u otra) en ⚙ → Inteligencia artificial. Las explicaciones se guardan en el equipo y después funcionan sin internet.	要让 AI 解释故障码，请在 ⚙ → 人工智能 中填写你的 API 密钥（Claude、Groq、Gemini 或其他）。解释会保存在车机上，之后无需联网也能查看。
+Se apaga la luz del motor y se borran los datos que usa el taller para diagnosticar. Si la falla sigue, el código volverá a aparecer. Anota los códigos antes.	发动机故障灯会熄灭，维修店用于诊断的数据会被清除。如果故障仍在，故障码会再次出现。请先记下故障码。
+Mi vehículo (para la IA)	我的车辆（供 AI 使用）
+Encender el monitor al iniciar StradaOS	启动 StradaOS 时开启监测
+Ej.: Kia Sorento 2010 2.4 bencina 4x4 automático	例如：Kia Sorento 2010 2.4 汽油 四驱 自动挡
+La IA recibe solo el código, el vehículo que escribiste y los datos del motor; nunca tu ubicación. Cada consulta la cobra tu proveedor con tu API key.	AI 只会收到故障码、你填写的车辆和发动机数据，绝不会收到你的位置。每次查询由你的服务商按你的 API 密钥计费。
+alerta sobre	高于报警
+alerta bajo	低于报警
+alerta sobre ±	超出 ± 报警
+Con el motor en marcha debe estar entre 13,5 y 14,8 V. Con el motor apagado, 12,4 a 12,8 V es normal.	发动机运转时应在 13.5 到 14.8 V 之间。熄火时 12.4 到 12.8 V 属正常。
+Normal en marcha: 85 a 98 °C. También avisa si sube más de 4 °C por minuto sobre 95 °C.	行驶中正常：85 到 98 °C。超过 95 °C 后每分钟升高超过 4 °C 也会提醒。
+Cuánto corrige el computador la mezcla. Positivo = le falta combustible (fuga de aire); negativo = le sobra.	电脑对混合气的修正量。正值 = 燃油不足（漏气）；负值 = 燃油过多。
+Solo informativo: este dato no genera alertas.	仅供参考：此数据不会触发报警。
+VEHÍCULO	车辆
+Qué muestra cada tarjeta	各卡片显示什么
+Música, el monitor del vehículo (temperatura, voltaje, RPM y alertas) o un gráfico en vivo	音乐、车辆监测（温度、电压、转速和报警）或实时图表
+Gráfico en vivo	实时图表
+Gráfico del reproductor	播放器卡片图表
+Dato del escáner que se grafica (últimos 5 minutos)	要绘制的诊断仪数据（最近 5 分钟）
+Tarjeta del centro	中间卡片
+El mapa, el monitor del vehículo o un gráfico en vivo. Sin el mapa, Android Auto y CarPlay se abren desde la barra de botones	地图、车辆监测或实时图表。没有地图时，Android Auto 和 CarPlay 从按钮栏打开
+Gráfico del centro	中间卡片图表
+Velocidad (GPS)	车速（GPS）
+Recuadro de la velocidad	车速框
+La velocidad del GPS o, en grande, otro dato del escáner (por ejemplo la temperatura del refrigerante)	GPS 车速，或以大字显示其他诊断仪数据（例如冷却液温度）
+Esta tarjeta	此卡片
+Cambiar esta tarjeta…	更换此卡片…
+¿Qué dato graficar?	绘制哪项数据？
+Cambiar qué muestra…	更改显示内容…
+◀  Mover a la izquierda	◀  向左移动
+Mover a la derecha  ▶	向右移动  ▶
+Ancho de la tarjeta…	卡片宽度…
+Ancho de la tarjeta	卡片宽度
+Volver al orden y tamaño de siempre	恢复默认顺序和大小
+Ya está a la izquierda	已经在最左边
+Ya está a la derecha	已经在最右边
+Ancha	宽
+Muy ancha	很宽
+✋  Ajustar con el dedo (mover y cambiar tamaño)	✋  用手指调整（移动和改变大小）
+Arrastra la manija entre dos tarjetas para cambiar el ancho · arrastra una tarjeta para moverla	拖动两张卡片之间的手柄可改变宽度 · 拖动卡片可移动它
+se ajusta solo	自动调整
+VIAJE	行程
+ALTITUD	海拔
+pendiente —	坡度 —
+Mantén presionado para reiniciar el viaje o cambiar los widgets	长按可重置行程或更换小组件
+Quitar este acceso	移除此快捷方式
+Acceso directo {}	快捷方式 {}
+Altitud, pendiente y rumbo	海拔、坡度和方向
+Viaje (km, tiempo, consumo)	行程（公里、时间、油耗）
+Dato del vehículo…	车辆数据…
+Accesos directos (3 apps)	快捷方式（3 个应用）
+Dato del vehículo	车辆数据
+Widget	小组件
+Reiniciar el viaje	重置行程
+Quitar la franja	移除横条
+Franja de widgets	小组件横条
+¿Qué dato mostrar?	显示哪项数据？
+Viaje reiniciado	行程已重置
+Quitar la franja de widgets de abajo	移除下方的小组件横条
+Franja de widgets debajo (altitud, viaje, apps…)	下方小组件横条（海拔、行程、应用…）
+Arrastra las manijas para cambiar tamaños · arrastra una tarjeta para moverla · toca un widget para cambiarlo	拖动手柄可改变大小 · 拖动卡片可移动它 · 点击小组件可更换
+Agregar franja de widgets	添加小组件横条
+Agregar un widget	添加小组件
+Ajustar tamaños con el dedo	用手指调整大小
+Quitar este widget	移除此小组件
+Accesos directos (apps)	快捷方式（应用）
+MÚSICA	音乐
+Música (canción y controles)	音乐（歌曲和控制）
+Arrastra las manijas para cambiar tamaños · arrastra una tarjeta para moverla · toca un widget para cambiarlo · ✕ oculta una tarjeta	拖动手柄可改变大小 · 拖动卡片可移动它 · 点击小组件可更换 · ✕ 隐藏卡片
+Ocultar la tarjeta del vehículo	隐藏车辆卡片
+Ocultar la tarjeta de música	隐藏音乐卡片
+Mostrar la tarjeta del vehículo	显示车辆卡片
+Mostrar la tarjeta de música	显示音乐卡片
+La IA recibe solo el código, el vehículo que escribiste y los datos del motor; nunca tu ubicación. El VIN solo se envía si lo activas aquí. Cada consulta la cobra tu proveedor con tu API key.	AI 只会收到故障码、你填写的车辆和发动机数据，绝不会收到你的位置。只有在这里开启后才会发送 VIN。每次查询由你的服务商按你的 API 密钥计费。
+Apps de Android Auto / CarPlay con notificación: {} · multimedia: {}	有通知的 Android Auto / CarPlay 应用：{} · 媒体：{}
+▶ sin nada sonando abre tu app de música: {}	▶ 没有播放时打开你的音乐应用：{}
+no (Android Auto / CarPlay conectado)	否（Android Auto / CarPlay 已连接）
+Música de cualquier app (Android 5+): {}	任意应用的音乐（Android 5+）：{}
+no aplica en este Android	此 Android 版本不支持
+acceso a notificaciones {} · lector conectado {}	通知访问权限 {} · 读取器已连接 {}
+SÍ	是
+NO	否
+Sonido de música en el sistema: {}	系统中的音乐声音：{}
+Sesiones multimedia: {}	媒体会话：{}
+ninguna (ninguna app publica lo que suena)	无（没有应用发布正在播放的内容）
+el lector no arrancó	读取器未启动
+sin acceso ({})	无权访问（{}）
+Pantalla HCN (servicio sourceinfo): {}	HCN 屏幕（sourceinfo 服务）：{}
+no aplica (esta pantalla no es HCN)	不适用（此屏幕不是 HCN）
+no se probó	未测试
+conectado, se consulta cada 2 s (sin avisos)	已连接，每 2 秒查询一次（无通知）
+conectado, con avisos del servicio	已连接，有服务通知
+Bluetooth del sistema (AVRCP): {}	系统蓝牙（AVRCP）：{}
+ningún aviso	无通知
+{} avisos, el último hace {} s: {}	{} 条通知，最后一条在 {} 秒前：{}
+Tráfico en vivo: {}	实时路况：{}
+activo	开启
+inactivo	关闭
+fuente del equipo: {}	车机来源：{}
+última lectura: {}	最后读取：{}
+avisos recibidos: {}	收到的通知：{}
+etiquetas del archivo: {}	文件标签：{}
+{} s, hace {} s	{} 秒，{} 秒前
+simulado (gancho de prueba)	模拟（测试钩子）
+leída: «{}» — {} · {}/{} s · {}	已读取：«{}» — {} · {}/{} 秒 · {}
+«{}» — {} · {} · {} s	«{}» — {} · {} · {} 秒
+sonando	正在播放
+en pausa	已暂停
+estado ?	状态 ?
+Gris magnético	磁灰
+Blanco perla	珍珠白
+Negro profundo	深邃黑
+Gris platino	铂金灰
+Grafito	石墨灰
+Rojo carrera	赛道红
+Azul ártico	极地蓝
+Beige moderno	摩登米色
+Próximo mantenimiento	下次保养
+El carro del tema Carbono, visto desde arriba. También se cambia con una presión larga sobre el carro.	Carbono 主题的车辆俯视图。长按车辆也可以更换。
+Tarjetas limpias sobre un fondo carbón con textura y una luz suave desde abajo (o gris perla en claro). Tu vehículo en grande con el velocímetro y los dos mantenimientos más cercanos, el mapa con el reproductor y el clima flotando encima, y una barra de apps tipo píldora.	质感碳纤维背景上的简洁卡片，光线从左下方柔和照亮（浅色模式为珍珠灰）。大尺寸的车辆、速度表和最近的两项保养，地图上悬浮着播放器和天气，以及胶囊形的应用栏。
+# cuentarrevoluciones junto al velocímetro (Tach)
+Revoluciones junto al velocímetro	车速表旁显示转速
+Un cuentarrevoluciones chico al lado, con las RPM del escáner OBD (solo mientras está conectado)	在旁边显示一个小转速表，使用 OBD 扫描仪的转速（仅在连接时）
+# kilometraje con el escáner OBD (#52)
+Odómetro	里程表
+Kilometraje del auto (escáner OBD)	车辆里程（OBD 扫描仪）
+El kilometraje del auto es {} y ya toca el cambio de aceite (cada {}).	车辆里程为 {}，已到更换机油的时间（每 {} 更换一次）。
+# video en lugar del mapa (VideoCard)
+En la tarjeta del centro	在中间卡片中
+Mapa y video: desliza la tarjeta para pasar del mapa a los videos de la memoria y las USB	地图和视频：滑动卡片即可从地图切换到存储和U盘中的视频
+Mapa y video	地图和视频
+Carpeta de videos	视频文件夹
+Toca para elegir. Si no eliges una, busca en toda la memoria y en las USB	点按选择。不选择时会在整个存储和 U 盘中搜索
+Todas	全部
+Video en movimiento	行驶中的视频
+Sobre 5 km/h. La ley prohíbe ver video mientras se conduce	超过 5 km/h。法律禁止驾驶时观看视频
+Tapar siempre	始终遮盖
+Sin permiso de almacenamiento no se pueden buscar videos	没有存储权限，无法搜索视频
+Buscando videos…	正在搜索视频…
+videos	个视频
+No se puede reproducir aquí	无法在这里播放
+ábrelo en pantalla completa	请全屏打开
+Buscando videos en la memoria y las USB…	正在存储和 U 盘中搜索视频…
+No hay videos. Copia videos (MP4 o MKV) a la memoria o a una USB, o elige la carpeta en Ajustes → Mapa y clima.	没有视频。请把视频（MP4 或 MKV）复制到存储或 U 盘，或在 设置 → 地图和天气 中选择文件夹。
+Ver en pantalla completa	全屏观看
+No hay una app de video para la pantalla completa	没有可全屏播放的视频应用
+¿Quieres seguir viendo el video?	要继续观看视频吗？
+Imagen en pausa mientras manejas · el audio sigue	行驶中画面已暂停 · 声音继续播放
+Solo se muestra con el carro detenido	仅在车辆停止时显示
+Sin GPS ni escáner no se sabe si el carro va andando	没有GPS或扫描仪，无法判断车辆是否在行驶
+Elegir video	选择视频
+Cuidado al manejar	驾驶时请注意安全
+Mantén la vista en el camino. Ver video mientras manejas es peligroso y en muchos países está prohibido. Si sigues, lo haces bajo tu responsabilidad.	请注视道路。驾驶时观看视频很危险，并且在许多国家是违法的。如果继续，责任由你自行承担。
+Seguir viendo	继续观看
+Almacenamientos	存储位置
+No hay videos en esta carpeta	此文件夹中没有视频
+Sin videos	没有视频
+Reproduciendo	正在播放
+Miniatura en curso: se abre igual	正在生成缩略图：仍然打开
+Abrir	打开
+reintento	重试
+Preparado	就绪
+Primer cuadro	第一帧
+sin imagen	无画面
+La pantalla no puede mostrar la imagen de este video	屏幕无法显示此视频的画面
+Mantén presionado el botón de pantalla completa para abrirlo en VLC u otra app	长按全屏按钮，用 VLC 或其他应用打开
+Ningún video de la lista se pudo abrir	列表中的视频都无法打开
+sin video	无视频
+Diagnóstico del video	视频诊断
+Formato de cada video y lo que decodifica la pantalla	每个视频的格式以及屏幕能解码的内容
+Decodificadores de video	视频解码器
+Últimos videos	最近的视频
+Todavía no se ha abierto ningún video	尚未打开任何视频
+Se guarda en StradaDiag/video.txt	已保存到 StradaDiag/video.txt
+se leen con el video detenido	在视频停止时读取
+la pantalla no tiene decodificador	屏幕没有此解码器
+pide más de lo que decodifica la pantalla	超出屏幕的解码能力
+No compatible con esta pantalla	与此屏幕不兼容
+Conviértelo a H.264 de 720p o 1080p horizontal, a 30 cuadros por segundo	请转换为 H.264、720p 或 1080p 横屏、每秒 30 帧
+Sin miniatura	无缩略图
+Leer varios datos por consulta	每次查询读取多个数据
+Tu escáner no lo entiende: StradaOS lee de a un dato. Actívalo para volver a probar	你的扫描器不支持：StradaOS 逐个读取数据。打开以重新尝试
+Más rápido. Apágalo si tu escáner se desconecta a cada rato	更快。如果扫描器频繁断开，请关闭
+Miniatura tomada del video	从视频截取的缩略图
+Enorme	超大
+«Muy grande» y «Enorme» también agrandan los nombres	“特大”和“超大”也会放大名称
+Buscar carátulas en internet	在网上查找专辑封面
+Si la canción llega sin carátula (p. ej. por Bluetooth), la busca en MusicBrainz y Cover Art Archive y, si no está, en iTunes o Deezer. Solo se envían el título y el artista	如果歌曲没有封面（例如通过蓝牙播放），会在 MusicBrainz 和 Cover Art Archive 中查找，找不到时再到 iTunes 或 Deezer 查找。只发送歌名和歌手
+Borrar carátulas guardadas	删除已保存的封面
+Las que se bajaron de internet y se guardaron en el equipo	从网上下载并保存在设备上的封面
+Carátulas borradas	封面已删除
+Probando…	正在测试…
+Probar la búsqueda de carátulas	测试封面搜索
+Prueba cada servidor con la canción que suena y muestra el error exacto	用正在播放的歌曲测试每个服务器并显示确切错误
+Prueba de carátulas	封面测试
+Se guarda en StradaDiag/caratulas.txt	保存在 StradaDiag/caratulas.txt
+# mapa: navegar hasta aquí y posición del carro (#68)
+Navegar hasta aquí	导航到这里
+Posición del carro	车辆位置
+Abajo: al navegar ves más camino por delante (con el mapa según tu dirección)	底部：导航时可看到前方更多道路（地图按行驶方向显示时）
+Centro	居中
+Abajo	底部
+# 2.38: bienvenida (#80, #48) y exportar la app Bluetooth de fábrica (#79)
+Bienvenida al encender	开机欢迎
+Una luz pasa detrás del logo y del nombre, todo se ilumina y te saluda (unos 7 segundos). Tócala para saltarla	一道光从标志和名称后方缓缓扫过，随后全部点亮并向你问候（约 7 秒）。轻触可跳过
+Saludo por voz	语音问候
+Con la voz de la pantalla, sin internet. Si no hay voz para tu idioma, solo sale el texto	使用屏幕自带的语音，无需联网。如果没有你所用语言的语音，只显示文字
+Ver la bienvenida	查看欢迎动画
+Para que te salude por tu nombre, escríbelo en Tu vehículo → Tu nombre	若想按名字问候你，请在 你的车辆 → 你的名字 中填写
+No se encontró una voz en esta pantalla	此屏幕上未找到语音
+No hay voz para este idioma en esta pantalla: solo se muestra el texto	此屏幕没有该语言的语音：只显示文字
+Exportar la app de Bluetooth de fábrica	导出原厂蓝牙应用
+Si la música Bluetooth no aparece en el inicio: guarda esa app en un archivo .zip (en la pantalla o en una USB) para enviarlo y que StradaOS aprenda a leerla. Sin ADB	如果主屏幕上不显示蓝牙音乐：把该应用保存为 .zip 文件（存到屏幕或 U 盘），发送出去，让 StradaOS 学会读取它。无需 ADB
+Exportar app Bluetooth	导出蓝牙应用
+No se encontraron apps de Bluetooth de fábrica	未找到原厂蓝牙应用
+Todas las de Bluetooth y música de fábrica (recomendado)	所有原厂蓝牙和音乐应用（推荐）
+detectada	已检测到
+¿Qué app exportar?	要导出哪个应用？
+¿Dónde guardar el archivo?	文件保存到哪里？
+No se pudo exportar	导出失败
+No se pudo guardar el archivo	无法保存文件
+Adjunta ese archivo .zip en tu reporte de GitHub (o en el mensaje donde te lo pidieron). Si pesa más de 25 MB, súbelo a Google Drive y comparte el enlace.	请把这个 .zip 文件附加到你的 GitHub 报告中（或附在要求你提供它的消息里）。如果超过 25 MB，请上传到 Google Drive 并分享链接。
+Exportación lista	导出完成
+Tarjetas sobrias en tres columnas con tu color de acento: el reproductor alto con la carátula grande (se esconde hacia un lado y el mapa se agranda), el mapa con la ciudad, la hora en grande, el clima de los próximos días y el próximo mantenimiento con tres accesos a tus apps. La barra de apps va abajo o a un costado.	三栏简洁卡片，使用你的强调色：带大封面的高播放器（可滑到一侧隐藏，地图随之变大）、显示城市的地图、大号时钟、未来几天的天气，以及下一次保养和三个应用快捷方式。应用栏位于底部或一侧。
+Acceso directo	快捷方式
+Cambiar la app	更换应用
+Quitar el acceso	移除快捷方式
+No se pudo abrir la app. Déjala presionada para elegir otra.	无法打开该应用。长按可选择其他应用。
+Está oculta en Barra de apps → Diseño de la barra. A los costados, las tarjetas llegan hasta abajo.	已在「应用栏 → 栏布局」中隐藏。放在两侧时，卡片会延伸到底部。
+A los costados, las tarjetas llegan hasta abajo.	放在两侧时，卡片会延伸到底部。
+Un tablero en píldora con tu color de acento: el velocímetro deportivo y el mapa redondos con el logo al medio, y la hora, el clima y la fecha en su pestaña. Desliza la píldora para agrandar el mapa o ver un video. Abajo, el reproductor con la carátula redonda y tus próximos mantenimientos (cámbialos de lado). La barra de apps va a un costado o abajo.	胶囊形仪表盘，使用你的强调色：运动风速度表和地图呈圆形，标志居中，标签上显示时间、天气和日期。滑动胶囊可放大地图或观看视频。下方是带圆形封面的播放器和即将到来的保养项目（可交换左右位置）。应用栏可放在一侧或底部。
+Próximos mantenimientos	即将到来的保养
+Los mantenimientos van del otro lado.	保养项目放在另一侧。
+A un costado o abajo de todo.	放在一侧或最底部。
+Está oculta en Barra de apps → Diseño de la barra.	已在「应用栏 → 栏布局」中隐藏。
+# ícono propio de cada app: el mismo para los dos temas o uno para cada tema
+Editar ícono	编辑图标
+El mismo en los dos temas	两个主题相同
+Uno para cada tema	每个主题各一个
+Toca un ícono para cambiarlo. Mejor una imagen PNG cuadrada con fondo transparente	点击图标即可更换。最好使用透明背景的方形 PNG 图片
+Ícono para los dos temas	两个主题的图标
+Ícono para el tema claro	浅色主题的图标
+Ícono para el tema oscuro	深色主题的图标
+Ícono original	原始图标
+Elige la imagen	选择图片
+Buscando imágenes…	正在查找图片…
+Abriendo la imagen…	正在打开图片…
+No encontré imágenes (.png/.jpg). Cópialas a la memoria USB o a Download.	未找到图片（.png/.jpg）。请将它们复制到 USB 存储设备或 Download 文件夹。
+No se pudo guardar el ícono	无法保存图标
+# 2.41: modo del mapa aparte (#86), unidad de los mantenimientos (#87) y reproducir al encender (#60)
+Modo del mapa	地图模式
+Aparte del tema de la interfaz. Auto: por horario. Sistema: sigue el modo oscuro de la pantalla	与界面主题分开。自动：按时间表。系统：跟随屏幕的深色模式
+Igual que la interfaz	与界面相同
+Mapa oscuro desde	地图深色开始于
+Mapa claro desde	地图浅色开始于
+La de tu tablero, para el aceite y los mantenimientos (p. ej. un carro importado que marca millas)	仪表盘使用的单位，用于机油和保养（例如显示英里的进口车）
+Como la velocidad	与速度相同
+Reproducir al abrir	打开时播放
+Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	请应用开始播放。几乎所有音乐应用都支持；部分原厂收音机不支持
+No elegiste ninguna imagen: el ícono queda como estaba. Toca Claro u Oscuro para elegir una	你没有选择任何图片：图标保持不变。点按“浅色”或“深色”来选择一张
+# 2.41: aviso contra páginas falsas (stradaos.com)
+Cuidado con las estafas	谨防诈骗
+StradaOS es gratis y no se vende. stradaos.com y páginas parecidas no son nuestras: no pagues ni descargues nada de ahí. Las únicas fuentes oficiales son:	StradaOS 免费且不出售。stradaos.com 及类似网站不属于我们：请勿在那里付款或下载任何内容。唯一的官方来源是：
+Si algún día hay una página nueva, lo anunciaremos aquí y donde siempre hemos promocionado StradaOS.	如果将来有新网站，我们会在这里以及我们一直推广 StradaOS 的地方公布。
+Descarga oficial	官方下载
+StradaOS es gratis. Descárgalo solo desde GitHub o desde nuestra página	StradaOS 免费。请只从 GitHub 或我们的网站下载
+StradaOS es gratis y no se vende. Las únicas fuentes oficiales son GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página:	StradaOS 免费且不出售。唯一的官方来源是 GitHub（github.com/lordnordic-debug/StradaOS）和我们的网站：
+# 2.42 (Bloque 28): opciones según el tema, Personalización y Ajustes en grupos
+Con {} el reproductor va sobre el mapa	在 {} 中播放器位于地图上
+Con {} las tarjetas tienen un lugar fijo	在 {} 中卡片位置固定
+{} siempre muestra tu vehículo	{} 始终显示你的车辆
+{} no tiene tarjeta del vehículo	{} 没有车辆卡片
+{} tiene su propio velocímetro	{} 有自己的速度表
+Con {} se navega con «Ir a…» del mapa	在 {} 中通过地图上的“前往…”导航
+La barra de {} no tiene espacio para los nombres	{} 的栏没有空间显示名称
+{} tiene su propia tarjeta de mantenimientos	{} 有自己的保养卡片
+Tema en uso: {}	当前主题：{}
+Las opciones atenuadas no cambian nada con este tema. Vuelven a funcionar si cambias de tema.	变暗的选项在此主题下不起作用。更换主题后会重新生效。
+Cambiar tema	更换主题
+Con un tema premium, la barra se ve o se oculta. El lado está aquí debajo si el tema lo permite	使用高级主题时，栏只能显示或隐藏。如果主题允许，位置设置在下方
+Visible	显示
+Lado de la barra	栏的位置
+Del lado del conductor (volante a la derecha: Derecha)	驾驶员一侧（右舵车：右）
+Con {}, Muy grande y Enorme se ven como Grande	在 {} 中，“特大”和“巨大”显示为“大”
+Botones del mapa	地图按钮
+Ajustes de {}	{} 设置
+Pantalla	屏幕
+Tu carro	你的车
+Aurora y Cobalto son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de StradaOS siguen siendo gratis.	Aurora 和 Cobalto 免费。其他主题通过捐赠 5 美元解锁，两个主题 8 美元。StradaOS 的所有功能仍然免费。
+Aurora y Cobalto son gratis. Los demás se desbloquean con una donación. Todas las funciones de StradaOS siguen siendo gratis.	Aurora 和 Cobalto 免费。其他主题通过捐赠解锁。StradaOS 的所有功能仍然免费。
+Quitar	移除
+Ver más	更多
+Vista del mapa	地图视图
+3D: el mapa se inclina y ves más camino por delante (mejor con «Según tu dirección»). Si la pantalla va lenta, vuelve a 2D	3D：地图倾斜，可以看到前方更多道路（配合「行驶方向」效果最佳）。如果屏幕变卡，请切回 2D
+Nombre de la calle	街道名称
+Debajo del carro, como en Waze. Con el mapa sin conexión sale del archivo .map; si no, se pregunta por internet	显示在车辆下方，就像 Waze。使用离线地图时从 .map 文件读取；否则通过网络查询
+Mapa en 3D (inclinado) y nombre de la calle	3D（倾斜）地图和街道名称
+nombre de la calle desde el mapa sin conexión	街道名称来自离线地图
+nombre de la calle por internet (Photon)	街道名称通过网络查询（Photon）

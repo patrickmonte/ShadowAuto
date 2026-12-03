@@ -17,12 +17,15 @@ public class ApkProvider extends ContentProvider {
 
     private static final java.security.SecureRandom RNG = new java.security.SecureRandom();
 
-    static Uri share(File f) {
+    static Uri share(File f) { return share(f, ".apk"); }
+
+    /** Igual, para otros archivos (un video para abrirlo en VLC); el tipo sale de la extensión. */
+    static Uri share(File f, String ext) {
         byte[] b = new byte[12];
         RNG.nextBytes(b);
-        StringBuilder sb = new StringBuilder(28);
+        StringBuilder sb = new StringBuilder(24 + (ext != null ? ext.length() : 0));
         for (byte x : b) sb.append(String.format(java.util.Locale.US, "%02x", x & 0xff));
-        String token = sb.append(".apk").toString();
+        String token = sb.append(ext != null ? ext : "").toString();
         synchronized (files) {
             if (files.size() > 16) files.clear();
             files.put(token, f);
@@ -40,7 +43,13 @@ public class ApkProvider extends ContentProvider {
         return ParcelFileDescriptor.open(f, ParcelFileDescriptor.MODE_READ_ONLY);
     }
 
-    @Override public String getType(Uri uri) { return "application/vnd.android.package-archive"; }
+    @Override public String getType(Uri uri) {
+        String s = uri.getLastPathSegment();
+        if (s != null && (s.endsWith(".mp4") || s.endsWith(".m4v"))) return "video/mp4";
+        if (s != null && s.endsWith(".mkv")) return "video/x-matroska";
+        if (s != null && VideoCard.isVideo(s)) return "video/*";
+        return "application/vnd.android.package-archive";
+    }
     @Override public Cursor query(Uri u, String[] p, String s, String[] a, String o) { return null; }
     @Override public Uri insert(Uri u, ContentValues v) { return null; }
     @Override public int delete(Uri u, String s, String[] a) { return 0; }

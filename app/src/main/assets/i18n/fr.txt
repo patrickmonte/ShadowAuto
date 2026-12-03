@@ -934,3 +934,1100 @@ Gris suave	Gris doux
 Ámbar	Ambre
 Ver ahora	Voir maintenant
 Toca la pantalla para volver	Touchez l'écran pour revenir
+# 2.23: navegación en el mapa de StradaOS (código base de nothanks91, PR #31/#35)
+Ir a…	Aller à…
+Recalculando…	Recalcul…
+Llegaste a tu destino	Vous êtes arrivé à destination
+Activa el mapa en vivo en Ajustes → Mapa y clima	Activez la carte en direct dans Réglages → Carte et météo
+Escribe una dirección o lugar	Saisissez une adresse ou un lieu
+RECIENTES	RÉCENTS
+¿A dónde vamos?	On va où ?
+Buscar	Rechercher
+Detener	Arrêter
+Buscando…	Recherche…
+No se pudo buscar	Recherche impossible
+No se encontraron resultados	Aucun résultat trouvé
+Resultados	Résultats
+Esperando señal GPS para calcular la ruta	En attente du signal GPS pour calculer l'itinéraire
+Calculando ruta…	Calcul de l'itinéraire…
+No se pudo calcular la ruta	Impossible de calculer l'itinéraire
+Cambiar destino	Changer de destination
+Silenciar voz de guía	Couper le guidage vocal
+Activar voz de guía	Activer le guidage vocal
+Vista Norte arriba	Vue nord en haut
+Vista en dirección de marcha	Vue dans le sens de la marche
+Abrir en otra app	Ouvrir dans une autre appli
+Detener navegación	Arrêter la navigation
+Navegación en el mapa	Navigation sur la carte
+Voz activada	Voix activée
+Voz silenciada	Voix coupée
+En el mapa de StradaOS	Sur la carte de StradaOS
+Se abre con el botón del mapa (Waze, Maps, OsmAnd… o integrada en el mapa)	S'ouvre avec le bouton de la carte (Waze, Maps, OsmAnd… ou intégrée à la carte)
+Voz de navegación	Guidage vocal
+Indicaciones paso a paso habladas durante el recorrido	Indications vocales étape par étape pendant le trajet
+★  En el mapa de StradaOS (integrada)	★  Sur la carte de StradaOS (intégrée)
+Guardado: Navegación en el mapa	Enregistré : Navigation sur la carte
+Coordenadas	Coordonnées
+No se encontró ruta	Aucun itinéraire trouvé
+Ruta recalculada	Itinéraire recalculé
+Sal por {}	Partez par {}
+Inicia el recorrido	Commencez le trajet
+En la rotonda, salida {} hacia {}	Au rond-point, sortie {} vers {}
+En la rotonda, toma la salida {}	Au rond-point, prenez la sortie {}
+En la rotonda, sigue hacia {}	Au rond-point, continuez vers {}
+En la rotonda, toma la salida	Au rond-point, prenez la sortie
+Haz un giro en U en {}	Faites demi-tour sur {}
+Haz un giro en U	Faites demi-tour
+Gira levemente a la derecha en {}	Tournez légèrement à droite sur {}
+Gira levemente a la derecha	Tournez légèrement à droite
+Gira a la derecha en {}	Tournez à droite sur {}
+Gira a la derecha	Tournez à droite
+Gira fuerte a la derecha en {}	Tournez franchement à droite sur {}
+Gira fuerte a la derecha	Tournez franchement à droite
+Gira levemente a la izquierda en {}	Tournez légèrement à gauche sur {}
+Gira levemente a la izquierda	Tournez légèrement à gauche
+Gira a la izquierda en {}	Tournez à gauche sur {}
+Gira a la izquierda	Tournez à gauche
+Gira fuerte a la izquierda en {}	Tournez franchement à gauche sur {}
+Gira fuerte a la izquierda	Tournez franchement à gauche
+Incorpórate a {}	Insérez-vous sur {}
+Toma el desvío	Prenez la bretelle
+Continúa por {}	Continuez sur {}
+Sigue recto	Continuez tout droit
+En {}	Dans {}
+Sin conexión · vuelve a la ruta	Hors ligne · revenez sur l'itinéraire
+Casa	Maison
+Trabajo	Travail
+Toca para guardar GPS	Touchez pour enregistrer le GPS
+Ir ahora	Y aller
+Actualizar con GPS actual	Mettre à jour avec le GPS actuel
+Eliminado	Supprimé
+Esperando señal GPS para guardar ubicación	En attente du signal GPS pour enregistrer le lieu
+Guardado en Casa	Enregistré comme Maison
+Guardado en Trabajo	Enregistré comme Travail
+Gasolina	Carburant
+Salud	Santé
+Parqueo	Stationnement
+Comida	Restauration
+FAVORITOS	FAVORIS
+Quitar de favoritos	Retirer des favoris
+Añadir a favoritos	Ajouter aux favoris
+Guardar como Casa	Enregistrer comme Maison
+Guardar como Trabajo	Enregistrer comme Travail
+Añadido a favoritos	Ajouté aux favoris
+Quitado de favoritos	Retiré des favoris
+Ruta aproximada (mapa local sin conexión)	Itinéraire approximatif (carte locale hors ligne)
+Ruta guardada (sin conexión)	Itinéraire enregistré (hors ligne)
+Recalcular ruta	Recalculer l'itinéraire
+ruta guardada	itinéraire enregistré
+sin conexión · aproximada	hors ligne · approximatif
+aproximada	approximatif
+Para rutas largas o sin mapa local hace falta internet	Internet est nécessaire pour les longs trajets ou sans carte locale
+Mapa local	Carte locale
+Pueblo	Village
+Barrio	Quartier
+Calle	Rue
+Estación de servicio	Station-service
+Hospital	Hôpital
+Clínica	Clinique
+Farmacia	Pharmacie
+Parqueadero	Parking
+Restaurante	Restaurant
+Cafetería	Café
+Supermercado	Supermarché
+Hotel	Hôtel
+Aeropuerto	Aéroport
+Estación	Gare
+Lugar	Lieu
+con tráfico	avec trafic
+Tráfico en vivo activado	Trafic en direct activé
+Tráfico en vivo	Trafic en direct
+Muestra congestión en el mapa y evita trancones (usa clave gratis de TomTom)	Affiche les bouchons sur la carte et les évite (clé TomTom gratuite)
+Clave gratis de TomTom	Clé TomTom gratuite
+Para capas de tráfico y rutas con tráfico (regístrate gratis en developer.tomtom.com)	Pour les couches et itinéraires avec trafic (inscription gratuite sur developer.tomtom.com)
+Clave API gratis de TomTom	Clé API TomTom gratuite
+Capa de tráfico propia (avanzado)	Couche de trafic personnalisée (avancé)
+URL transparente de tráfico con {z}/{x}/{y}	URL transparente de trafic avec {z}/{x}/{y}
+URL capa de tráfico {z}/{x}/{y} (vacío = automático)	URL de la couche de trafic {z}/{x}/{y} (vide = automatique)
+Servidor de rutas OSRM (avanzado)	Serveur d'itinéraires OSRM (avancé)
+URL propia compatible con OSRM (vacío = automático)	URL personnalisée compatible OSRM (vide = automatique)
+URL servidor OSRM (vacío = automático)	URL du serveur OSRM (vide = automatique)
+Compatibilidad TLS en rutas	Compatibilité TLS des itinéraires
+Para radios antiguas donde falle el HTTPS de rutas o búsqueda	Pour les autoradios anciens où le HTTPS des itinéraires ou de la recherche échoue
+Mostrando hora de llegada	Affichage de l'heure d'arrivée
+Mostrando tiempo restante	Affichage du temps restant
+Ir a Casa	Aller à la Maison
+Ir a Trabajo	Aller au Travail
+Configura «{}» primero en Navegación	Configurez d'abord « {} » dans Navigation
+PARADAS	ÉTAPES
+Limpiar	Effacer
+Modo parada activo: elige una parada	Mode étape actif : choisissez une étape
+Buscar parada intermedia	Rechercher une étape
+Añadir parada en ruta	Ajouter une étape sur l'itinéraire
+Elegir destino final	Choisir la destination finale
+Añadir como parada	Ajouter comme étape
+Parada añadida	Étape ajoutée
+Elegir parada	Choisir une étape
+Elegir ruta	Choisir l'itinéraire
+Ruta	Itinéraire
+Más rápida	Plus rapide
+Mostrar tiempo restante	Afficher le temps restant
+Mostrar hora de llegada	Afficher l'heure d'arrivée
+Evitar peajes	Éviter les péages
+Intenta evitar vías de peaje al calcular la ruta	Essaie d'éviter les routes à péage lors du calcul
+Evitar autopistas	Éviter les autoroutes
+Intenta evitar autopistas o vías rápidas	Essaie d'éviter les autoroutes et voies rapides
+Rutas alternativas	Itinéraires alternatifs
+Muestra 2 o 3 opciones de ruta antes de iniciar	Propose 2 ou 3 itinéraires avant de partir
+Muestra la hora estimada en lugar del tiempo restante	Affiche l'heure d'arrivée estimée au lieu du temps restant
+En 500 metros	Dans 500 mètres
+En 150 metros	Dans 150 mètres
+En 500 pies	Dans 500 pieds
+En un cuarto de milla	Dans un quart de mile
+Parada intermedia	Étape intermédiaire
+# 2.24: Personalización (temas)
+Personalización	Personnalisation
+Cambia el aspecto de la pantalla de inicio con un toque. Puedes seguir ajustando cada detalle en las demás secciones.	Changez l'apparence de l'écran d'accueil d'une touche. Vous pouvez toujours régler chaque détail dans les autres sections.
+Temas gratis	Thèmes gratuits
+Temas premium	Thèmes premium
+Próximamente	Bientôt
+Temas exclusivos para quienes apoyan StradaOS con una donación. Todas las funciones siguen siendo gratis.	Des thèmes exclusifs pour ceux qui soutiennent StradaOS par un don. Toutes les fonctions restent gratuites.
+En uso	Utilisé
+Tema aplicado:	Thème appliqué :
+Clásico	Classique
+Música a la izquierda	Musique à gauche
+Mapa amplio	Carte large
+Minimalista	Minimaliste
+Vehículo a la izquierda, mapa en el centro y música a la derecha	Véhicule à gauche, carte au centre et musique à droite
+Mapa arriba; debajo, vehículo a la izquierda y música a la derecha	Carte en haut ; en dessous, véhicule à gauche et musique à droite
+Música a la izquierda, mapa en el centro y vehículo a la derecha	Musique à gauche, carte au centre et véhicule à droite
+Mapa arriba; debajo, música a la izquierda y vehículo a la derecha	Carte en haut ; en dessous, musique à gauche et véhicule à droite
+Sin tarjeta del vehículo: mapa más ancho, velocímetro abajo a la izquierda y música a la derecha	Sans carte du véhicule : carte plus large, compteur en bas à gauche et musique à droite
+Sin tarjeta del vehículo: mapa más alto con el velocímetro abajo a la izquierda y la música a lo ancho	Sans carte du véhicule : carte plus haute avec le compteur en bas à gauche et la musique sur toute la largeur
+Música a la izquierda, velocímetro abajo a la derecha, panel de conexión plegado y barra compacta	Musique à gauche, compteur en bas à droite, panneau de connexion replié et barre compacte
+Mapa casi completo: velocímetro abajo a la derecha, panel de conexión plegado, música a lo ancho y barra compacta	Carte presque entière : compteur en bas à droite, panneau de connexion replié, musique sur toute la largeur et barre compacte
+Cada tema se adapta solo a la orientación de la pantalla.	Chaque thème s'adapte tout seul à l'orientation de l'écran.
+Tema premium	Thème premium
+Aurora en uso	Aurora utilisé
+El tema arma la pantalla de inicio. Las tarjetas, la barra y el velocímetro de aquí se usan otra vez al quitarlo en Personalización.	Le thème organise l'écran d'accueil. Les cartes, la barre et le compteur d'ici reviennent quand vous le retirez dans Personnalisation.
+Tema premium quitado	Thème premium retiré
+Premium	Premium
+Fondo con un arco de color difuminado y granulado, tarjetas translúcidas, la hora en grande con música, vehículo y clima arriba, el mapa a lo ancho y una barra tipo píldora. El botón «Solo mapa» agranda el mapa.	Fond avec un arc de couleur doux et granuleux, cartes translucides, grande horloge avec musique, véhicule et météo en haut, carte sur toute la largeur et barre en forme de pilule. Le bouton « Carte seule » agrandit la carte.
+Sigue el modo claro u oscuro de Apariencia.	Suit le mode clair ou sombre de l'Apparence.
+Quitar el tema premium	Retirer le thème premium
+Aplicar	Appliquer
+Versión de prueba: se puede aplicar sin código.	Version de test : s'applique sans code.
+Disponible pronto con una donación. Todas las funciones siguen siendo gratis.	Bientôt disponible avec un don. Toutes les fonctions restent gratuites.
+Cobalto	Cobalt
+Azul noche en tres columnas: el mapa se difumina hasta el reproductor de carátula redonda, y tu vehículo muestra el velocímetro arriba, su foto en el medio y el mantenimiento abajo. La temperatura va sobre el mapa.	Bleu nuit sur trois colonnes : la carte se fond jusqu'au lecteur à pochette ronde, et votre véhicule affiche le compteur en haut, sa photo au milieu et l'entretien en bas. La température est au-dessus de la carte.
+Gratis	Gratuit
+Gratis para todos. Los próximos temas premium se desbloquearán con una donación.	Gratuit pour tous. Les prochains thèmes premium se débloqueront avec un don.
+Radar	Radar
++ Añadir parada intermedia	+ Ajouter une étape
+incidente	incident
+incidentes	incidents
+incidente en la ruta	incident sur l'itinéraire
+incidentes en la ruta	incidents sur l'itinéraire
+Incidentes en la ruta	Incidents sur l'itinéraire
+Consulta cierres o accidentes una sola vez al calcular ruta (TomTom)	Vérifie les fermetures ou accidents une seule fois au calcul de l'itinéraire (TomTom)
+Límite y alerta de velocidad	Limite et alerte de vitesse
+Muestra la señal de límite en el mapa y avisa al excederlo	Affiche le panneau de limite sur la carte et alerte en cas de dépassement
+Tolerancia de exceso	Tolérance de dépassement
+Margen sobre el límite antes de activar alerta	Marge au-dessus de la limite avant l'alerte
+Sonido al exceder límite	Son en cas de dépassement
+Pitido de alerta cuando superas la tolerancia	Bip d'alerte quand vous dépassez la tolérance
+Alertas de radares sin conexión	Alertes radars hors ligne
+Avisa al acercarse a radares del mapa local .map	Alerte à l'approche des radars de la carte locale .map
+Vía cerrada	Route fermée
+Carril cerrado	Voie fermée
+Accidente	Accident
+Obras en la vía	Travaux
+Tráfico detenido	Circulation à l'arrêt
+Incidente en la vía	Incident sur la route
+Radar de velocidad adelante	Radar de vitesse devant
+Brillo de la pantalla	Luminosité de l'écran
+Amanecer y atardecer: se calcula con el GPS, sin internet. Brillo: para pantallas que bajan el brillo al encender las luces	Lever et coucher du soleil : calculés avec le GPS, sans internet. Luminosité : pour les écrans qui baissent quand on allume les phares
+Brillo actual	Luminosité actuelle
+Prende y apaga las luces del carro para ver cuánto cambia	Allumez et éteignez les phares pour voir de combien elle change
+Oscuro con brillo menor a	Sombre si la luminosité est sous
+Elige un nivel entre el brillo de día y el de noche	Choisissez un niveau entre la luminosité de jour et celle de nuit
+Esta pantalla no informa su brillo	Cet écran n'indique pas sa luminosité
+Países del Golfo	Pays du Golfe
+Irlanda del Norte	Irlande du Nord
+Islas Canarias	Îles Canaries
+Tiempo en StradaOS: {}	Temps dans StradaOS : {}
+Último tiempo por Bluetooth: {}	Dernier temps via Bluetooth : {}
+# Bloque 16 (2.25): tema premium Faro
+Fondo carbón (o perla en claro) con un haz de luz diagonal. A la izquierda, el velocímetro y un carro visto desde arriba que enciende los faros de noche; en el centro, el mapa integrado al fondo; a la derecha, el clima por horas y tus próximos mantenimientos, con el reproductor y la barra de apps debajo.	Fond anthracite (ou nacré en mode clair) avec un faisceau de lumière en diagonale. À gauche, le compteur de vitesse et une voiture vue de dessus qui allume ses phares la nuit ; au centre, la carte intégrée au fond ; à droite, la météo heure par heure et vos prochains entretiens, avec le lecteur et la barre d'applis en dessous.
+Color del carro	Couleur de la voiture
+El carro del tema Faro, visto desde arriba. También se cambia con una presión larga sobre el carro.	La voiture du thème Faro, vue de dessus. Elle se change aussi par un appui long sur la voiture.
+Intensidad del mapa	Intensité de la carte
+Qué tan visible es el mapa sobre el fondo. Auto lo pone más fuerte en las pantallas sencillas de los radios y suave en las de alta gama. Súbela si al sol no se ve bien.	Visibilité de la carte sur le fond. Auto la renforce sur les écrans simples des autoradios et l'adoucit sur les écrans haut de gamme. Augmentez-la si elle se voit mal au soleil.
+Baja	Faible
+Media	Moyenne
+Alta	Élevée
+Negro	Noir
+Sin mantenimientos programados	Aucun entretien programmé
+Toca para agregar uno	Touchez pour en ajouter un
+Navegar	Naviguer
+# 2.25: canción de las apps (acceso a notificaciones)
+Música sonando	Musique en cours
+Toca para ver la canción	Touchez pour voir le titre
+Ver la canción de tus apps	Voir le titre de vos applis
+Para mostrar la canción, el artista y la carátula de Spotify, YouTube Music y otras apps, StradaOS necesita «Acceso a notificaciones». Solo lo usa para leer lo que suena: no guarda ni envía nada.	Pour afficher le titre, l'artiste et la pochette de Spotify, YouTube Music et d'autres applis, StradaOS a besoin de l'« Accès aux notifications ». Il ne sert qu'à lire ce qui joue : rien n'est enregistré ni envoyé.
+No volver a mostrar	Ne plus afficher
+Esta pantalla no tiene el ajuste de «Acceso a notificaciones». Se puede activar una sola vez desde una computadora con ADB:	Cet écran n'a pas le réglage « Accès aux notifications ». On peut l'activer une seule fois depuis un ordinateur avec ADB :
+Spotify, YouTube Music y otras apps de la pantalla (acceso a notificaciones)	Spotify, YouTube Music et autres applis de l'écran (accès aux notifications)
+# Pantallas FYT: tema según las luces, espera para cambiar de tema y datos del carro
+Encendidas	Allumés
+Apagadas	Éteints
+Espera para pasar a oscuro	Délai avant de passer en sombre
+Cuánto debe durar el cambio (luces encendidas, poco brillo…) antes de oscurecer	Durée pendant laquelle le changement (feux allumés, faible luminosité…) doit durer avant de passer en sombre
+Espera para pasar a claro	Délai avant de passer en clair
+Útil si al apagar el carro de noche se apagan las luces y la pantalla pasa a claro de golpe	Utile si, en éteignant la voiture la nuit, les feux s'éteignent et l'écran passe brusquement en clair
+Sin espera	Aucun délai
+Marca de la pantalla	Marque de l'autoradio
+Genérica	Générique
+Detectada:	Détectée :
+No se detectó una marca con funciones propias	Aucune marque avec des fonctions propres n'a été détectée
+Datos del carro	Données de la voiture
+Lectura actual	Lecture actuelle
+Servicio com.syu.ms:	Service com.syu.ms :
+sin caja CAN	sans boîtier CAN
+Esperando datos	En attente de données
+Luces del carro	Feux de la voiture
+Sin datos	Aucune donnée
+sin conectar	non connecté
+conectando	connexion…
+conectado	connecté
+desconectado	déconnecté
+no se encontró com.syu.ms	com.syu.ms introuvable
+com.syu.ms no respondió	com.syu.ms n'a pas répondu
+com.syu.ms se reinició	com.syu.ms a redémarré
+Tema según las luces, batería y temperatura exterior	Thème selon les feux, batterie et température extérieure
+Pantallas FYT (com.syu.ms)	Autoradios FYT (com.syu.ms)
+luces detectadas	feux détectés
+Auto: por horario. Sistema: sigue las luces del carro (pantalla FYT)	Auto : selon l'horaire. Système : suit les feux de la voiture (autoradio FYT)
+Espera para cambiar de tema	Délai de changement de thème
+Evita cambios de golpe, p. ej. al apagar el carro de noche	Évite les changements brusques, p. ex. en éteignant la voiture la nuit
+Para seguirlas, elige Apariencia → Tema → Modo → Sistema	Pour les suivre, choisissez Apparence → Thème → Mode → Système
+Elige qué datos del carro se ven arriba, junto al Wi-Fi	Choisissez les données de la voiture affichées en haut, à côté du Wi-Fi
+Tensión de la batería	Tension de la batterie
+Medida por la pantalla; no necesita la caja CAN	Mesurée par l'autoradio ; pas besoin du boîtier CAN
+Temperatura exterior	Température extérieure
+Del sensor del carro; necesita la caja CAN	Du capteur de la voiture ; nécessite le boîtier CAN
+pantalla FYT detectada: elígela en Tu vehículo → Equipo	autoradio FYT détecté : choisissez-le dans Votre véhicule → Autoradio
+esta pantalla no informa las luces	cet autoradio ne signale pas les feux
+# 2.26: escáner OBD-II (panel del vehículo y ajustes)
+Escáner OBD-II	Scanner OBD-II
+Enciende el monitor del motor en «Escáner OBD-II»	Activez le moniteur du moteur dans « Scanner OBD-II »
+Conectando…	Connexion…
+Monitor del motor	Moniteur du moteur
+Está apagado: enciéndelo para conectar el escáner	Il est éteint : activez-le pour connecter le scanner
+Estado	État
+Abrir el panel del vehículo	Ouvrir le panneau du véhicule
+Medidores, alertas y códigos encima del tema que tengas	Jauges, alertes et codes par-dessus votre thème
+Diagnóstico	Diagnostic
+Qué vigila StradaOS y cuándo avisa por voz	Ce que StradaOS surveille et quand il prévient à voix haute
+Todo normal	Tout est normal
+Qué significan y qué hacer; borrarlos con el motor apagado	Ce qu'ils signifient et que faire ; effacez-les moteur coupé
+Cada dato que entrega tu auto, con gráficos	Chaque donnée fournie par votre voiture, avec graphiques
+Más	Plus
+Opcional: explica los códigos para tu auto en particular	Facultatif : explique les codes pour votre voiture
+Motor, protocolo, panel y escaneo completo	Moteur, protocole, panneau et analyse complète
+Bluetooth emparejado, Wi-Fi (IP y puerto) o un auto simulado para probar	Bluetooth appairé, Wi-Fi (IP et port) ou une voiture simulée pour essayer
+Empareja el escáner sin salir de StradaOS (clave 1234 o 0000)	Appairez le scanner sans quitter StradaOS (code 1234 ou 0000)
+Reconectar	Reconnecter
+Conectar al iniciar StradaOS	Connecter au démarrage de StradaOS
+Las alertas funcionan aunque estés en otra app (con una notificación fija)	Les alertes fonctionnent même dans une autre app (avec une notification permanente)
+Cómo conectar el escáner	Comment connecter le scanner
+1. Enchufa el escáner ELM327 en el conector OBD (bajo el volante) y pon el contacto.\n2. Bluetooth: emparéjalo con la clave 1234 o 0000. Wi-Fi: conecta la pantalla a la red del escáner y escribe su IP y puerto (casi siempre 192.168.0.10:35000).\n3. Elígelo arriba en «Escáner».	1. Branchez le scanner ELM327 sur la prise OBD (sous le volant) et mettez le contact.\n2. Bluetooth : appairez-le avec le code 1234 ou 0000. Wi-Fi : connectez l'autoradio au réseau du scanner et saisissez son IP et son port (presque toujours 192.168.0.10:35000).\n3. Choisissez-le ci-dessus dans « Scanner ».
+Lo que respondió el escáner (para reportar un problema)	Ce que le scanner a répondu (pour signaler un problème)
+Todo normal por ahora	Tout est normal pour l'instant
+Alerta	Alerte
+Aviso	Avertissement
+Avisos	Avertissements
+Habla aunque estés en Waze o con música	Parle même dans Waze ou avec la musique
+Abrir el panel con una alerta grave	Ouvrir le panneau en cas d'alerte grave
+Por ejemplo, el motor muy caliente o la batería que no carga	Par exemple, moteur très chaud ou batterie qui ne charge pas
+Más de 4 °C por minuto con el motor caliente	Plus de 4 °C par minute moteur chaud
+Cuándo avisa cada dato	Quand chaque donnée alerte
+Códigos guardados en el auto	Codes enregistrés dans la voiture
+El auto no tiene códigos guardados	La voiture n'a aucun code enregistré
+Se revisan al conectar y cada 30 segundos	Vérifiés à la connexion et toutes les 30 secondes
+Luz del motor encendida	Voyant moteur allumé
+El computador del motor confirmó una falla	Le calculateur moteur a confirmé une panne
+Con el motor apagado y el contacto puesto. Anota los códigos antes: no se puede deshacer	Moteur coupé et contact mis. Notez les codes avant : c'est irréversible
+Conecta el escáner para ver los datos	Connectez le scanner pour voir les données
+Gráficos	Graphiques
+Hasta 3 datos a la vez, de 1 a 30 minutos	Jusqu'à 3 données à la fois, de 1 à 30 minutes
+La tuya: cada consulta la cobra tu proveedor	La vôtre : chaque requête est facturée par votre fournisseur
+Privacidad	Confidentialité
+Qué se envía	Ce qui est envoyé
+Solo el código, el vehículo que escribas y los datos del motor de ese momento; nunca tu ubicación. Las respuestas se guardan en la pantalla	Seulement le code, le véhicule que vous indiquez et les données moteur du moment ; jamais votre position. Les réponses sont enregistrées dans l'autoradio
+Tu vehículo (para la IA)	Votre véhicule (pour l'IA)
+Marca, modelo, año, motor y caja	Marque, modèle, année, moteur et boîte
+Identifica tu auto de forma única. Apagado por defecto	Identifie votre voiture de façon unique. Désactivé par défaut
+Probar	Tester
+Pregunta por un código de ejemplo	Demande un code d'exemple
+Motor	Moteur
+Para calcular el consumo en motores sin sensor MAF	Pour calculer la consommation des moteurs sans capteur MAF
+Automático casi siempre; fuerza uno si el escáner no lo detecta	Presque toujours automatique ; forcez-en un si le scanner ne le détecte pas
+Panel del vehículo	Panneau du véhicule
+Lado del panel	Côté du panneau
+Pestaña en el borde	Onglet sur le bord
+Toca o desliza la pestaña para abrir el panel. Sin ella, ábrelo con un botón de la barra	Touchez ou faites glisser l'onglet pour ouvrir le panneau. Sans lui, ouvrez-le avec un bouton de la barre
+Informe de cada dato estándar y los propios de la marca. Solo lee	Rapport de chaque donnée standard et de celles du constructeur. Lecture seule
+Ver el último informe	Voir le dernier rapport
+Con un escáner ELM327 por Wi-Fi o Bluetooth: temperatura, batería, alertas por voz y códigos de falla	Avec un scanner ELM327 en Wi-Fi ou Bluetooth : température, batterie, alertes vocales et codes défaut
+También con la pestaña del borde o con un botón de la barra	Aussi avec l'onglet sur le bord ou un bouton de la barre
+Vehículo (OBD-II)	Véhicule (OBD-II)
+Sin elegir	Non choisi
+Apagada	Désactivée
+Alerta sobre	Alerte au-dessus de
+Alerta bajo	Alerte en dessous de
+Alerta sobre ±	Alerte au-dessus de ±
+No	Non
+Para que una IA explique los códigos, pon tu API key (Claude, Groq, Gemini u otra) en Ajustes → Tu vehículo → Escáner OBD-II → Inteligencia artificial. Las explicaciones se guardan en el equipo y después funcionan sin internet.	Pour qu'une IA explique les codes, saisissez votre clé API (Claude, Groq, Gemini ou autre) dans Réglages → Votre véhicule → Scanner OBD-II → Intelligence artificielle. Les explications sont enregistrées sur l'appareil et fonctionnent ensuite hors ligne.
+Se apaga la luz del motor y se borran los datos que usa el taller para diagnosticar; también se reinician los monitores de emisiones. No se puede deshacer y, si la falla sigue, el código volverá a aparecer. Anota los códigos antes.	Le voyant moteur s'éteint et les données utilisées par le garage pour le diagnostic sont effacées ; les moniteurs d'émissions sont aussi réinitialisés. C'est irréversible et, si la panne persiste, le code reviendra. Notez les codes avant.
+Ej.: Kia Picanto 2019 1.2 gasolina mecánico	Ex. : Kia Picanto 2019 1.2 essence manuelle
+Sin poner	Non définie
+Escaneando… el avance se ve en el estado del escáner	Analyse… la progression s'affiche dans l'état du scanner
+Todavía no hay un informe	Il n'y a pas encore de rapport
+Sin monitor activo	Aucun moniteur actif
+Sin códigos guardados	Aucun code enregistré
+Se revisan al conectar	Vérifiés à la connexion
+Ver todo	Tout voir
+1 activa	1 active
+{} activas	{} actives
+Vehículo	Véhicule
+Monitor del vehículo	Moniteur du véhicule
+Batería	Batterie
+Carga del motor	Charge moteur
+Acelerador	Papillon
+Aire de admisión	Air d'admission
+Combustible	Carburant
+Mezcla corta	Correction courte
+Mezcla larga	Correction longue
+Flujo de aire	Débit d'air
+Presión del múltiple	Pression collecteur
+Consumo del motor	Consommation moteur
+Consumo por hora	Consommation horaire
+Aceite del motor	Huile moteur
+Datos del motor	Données moteur
+Cilindrada del motor	Cylindrée du moteur
+Cilindrada del motor (litros)	Cylindrée du moteur (litres)
+Protocolo	Protocole
+CAN 11 bits · 500 kbps	CAN 11 bits · 500 kbps
+CAN 29 bits · 500 kbps	CAN 29 bits · 500 kbps
+CAN 11 bits · 250 kbps	CAN 11 bits · 250 kbps
+CAN 29 bits · 250 kbps	CAN 29 bits · 250 kbps
+Escribe un número entre 0,5 y 8	Saisissez un nombre entre 0,5 et 8
+Conectando con el escáner…	Connexion au scanner…
+Conectado	Connecté
+Esperando al auto (¿contacto apagado?)	En attente de la voiture (contact coupé ?)
+Escáner conectado. Vigilando el motor.	Scanner connecté. Surveillance du moteur.
+Se perdió la conexión con el escáner.	Connexion au scanner perdue.
+Códigos borrados.	Codes effacés.
+El auto no aceptó borrar los códigos.	La voiture n'a pas accepté l'effacement des codes.
+El escáner no logra hablar con el auto. ¿Está el contacto puesto?	Le scanner n'arrive pas à parler à la voiture. Le contact est-il mis ?
+El escáner no responde	Le scanner ne répond pas
+El escáner cerró la conexión	Le scanner a fermé la connexion
+El Bluetooth está apagado	Le Bluetooth est désactivé
+Este equipo no tiene Bluetooth	Cet appareil n'a pas de Bluetooth
+No se pudo conectar	Connexion impossible
+Motor sobrecalentado: {}	Moteur en surchauffe : {}
+Refrigerante alto: {}	Liquide de refroidissement élevé : {}
+El refrigerante sube rápido: {} °C	Le liquide de refroidissement monte vite : {} °C
+Voltaje alto: {}	Tension élevée : {}
+Voltaje bajo: {}	Tension basse : {}
+RPM muy altas: {}	Régime très élevé : {}
+Motor muy exigido: {}	Moteur très sollicité : {}
+Aire de admisión muy caliente: {}	Air d'admission très chaud : {}
+Poco combustible: {}	Carburant bas : {}
+Aceite del motor muy caliente: {}	Huile moteur très chaude : {}
+Código de falla {}	Code défaut {}
+Código pendiente {}	Code en attente {}
+revisa el detalle en la pantalla	consultez les détails à l'écran
+Detente en un lugar seguro y apaga el motor. No abras la tapa del radiador en caliente. Espera que enfríe y revisa el nivel de refrigerante, el electroventilador y la correa.	Arrêtez-vous en lieu sûr et coupez le moteur. N'ouvrez pas le bouchon du radiateur à chaud. Laissez refroidir puis vérifiez le niveau de liquide, le ventilateur et la courroie.
+Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y, si sigue subiendo, pon la calefacción al máximo y busca dónde parar.	Soulagez le moteur : rapport inférieur, climatisation coupée et, si ça continue de monter, chauffage au maximum et trouvez où vous arrêter.
+Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y vigila que el electroventilador encienda.	Soulagez le moteur : rapport inférieur, climatisation coupée et vérifiez que le ventilateur se déclenche.
+El alternador está cargando de más y puede dañar la batería. Revísalo pronto.	L'alternateur charge trop et peut endommager la batterie. Faites-le vérifier bientôt.
+El alternador no está cargando bien: apaga lo que no necesites (aire, luces extra) y ve a un taller antes de que se descargue la batería. Revisa la correa.	L'alternateur ne charge pas bien : éteignez ce qui n'est pas utile (climatisation, feux additionnels) et allez au garage avant que la batterie ne se vide. Vérifiez la courroie.
+Baja la velocidad o usa una marcha más alta. En bajadas, frena con motor sin pasar la zona roja.	Ralentissez ou passez un rapport supérieur. En descente, utilisez le frein moteur sans entrer dans la zone rouge.
+El motor va al máximo hace rato. En cuestas largas usa una marcha más baja y deja descansar el motor y la caja.	Le moteur est à pleine charge depuis un moment. Dans les longues montées, rapport inférieur et laissez reposer moteur et boîte.
+El aire que entra al motor está muy caliente: pierde potencia. Si estás detenido, avanza para que circule aire.	L'air qui entre dans le moteur est très chaud, il perd de la puissance. À l'arrêt, placez-vous où l'air circule.
+Carga combustible en la próxima estación. En la montaña puede no haber más adelante.	Faites le plein à la prochaine station. En montagne, il n'y en aura peut-être pas d'autre.
+El motor recibe menos combustible del que necesita: puede ser una fuga de vacío, el filtro de combustible o el sensor MAF. Puede perder fuerza en subidas.	Le moteur reçoit moins de carburant que nécessaire : fuite de dépression, filtre à carburant ou capteur MAF. Il peut perdre de la puissance en côte.
+El motor recibe más combustible del necesario: revisa el filtro de aire, el sensor MAF o un inyector que gotee.	Le moteur reçoit plus de carburant que nécessaire : vérifiez le filtre à air, le capteur MAF ou un injecteur qui fuit.
+Baja la exigencia y revisa el nivel de aceite cuando puedas parar.	Soulagez le moteur et vérifiez le niveau d'huile dès que possible.
+código	code
+códigos	codes
+Carrocería (airbag, cinturones, luces, cierre…)	Carrosserie (airbag, ceintures, feux, serrures…)
+Chasis (frenos ABS, dirección, suspensión, 4x4)	Châssis (freins ABS, direction, suspension, 4x4)
+Comunicación entre computadores del auto	Communication entre les calculateurs de la voiture
+Motor: mezcla de aire y combustible	Moteur : mélange air-carburant
+Motor: encendido y fallas de encendido	Moteur : allumage et ratés
+Control de emisiones	Contrôle des émissions
+Velocidad, ralentí y entradas auxiliares	Vitesse, ralenti et entrées auxiliaires
+Computador del motor y sus salidas	Calculateur moteur et ses sorties
+Caja de cambios	Boîte de vitesses
+Motor o caja (sistema híbrido u otro)	Moteur ou boîte (hybride ou autre)
+código propio de la marca	code propre au constructeur
+La API key no es válida	La clé API n'est pas valide
+La IA está ocupada o sin saldo. Intenta más tarde.	L'IA est occupée ou sans crédit. Réessayez plus tard.
+La IA no quiso responder	L'IA a refusé de répondre
+La IA respondió vacío	L'IA a renvoyé une réponse vide
+Luz del motor	Voyant moteur
+Conectar	Connecter
+Auto simulado	Voiture simulée
+Apagado	Désactivé
+En vivo	En direct
+Alertas	Alertes
+Códigos de falla	Codes défaut
+Pendiente	En attente
+Grave	Grave
+Leve	Léger
+Revisar	À vérifier
+Borrar códigos	Effacer les codes
+Qué hacer	Que faire
+Explicación de la IA	Explication de l'IA
+Este código no está en la tabla sin conexión: suele ser un código propio de la marca. La IA puede explicarlo.	Ce code n'est pas dans la table hors ligne : c'est généralement un code propre au constructeur. L'IA peut l'expliquer.
+Ojo: los códigos de airbag, ABS y carrocería normalmente no se leen con OBD-II genérico; si aparece aquí es porque el auto lo reporta al computador del motor.	Remarque : les codes airbag, ABS et carrosserie ne se lisent généralement pas en OBD-II générique ; s'il apparaît ici, c'est que la voiture le signale au calculateur moteur.
+Volver a preguntar a la IA	Redemander à l'IA
+Explicar con IA	Expliquer avec l'IA
+Preguntando a la IA…	Question à l'IA…
+No se pudo consultar la IA	Impossible de joindre l'IA
+Apaga el motor y deja solo el contacto puesto para borrar los códigos.	Coupez le moteur et laissez seulement le contact pour effacer les codes.
+¿Borrar los códigos de falla?	Effacer les codes défaut ?
+Escáner	Scanner
+Inteligencia artificial	Intelligence artificielle
+Sin configurar	Non configurée
+Avisos por voz	Alertes vocales
+Sí	Oui
+Registro de la conexión	Journal de connexion
+Ajustes del vehículo	Réglages du véhicule
+Tu vehículo: marca, modelo, año, motor y caja	Votre véhicule : marque, modèle, année, moteur et boîte
+Escáner Wi-Fi (escribir IP y puerto)	Scanner Wi-Fi (saisir IP et port)
+Auto simulado (para probar)	Voiture simulée (pour essayer)
+No hay escáneres Bluetooth emparejados: emparéjalo en los ajustes del equipo	Aucun scanner Bluetooth appairé : appairez-le dans les réglages de l'autoradio
+Elige tu escáner	Choisissez votre scanner
+IP y puerto del escáner Wi-Fi	IP et port du scanner Wi-Fi
+Escribe IP:puerto, por ejemplo 192.168.0.10:35000	Saisissez IP:port, par exemple 192.168.0.10:35000
+Proveedor	Fournisseur
+Modelo	Modèle
+Dirección de la API	Adresse de l'API
+Borrar la API key	Supprimer la clé API
+Aviso sobre	Avertissement au-dessus de
+Aviso bajo	Avertissement en dessous de
+Aviso sobre ±	Avertissement au-dessus de ±
+Otra compatible con OpenAI	Autre compatible OpenAI
+elegir…	choisir…
+Probar la IA	Tester l'IA
+Primero escribe la API key	Saisissez d'abord la clé API
+Buscando los modelos del proveedor…	Recherche des modèles du fournisseur…
+recomendado	recommandé
+Escribir otro…	En saisir un autre…
+Preguntando por el código de ejemplo P0711…	Question sur le code d'exemple P0711…
+La IA funciona · P0711 de ejemplo	L'IA fonctionne · exemple P0711
+Volver	Retour
+Elige el modelo de la IA en los ajustes	Choisissez le modèle d'IA dans les réglages
+Escribe la dirección de la API en los ajustes	Saisissez l'adresse de l'API dans les réglages
+Escaneando	Analyse
+Escaneo terminado.	Analyse terminée.
+El escaneo se cortó	L'analyse a été interrompue
+Escanear todo lo que entrega el auto	Analyser tout ce que fournit la voiture
+Conecta el escáner con el contacto puesto (mejor con el motor en marcha) y vuelve a intentarlo.	Connectez le scanner contact mis (de préférence moteur tournant) et réessayez.
+Pregunta al auto por cada dato estándar y por los datos propios de la marca del motor y la caja. Tarda hasta 2 minutos y mientras tanto las alertas se pausan: hazlo detenido. Solo lee, no cambia nada en el auto.	Interroge la voiture sur chaque donnée standard et sur les données propres au constructeur pour le moteur et la boîte. Jusqu'à 2 minutes, alertes en pause pendant ce temps : faites-le à l'arrêt. Lecture seule, rien n'est modifié dans la voiture.
+Escanear	Analyser
+Guardado en	Enregistré dans
+Lo que entrega tu auto	Ce que fournit votre voiture
+Consumo	Consommation
+calculado	calculé
+Panel	Tableau de bord
+Todos los datos	Toutes les données
+Datos en vivo	Données en direct
+Monitores de emisiones	Moniteurs d'émissions
+✓ listo · ✗ aún no termina su prueba (normal después de borrar códigos o desconectar la batería).	✓ prêt · ✗ test pas encore terminé (normal après avoir effacé les codes ou débranché la batterie).
+Catalizador	Catalyseur
+Preguntar a la IA	Demander à l'IA
+Ajustar esta alerta	Régler cette alerte
+Alertas a vigilar	Alertes à surveiller
+Subida rápida del refrigerante	Montée rapide du liquide de refroidissement
+Códigos de falla nuevos (aviso por voz)	Nouveaux codes défaut (alerte vocale)
+aviso	avertissement
+alerta	alerte
+bajo	bas
+Vigilar	Surveiller
+Valores de fábrica	Valeurs d'usine
+Escribe un número	Saisissez un nombre
+Datos del motor cuando se registró la falla	Données moteur au moment de la panne
+Buscar escáneres Bluetooth cercanos	Rechercher des scanners Bluetooth à proximité
+Emparejado	Appairé
+emparejado	appairé
+No se pudo emparejar. Prueba con la clave 1234 o 0000.	Appairage impossible. Essayez le code 1234 ou 0000.
+Sin el permiso de ubicación Android no deja buscar equipos Bluetooth	Sans l'autorisation de localisation, Android ne permet pas de rechercher des appareils Bluetooth
+No se encontraron equipos. ¿Está el escáner enchufado y el contacto puesto?	Aucun appareil trouvé. Le scanner est-il branché et le contact mis ?
+Buscando… (enchufa el escáner y pon el contacto)	Recherche… (branchez le scanner et mettez le contact)
+Emparejando… si pide clave, escribe 1234 o 0000	Appairage… si un code est demandé, saisissez 1234 ou 0000
+Emparéjalo en los ajustes de Bluetooth del equipo	Appairez-le dans les réglages Bluetooth de l'autoradio
+Los escáneres suelen llamarse OBDII, OBD2, V-LINK o Vgate.	Les scanners s'appellent souvent OBDII, OBD2, V-LINK ou Vgate.
+Buscar de nuevo	Rechercher à nouveau
+Gráficos en vivo	Graphiques en direct
+Desliza el dedo sobre un gráfico para ver el valor de cada momento. Toca los datos de arriba para comparar hasta 3.	Faites glisser le doigt sur un graphique pour voir la valeur à chaque instant. Touchez les données en haut pour en comparer jusqu'à 3.
+mín	min
+máx	max
+prom	moy
+ahora	maintenant
+hace	il y a
+Esperando datos…	En attente de données…
+Monitor apagado · toca para conectar	Moniteur éteint · touchez pour connecter
+monitor apagado	moniteur éteint
+Monitor apagado	Moniteur éteint
+Listo	Terminé
+límite	limite
+ancho	largeur
+APPS	APPS
+normal	normal
+Avance del encendido	Avance à l'allumage
+Sonda O2 banco 1	Sonde O2 banc 1
+Sonda O2 banco 1 sensor 2	Sonde O2 banc 1 capteur 2
+Tiempo de marcha	Temps de fonctionnement
+Distancia con la luz del motor	Distance avec voyant moteur
+EGR comandada	EGR commandée
+Arranques desde borrar códigos	Montées en température depuis l'effacement
+Distancia desde borrar códigos	Distance depuis l'effacement
+Presión barométrica	Pression atmosphérique
+Catalizador banco 1	Catalyseur banc 1
+Catalizador banco 1 sensor 2	Catalyseur banc 1 capteur 2
+Carga absoluta	Charge absolue
+Mezcla comandada	Richesse commandée
+Acelerador relativo	Papillon relatif
+Acelerador B	Papillon B
+Pedal D	Pédale D
+Pedal E	Pédale E
+Acelerador comandado	Papillon commandé
+Tiempo con la luz del motor	Temps avec voyant moteur
+Tiempo desde borrar códigos	Temps depuis l'effacement
+Mezcla O2 banco 1	Correction O2 banc 1
+Mezcla O2 banco 1 sensor 2	Correction O2 banc 1 capteur 2
+API key	Clé API
+Enviar el VIN a la IA	Envoyer le VIN à l'IA
+RPM	Régime
+
+# 2.26: alertas de mezcla y explicación de los códigos de falla más comunes (assets/obd/dtc_es.tsv)
+Mezcla pobre ({}): {}	Mélange pauvre ({}) : {}
+Mezcla rica ({}): {}	Mélange riche ({}) : {}
+Árbol de levas de admisión adelantado más de lo esperado (variador CVVT).	Arbre à cames d'admission plus avancé que prévu (déphaseur CVVT).
+Revisa nivel y estado del aceite: el variador funciona con presión de aceite. Si el aceite está bien, revisar la válvula solenoide OCV.	Vérifiez le niveau et l'état de l'huile : le déphaseur fonctionne avec la pression d'huile. Si l'huile est bonne, vérifiez l'électrovanne OCV.
+Árbol de levas de admisión atrasado más de lo esperado (variador CVVT).	Arbre à cames d'admission plus retardé que prévu (déphaseur CVVT).
+Revisa nivel y estado del aceite. Si sigue, revisar la válvula OCV y la cadena de distribución.	Vérifiez le niveau et l'état de l'huile. Si cela continue, vérifiez la vanne OCV et la chaîne de distribution.
+Árbol de levas de escape adelantado más de lo esperado.	Arbre à cames d'échappement plus avancé que prévu.
+Revisa nivel y estado del aceite. Si sigue, revisar la válvula OCV de escape.	Vérifiez le niveau et l'état de l'huile. Si cela continue, vérifiez la vanne OCV d'échappement.
+La posición del cigüeñal y del árbol de levas no coinciden.	Les positions du vilebrequin et de l'arbre à cames ne correspondent pas.
+Puede ser la cadena de distribución estirada o saltada. Evita exigir el motor y llévalo al taller pronto.	La chaîne de distribution peut être détendue ou avoir sauté une dent. Ménagez le moteur et allez vite au garage.
+El sensor de flujo de aire (MAF) marca fuera de lo esperado.	Le débitmètre d'air (MAF) indique une valeur anormale.
+Revisa el filtro de aire y que no haya mangueras sueltas después del sensor. Limpiar el MAF con limpiador especial.	Vérifiez le filtre à air et qu'aucune durite n'est débranchée après le capteur. Nettoyez le MAF avec un produit spécial.
+Señal baja del sensor de flujo de aire (MAF).	Signal du débitmètre d'air (MAF) trop bas.
+Revisa el conector y el cableado del MAF.	Vérifiez le connecteur et le câblage du MAF.
+Señal alta del sensor de flujo de aire (MAF).	Signal du débitmètre d'air (MAF) trop haut.
+El sensor de presión del múltiple (MAP) marca fuera de lo esperado.	Le capteur de pression du collecteur (MAP) indique une valeur anormale.
+Revisa mangueras de vacío y el conector del sensor MAP.	Vérifiez les durites de dépression et le connecteur du capteur MAP.
+El sensor de temperatura del aire de admisión marca fuera de lo esperado.	Le capteur de température d'air d'admission indique une valeur anormale.
+Revisa el conector del sensor. No suele dejarte botado.	Vérifiez le connecteur du capteur. Il vous laisse rarement en panne.
+Señal baja del sensor de temperatura del aire de admisión.	Signal du capteur de température d'air d'admission trop bas.
+Revisa el conector y el cableado del sensor.	Vérifiez le connecteur et le câblage du capteur.
+Señal alta del sensor de temperatura del aire de admisión.	Signal du capteur de température d'air d'admission trop haut.
+El sensor de temperatura del refrigerante marca fuera de lo esperado.	Le capteur de température du liquide de refroidissement indique une valeur anormale.
+No confíes en el indicador de temperatura hasta revisarlo. Vigila que el electroventilador encienda.	Ne vous fiez pas à l'indicateur de température avant de le faire vérifier. Vérifiez que le ventilateur se déclenche.
+Señal baja del sensor de temperatura del refrigerante.	Signal du capteur de température du liquide de refroidissement trop bas.
+Sin este dato el motor puede sobrecalentarse sin avisar. Revisa nivel de refrigerante y el conector del sensor.	Sans cette valeur, le moteur peut surchauffer sans prévenir. Vérifiez le niveau de liquide de refroidissement et le connecteur du capteur.
+Señal alta del sensor de temperatura del refrigerante.	Signal du capteur de température du liquide de refroidissement trop haut.
+El sensor de posición del acelerador marca fuera de lo esperado.	Le capteur de position de l'accélérateur indique une valeur anormale.
+El motor puede entrar en modo de emergencia (poca potencia). Revisa el cuerpo de aceleración y su conector.	Le moteur peut passer en mode dégradé (peu de puissance). Vérifiez le boîtier papillon et son connecteur.
+Señal baja del sensor de posición del acelerador.	Signal du capteur de position de l'accélérateur trop bas.
+Puede entrar en modo de emergencia. Revisa el conector del cuerpo de aceleración.	Il peut passer en mode dégradé. Vérifiez le connecteur du boîtier papillon.
+Señal alta del sensor de posición del acelerador.	Signal du capteur de position de l'accélérateur trop haut.
+El motor tarda mucho en llegar a temperatura para el control de mezcla.	Le moteur met trop de temps à atteindre la température de régulation du mélange.
+Suele ser el termostato abierto o el sensor de temperatura. Revisa en el taller.	C'est souvent le thermostat resté ouvert ou le capteur de température. Faites vérifier au garage.
+El refrigerante no llega a la temperatura del termostato.	Le liquide de refroidissement n'atteint pas la température du thermostat.
+Casi siempre es el termostato pegado abierto. Gasta más combustible y calienta poco la cabina; cámbialo cuando puedas.	Presque toujours un thermostat bloqué ouvert. Il consomme plus et chauffe peu l'habitacle ; remplacez-le dès que possible.
+Falla en el circuito del sensor de oxígeno delantero (banco 1).	Défaut du circuit de la sonde lambda avant (banc 1).
+Revisa el conector del sensor. Gastarás algo más de combustible.	Vérifiez le connecteur de la sonde. La consommation augmentera un peu.
+El sensor de oxígeno delantero responde lento.	La sonde lambda avant réagit lentement.
+El sensor está viejo. Cámbialo cuando puedas.	La sonde est usée. Remplacez-la dès que possible.
+Falla en el calentador del sensor de oxígeno delantero.	Défaut du chauffage de la sonde lambda avant.
+Revisa el fusible y el conector del sensor. Se puede seguir.	Vérifiez le fusible et le connecteur de la sonde. Vous pouvez continuer.
+Falla en el calentador del sensor de oxígeno trasero.	Défaut du chauffage de la sonde lambda arrière.
+Mezcla pobre: entra más aire o llega menos combustible de lo que debería.	Mélange pauvre : il entre plus d'air ou il arrive moins de carburant que prévu.
+Busca fugas de vacío (mangueras, junta de admisión), revisa el MAF, la presión de combustible y el filtro. En subidas largas puede perder fuerza.	Cherchez des prises d'air (durites, joint d'admission), vérifiez le MAF, la pression et le filtre à carburant. Il peut manquer de puissance dans les longues montées.
+Mezcla rica: llega más combustible del que debería.	Mélange riche : il arrive plus de carburant que prévu.
+Revisa el filtro de aire, el MAF, inyectores que goteen y el regulador de presión.	Vérifiez le filtre à air, le MAF, des injecteurs qui fuient et le régulateur de pression.
+Temperatura del motor excesiva.	Température du moteur excessive.
+Detente en un lugar seguro y apaga el motor. No abras la tapa del radiador en caliente. Revisa refrigerante, ventilador y correa.	Arrêtez-vous en lieu sûr et coupez le moteur. N'ouvrez pas le bouchon du radiateur à chaud. Vérifiez le liquide, le ventilateur et la courroie.
+Falla en el circuito del relé de la bomba de combustible.	Défaut du circuit du relais de la pompe à carburant.
+El motor puede apagarse sin aviso. Revisa relé y fusible de la bomba.	Le moteur peut caler sans prévenir. Vérifiez le relais et le fusible de la pompe.
+Falla en el inyector del cilindro {}.	Défaut de l'injecteur du cylindre {}.
+Puede fallar el cilindro {}. Revisa el conector del inyector.	Le cylindre {} peut avoir des ratés. Vérifiez le connecteur de l'injecteur.
+Fallas de encendido en varios cilindros.	Ratés d'allumage sur plusieurs cylindres.
+Si la luz del motor parpadea, baja la velocidad y no exijas el motor: el catalizador se puede dañar. Revisa bujías, bobinas, combustible y fugas de vacío.	Si le voyant moteur clignote, ralentissez et ménagez le moteur : le catalyseur peut être endommagé. Vérifiez bougies, bobines, carburant et prises d'air.
+Falla de encendido en el cilindro {}.	Raté d'allumage sur le cylindre {}.
+Si la luz parpadea, no exijas el motor. Intercambia la bobina del cilindro {} con otra para ver si la falla se mueve; revisa la bujía.	Si le voyant clignote, ménagez le moteur. Échangez la bobine du cylindre {} avec une autre pour voir si le raté se déplace ; vérifiez la bougie.
+Falla en el circuito del sensor de detonación.	Défaut du circuit du capteur de cliquetis.
+El motor se protege atrasando el encendido: tendrá menos fuerza. Usa el combustible recomendado y revisa el conector del sensor.	Le moteur se protège en retardant l'allumage : il aura moins de puissance. Utilisez le carburant recommandé et vérifiez le connecteur du capteur.
+Falla en el sensor de posición del cigüeñal.	Défaut du capteur de position du vilebrequin.
+El motor puede apagarse o no volver a arrancar. Evita lugares aislados y revisa el sensor y su conector.	Le moteur peut caler ou ne plus redémarrer. Évitez les endroits isolés et vérifiez le capteur et son connecteur.
+El sensor de posición del cigüeñal marca fuera de lo esperado.	Le capteur de position du vilebrequin indique une valeur anormale.
+El motor puede apagarse o no volver a arrancar. Revisa el sensor y su conector.	Le moteur peut caler ou ne plus redémarrer. Vérifiez le capteur et son connecteur.
+Falla en el sensor de posición del árbol de levas.	Défaut du capteur de position de l'arbre à cames.
+Puede costar arrancar o apagarse. Revisa el sensor y su conector.	Il peut avoir du mal à démarrer ou caler. Vérifiez le capteur et son connecteur.
+El sensor del árbol de levas marca fuera de lo esperado.	Le capteur d'arbre à cames indique une valeur anormale.
+Revisa el sensor, su conector y la distribución.	Vérifiez le capteur, son connecteur et la distribution.
+Falla en el circuito de la bobina del cilindro {}.	Défaut du circuit de la bobine du cylindre {}.
+Puede fallar el cilindro {}. Revisa la bobina y su conector.	Le cylindre {} peut avoir des ratés. Vérifiez la bobine et son connecteur.
+El catalizador (banco 1) ya no limpia los gases como debería.	Le catalyseur (banc 1) ne nettoie plus les gaz comme il devrait.
+Se puede seguir manejando. Antes de cambiarlo, descarta fallas de encendido, fugas de escape y sensores de oxígeno.	Vous pouvez continuer à rouler. Avant de le remplacer, écartez les ratés d'allumage, les fuites d'échappement et les sondes lambda.
+Flujo incorrecto en el sistema de vapores de combustible (EVAP).	Débit incorrect dans le système de vapeurs de carburant (EVAP).
+No afecta cómo maneja. Revisa la válvula de purga.	Cela n'affecte pas la conduite. Vérifiez la vanne de purge.
+Pequeña fuga en el sistema de vapores de combustible (EVAP).	Petite fuite dans le système de vapeurs de carburant (EVAP).
+Revisa que la tapa del estanque cierre bien. No afecta cómo maneja.	Vérifiez que le bouchon du réservoir ferme bien. Cela n'affecte pas la conduite.
+Fuga grande en el sistema de vapores de combustible (EVAP).	Grosse fuite dans le système de vapeurs de carburant (EVAP).
+Revisa que la tapa del estanque esté puesta y bien cerrada.	Vérifiez que le bouchon du réservoir est en place et bien fermé.
+Fuga muy pequeña en el sistema de vapores de combustible (EVAP).	Très petite fuite dans le système de vapeurs de carburant (EVAP).
+Revisa la tapa del estanque. No afecta cómo maneja.	Vérifiez le bouchon du réservoir. Cela n'affecte pas la conduite.
+Falla en el sensor de velocidad del vehículo.	Défaut du capteur de vitesse du véhicule.
+La caja automática puede cambiar mal y el velocímetro fallar. Revisa el sensor y su conector.	La boîte automatique peut mal passer les rapports et le compteur de vitesse tomber en panne. Vérifiez le capteur et son connecteur.
+Falla en el control de ralentí.	Défaut de la régulation du ralenti.
+El motor puede quedar acelerado o apagarse en ralentí. Limpia el cuerpo de aceleración.	Le moteur peut rester accéléré ou caler au ralenti. Nettoyez le boîtier papillon.
+Ralentí más bajo de lo esperado.	Ralenti plus bas que prévu.
+Limpia el cuerpo de aceleración y revisa fugas de vacío.	Nettoyez le boîtier papillon et cherchez des prises d'air.
+Ralentí más alto de lo esperado.	Ralenti plus haut que prévu.
+Suele ser una fuga de vacío o el cuerpo de aceleración sucio.	C'est souvent une prise d'air ou un boîtier papillon encrassé.
+Voltaje del sistema bajo.	Tension du circuit électrique basse.
+El alternador puede no estar cargando. Revisa la correa, los bornes de la batería y el alternador antes de un viaje largo.	L'alternateur ne charge peut-être pas. Vérifiez la courroie, les bornes de la batterie et l'alternateur avant un long trajet.
+Voltaje del sistema alto.	Tension du circuit électrique haute.
+El regulador del alternador puede estar fallando y dañar la batería. Revísalo pronto.	Le régulateur de l'alternateur peut être défaillant et abîmer la batterie. Faites-le vérifier vite.
+Falla de comunicación interna del computador del motor.	Défaut de communication interne du calculateur moteur.
+Revisa masas (tierras) y conectores del computador.	Vérifiez les masses et les connecteurs du calculateur.
+Falla de memoria del computador del motor.	Défaut de mémoire du calculateur moteur.
+Llévalo al taller.	Emmenez-le au garage.
+La caja automática registró una falla (pide leer el computador de la caja).	La boîte automatique a enregistré un défaut (lisez le calculateur de boîte).
+Hay otro código guardado en el computador de la caja. Si la caja queda en un solo cambio (modo de emergencia), maneja suave hasta el taller.	Un autre code est enregistré dans le calculateur de boîte. Si la boîte reste sur un seul rapport (mode dégradé), roulez doucement jusqu'au garage.
+Falla en el sensor de posición de la palanca de cambios.	Défaut du capteur de position du levier de vitesses.
+Puede no arrancar en P o N o mostrar mal el cambio. Revisa el interruptor de rango.	Il peut ne pas démarrer en P ou N ou afficher le mauvais rapport. Vérifiez le contacteur de position.
+Falla en el circuito del sensor de temperatura del aceite de la caja automática.	Défaut du circuit du capteur de température d'huile de la boîte automatique.
+La caja puede cambiar brusco. Revisa el nivel y el color del aceite de la caja y el conector del sensor. Evita remolcar o subir pendientes largas exigiendo la caja.	La boîte peut passer les rapports brutalement. Vérifiez le niveau et la couleur de l'huile de boîte et le connecteur du capteur. Évitez de tracter ou de monter de longues côtes en forçant la boîte.
+El sensor de temperatura del aceite de la caja automática marca fuera de lo esperado.	Le capteur de température d'huile de la boîte automatique indique une valeur anormale.
+La caja puede cambiar brusco o quedar en modo de emergencia. Revisa nivel y color del aceite de la caja (oscuro u olor a quemado es mala señal) y el conector del sensor. En subidas largas usa una marcha baja y descansa la caja.	La boîte peut passer les rapports brutalement ou passer en mode dégradé. Vérifiez le niveau et la couleur de l'huile de boîte (foncée ou odeur de brûlé est mauvais signe) et le connecteur du capteur. Dans les longues montées, utilisez un rapport bas et laissez reposer la boîte.
+Señal baja del sensor de temperatura del aceite de la caja automática.	Signal du capteur de température d'huile de la boîte automatique trop bas.
+Revisa el conector y el cableado del sensor. La caja puede cambiar brusco.	Vérifiez le connecteur et le câblage du capteur. La boîte peut passer les rapports brutalement.
+Señal alta del sensor de temperatura del aceite de la caja automática.	Signal du capteur de température d'huile de la boîte automatique trop haut.
+Falla en el sensor de velocidad de entrada de la caja.	Défaut du capteur de vitesse d'entrée de la boîte.
+La caja puede cambiar brusco o quedar en modo de emergencia. Revisa el sensor y su conector.	La boîte peut passer les rapports brutalement ou passer en mode dégradé. Vérifiez le capteur et son connecteur.
+Falla en el sensor de velocidad de salida de la caja.	Défaut du capteur de vitesse de sortie de la boîte.
+La caja puede cambiar brusco y el velocímetro fallar. Revisa el sensor y su conector.	La boîte peut passer les rapports brutalement et le compteur de vitesse tomber en panne. Vérifiez le capteur et son connecteur.
+La relación de cambios no es la correcta (la caja patina).	Le rapport de démultiplication n'est pas correct (la boîte patine).
+Revisa el nivel del aceite de la caja de inmediato. Maneja suave: seguir exigiéndola puede dañarla.	Vérifiez immédiatement le niveau d'huile de boîte. Roulez doucement : continuer à la forcer peut l'endommager.
+Relación incorrecta en 1ª: la caja patina en primera.	Rapport incorrect en 1re : la boîte patine en première.
+Revisa el nivel del aceite de la caja. Maneja suave hasta el taller.	Vérifiez le niveau d'huile de boîte. Roulez doucement jusqu'au garage.
+Relación incorrecta en 2ª: la caja patina en segunda.	Rapport incorrect en 2e : la boîte patine en deuxième.
+Relación incorrecta en 3ª: la caja patina en tercera.	Rapport incorrect en 3e : la boîte patine en troisième.
+Relación incorrecta en 4ª: la caja patina en cuarta.	Rapport incorrect en 4e : la boîte patine en quatrième.
+Falla en el circuito del embrague del convertidor de torque.	Défaut du circuit de l'embrayage du convertisseur de couple.
+Gastará más combustible y la caja se calentará más. Revisa el aceite de la caja.	Il consommera plus et la boîte chauffera davantage. Vérifiez l'huile de boîte.
+El embrague del convertidor de torque no acopla o patina.	L'embrayage du convertisseur de couple ne se verrouille pas ou patine.
+La caja se calienta más: evita subidas largas exigentes y revisa el aceite de la caja.	La boîte chauffe davantage : évitez les longues montées exigeantes et vérifiez l'huile de boîte.
+Falla eléctrica en el embrague del convertidor de torque.	Défaut électrique de l'embrayage du convertisseur de couple.
+Revisa el conector de la caja. Gastará más combustible.	Vérifiez le connecteur de la boîte. Il consommera plus.
+Falla en el solenoide de cambio {}.	Défaut de l'électrovanne de passage {}.
+La caja puede quedar en un solo cambio. Maneja suave hasta el taller.	La boîte peut rester sur un seul rapport. Roulez doucement jusqu'au garage.
+El sensor de oxígeno trasero ve mezcla pobre después del catalizador.	La sonde lambda arrière voit un mélange pauvre après le catalyseur.
+Revisa fugas de escape antes del sensor.	Cherchez des fuites d'échappement avant la sonde.
+El sensor de oxígeno trasero ve mezcla rica después del catalizador.	La sonde lambda arrière voit un mélange riche après le catalyseur.
+Revisa sensores de oxígeno y el catalizador.	Vérifiez les sondes lambda et le catalyseur.
+Mezcla pobre en ralentí.	Mélange pauvre au ralenti.
+Suele ser una fuga de vacío. Revisa mangueras y la válvula PCV.	C'est souvent une prise d'air. Vérifiez les durites et la vanne PCV.
+Mezcla rica en ralentí.	Mélange riche au ralenti.
+Revisa inyectores y la válvula de purga del EVAP.	Vérifiez les injecteurs et la vanne de purge EVAP.
+
+# 2.26: monitores de emisiones y avance del escaneo
+Fallas de encendido	Ratés d'allumage
+Sistema de combustible	Système d'alimentation
+Componentes	Composants
+Catalizador calefaccionado	Catalyseur chauffé
+Vapores de combustible (EVAP)	Vapeurs de carburant (EVAP)
+Aire secundario	Air secondaire
+Sensores de oxígeno	Sondes lambda
+Calefactor de sensores de oxígeno	Chauffage des sondes lambda
+Recirculación de gases (EGR)	Recirculation des gaz d'échappement (EGR)
+Escaneando: {}	Analyse : {}
+Datos estándar (modo 01)…	Données standard (mode 01)…
+Información del vehículo (modo 09)…	Informations du véhicule (mode 09)…
+Modo 01 · PID {}	Mode 01 · PID {}
+Sin conexión	Pas de connexion
+Interrumpido	Interrompu
+Dirección no válida: {}	Adresse non valide : {}
+Apps	Applis
+Guía del escáner	Guide du scanner
+Guía	Guide
+Qué comprar, cómo conectarlo y qué significa cada cosa · sin internet	Quoi acheter, comment le connecter et ce que signifie chaque chose · sans internet
+Desbloquear	Débloquer
+Se desbloquea con una donación. Todas las funciones de StradaOS siguen siendo gratis.	Se débloque avec un don. Toutes les fonctions de StradaOS restent gratuites.
+Desbloqueado en esta pantalla. ¡Gracias por tu donación!	Débloqué sur cet écran. Merci pour votre don !
+Prueba: volver a aplicar sin código	Test : appliquer à nouveau sans code
+Prueba: desbloquear como en la versión normal	Test : débloquer comme dans la version normale
+1. Dona 5 USD en Ko-fi: escanea el código con tu celular o entra a {}.	1. Faites un don de 5 USD sur Ko-fi : scannez le code avec votre téléphone ou allez sur {}.
+2. En el mensaje de la donación escribe el ID de esta pantalla:	2. Dans le message du don, écrivez l'ID de cet écran :
+3. Te enviamos un código STRD-XXXX-XXXX, casi siempre el mismo día. Escríbelo en «Tengo un código».	3. Nous vous envoyons un code STRD-XXXX-XXXX, presque toujours le jour même. Saisissez-le dans « J'ai un code ».
+El tema queda en esta pantalla. Si cambias de radio o la restableces, escríbenos con el ID nuevo y te enviamos otro código sin costo.	Le thème reste sur cet écran. Si vous changez d'autoradio ou le réinitialisez, écrivez-nous avec le nouvel ID et nous vous enverrons un autre code sans frais.
+Desbloquear {}	Débloquer {}
+Tengo un código	J'ai un code
+Archivo por USB	Fichier par USB
+ID de esta pantalla: {}. Necesitas internet solo esta vez.	ID de cet écran : {}. Internet n'est nécessaire que cette fois.
+Escribe tu código	Saisissez votre code
+El código tiene 8 letras o números después de STRD, por ejemplo STRD-7KQ2-M9XA.	Le code comporte 8 lettres ou chiffres après STRD, par exemple STRD-7KQ2-M9XA.
+Comprobando el código…	Vérification du code…
+No hay internet. Conéctate un momento (por ejemplo, con el celular como módem) y vuelve a intentarlo, o pide el archivo de licencia y pásalo por USB.	Pas d'internet. Connectez-vous un instant (par exemple avec le partage de connexion de votre téléphone) et réessayez, ou demandez le fichier de licence et copiez-le par USB.
+No encontramos ese código para esta pantalla. Revisa que esté bien escrito y que el ID que enviaste sea {}.	Nous ne trouvons pas ce code pour cet écran. Vérifiez qu'il est bien saisi et que l'ID envoyé est {}.
+No se pudo desbloquear	Déblocage impossible
+Intentar de nuevo	Réessayer
+Buscando la licencia en la pantalla y en las USB…	Recherche de la licence sur l'écran et les clés USB…
+No encontramos la licencia	Licence introuvable
+Copia el archivo que te enviamos (stradaos-licencia.txt) en la raíz de una USB, conéctala y vuelve a intentarlo. Tiene que ser para el ID {}.	Copiez le fichier que nous vous avons envoyé (stradaos-licencia.txt) à la racine d'une clé USB, branchez-la et réessayez. Il doit correspondre à l'ID {}.
+¡Listo!	C'est fait !
+{} quedó desbloqueado en esta pantalla. Gracias por apoyar StradaOS.	{} est débloqué sur cet écran. Merci de soutenir StradaOS.
+Aplicar ahora	Appliquer maintenant
+1. Dona en Ko-fi 5 USD por un tema o 8 USD por dos: escanea el código con tu celular o entra a {}.	1. Faites un don sur Ko-fi, 5 USD pour un thème ou 8 USD pour deux : scannez le code avec votre téléphone ou allez sur {}.
+2. En el mensaje de la donación escribe el ID de esta pantalla y qué temas quieres:	2. Dans le message du don, écrivez l'ID de cet écran et les thèmes que vous voulez :
+Se desbloquea con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de StradaOS siguen siendo gratis.	Se débloque avec un don de 5 USD, ou 8 USD pour deux thèmes. Toutes les fonctions de StradaOS restent gratuites.
+Usar la velocidad del escáner	Utiliser la vitesse du scanner
+Con el escáner conectado, el inicio muestra la velocidad del carro en vez de la del GPS: más exacta y sin retraso	Avec le scanner connecté, l'accueil affiche la vitesse de la voiture au lieu de celle du GPS : plus précise et sans retard
+1. Enchufa el escáner ELM327 en el conector OBD (bajo el volante) y pon el contacto.\n2. Bluetooth: emparéjalo con la clave 1234 o 0000. Wi-Fi: conecta la pantalla a la red del escáner y escribe su IP y puerto (casi siempre 192.168.0.10:35000). Cable USB: conéctalo a la pantalla y acepta el permiso que pide Android.\n3. Elígelo arriba en «Escáner».	1. Branchez le scanner ELM327 sur la prise OBD (sous le volant) et mettez le contact.\n2. Bluetooth : appairez-le avec le code 1234 ou 0000. Wi-Fi : connectez l'autoradio au réseau du scanner et saisissez son IP et son port (presque toujours 192.168.0.10:35000). Câble USB : branchez-le à l'écran et acceptez l'autorisation demandée par Android.\n3. Choisissez-le ci-dessus dans « Scanner ».
+Escáner por cable USB	Scanner par câble USB
+Cable ELM327 USB (chips CH340, FTDI, PL2303 o CP2102)	Câble ELM327 USB (puces CH340, FTDI, PL2303 ou CP2102)
+Bluetooth emparejado, Wi-Fi (IP y puerto), cable USB o un auto simulado para probar	Bluetooth appairé, Wi-Fi (IP et port), câble USB ou une voiture simulée pour essayer
+No veo ningún escáner USB conectado. Conecta el cable ELM327 USB a la pantalla (si hace falta, con un adaptador OTG), enchúfalo en el conector OBD con el contacto puesto y vuelve a intentar. Sirven los cables con chip CH340, FTDI, PL2303 o CP2102.	Je ne vois aucun scanner USB branché. Branchez le câble ELM327 USB à l'écran (avec un adaptateur OTG si besoin), branchez-le sur la prise OBD contact mis et réessayez. Les câbles avec puce CH340, FTDI, PL2303 ou CP2102 fonctionnent.
+No veo el cable USB del escáner: revisa que esté conectado	Je ne vois pas le câble USB du scanner : vérifiez qu'il est branché
+Falta el permiso para usar el cable USB: acéptalo en la pantalla	L'autorisation d'utiliser le câble USB manque : acceptez-la à l'écran
+El cable USB no responde como un escáner ELM327	Le câble USB ne répond pas comme un scanner ELM327
+Este cable USB no parece un escáner	Ce câble USB ne ressemble pas à un scanner
+Android no dejó abrir el cable USB	Android n'a pas permis d'ouvrir le câble USB
+Este equipo no tiene USB para accesorios	Cet appareil n'a pas d'USB pour accessoires
+No se pudo preparar el cable USB	Impossible de préparer le câble USB
+El cable USB no tiene canal de datos	Le câble USB n'a pas de canal de données
+Otra app está usando el cable USB	Une autre app utilise le câble USB
+El cable USB no aceptó la velocidad	Le câble USB n'a pas accepté la vitesse
+Se desconectó el cable USB	Le câble USB a été débranché
+Panel de datos	Panneau de données
+Datos del panel	Données du panneau
+Máximo 6 datos	6 valeurs maximum
+Hasta 6 datos del escáner, por ejemplo RPM, velocidad, refrigerante y consumo	Jusqu'à 6 valeurs du scanner, par exemple régime, vitesse, liquide de refroidissement et consommation
+Conecta tu escáner OBD-II	Connectez votre scanner OBD-II
+1. Enchufa el escáner ELM327 en el conector OBD (bajo el volante) y pon el contacto.\n2. Si es Bluetooth, emparéjalo primero en los ajustes de Bluetooth del equipo (clave 1234 o 0000).\n3. Toca ⚙ para elegirlo y luego Conectar.\n\nStradaOS vigila la temperatura, el voltaje, la mezcla y los códigos de falla, y te avisa por voz aunque estés en otra app.	1. Branchez le scanner ELM327 sur la prise OBD (sous le volant) et mettez le contact.\n2. S'il est Bluetooth, appairez-le d'abord dans les réglages Bluetooth de l'appareil (code 1234 ou 0000).\n3. Touchez ⚙ pour le choisir, puis Connecter.\n\nStradaOS surveille la température, la tension, le mélange et les codes de panne, et vous prévient à voix haute même si vous êtes dans une autre appli.
+Elegir escáner	Choisir le scanner
+Probar con un auto simulado	Essayer avec une voiture simulée
+Todo normal por ahora.	Tout est normal pour l'instant.
+Sin monitor activo.	Aucun moniteur actif.
+El auto no tiene códigos guardados.	La voiture n'a aucun code enregistré.
+Se revisan al conectar y cada 30 segundos.	Vérifiés à la connexion et toutes les 30 secondes.
+Toca para ver qué hacer	Touchez pour savoir quoi faire
+Hace {} min	il y a {} min
+Para que una IA explique los códigos, pon tu API key (Claude, Groq, Gemini u otra) en ⚙ → Inteligencia artificial. Las explicaciones se guardan en el equipo y después funcionan sin internet.	Pour qu'une IA explique les codes, ajoutez votre clé API (Claude, Groq, Gemini ou autre) dans ⚙ → Intelligence artificielle. Les explications sont enregistrées sur l'appareil et fonctionnent ensuite sans internet.
+Se apaga la luz del motor y se borran los datos que usa el taller para diagnosticar. Si la falla sigue, el código volverá a aparecer. Anota los códigos antes.	Le voyant moteur s'éteint et les données que le garage utilise pour le diagnostic sont effacées. Si la panne persiste, le code reviendra. Notez les codes avant.
+Mi vehículo (para la IA)	Mon véhicule (pour l'IA)
+Encender el monitor al iniciar StradaOS	Activer le moniteur au démarrage de StradaOS
+Ej.: Kia Sorento 2010 2.4 bencina 4x4 automático	Ex. : Kia Sorento 2010 2.4 essence 4x4 automatique
+La IA recibe solo el código, el vehículo que escribiste y los datos del motor; nunca tu ubicación. Cada consulta la cobra tu proveedor con tu API key.	L'IA ne reçoit que le code, le véhicule que vous avez saisi et les données du moteur, jamais votre position. Chaque requête est facturée par votre fournisseur sur votre clé API.
+alerta sobre	alerte au-dessus de
+alerta bajo	alerte en dessous de
+alerta sobre ±	alerte au-delà de ±
+Con el motor en marcha debe estar entre 13,5 y 14,8 V. Con el motor apagado, 12,4 a 12,8 V es normal.	Moteur en marche, elle doit être entre 13,5 et 14,8 V. Moteur arrêté, 12,4 à 12,8 V est normal.
+Normal en marcha: 85 a 98 °C. También avisa si sube más de 4 °C por minuto sobre 95 °C.	Normal en marche : 85 à 98 °C. Prévient aussi si elle monte de plus de 4 °C par minute au-dessus de 95 °C.
+Cuánto corrige el computador la mezcla. Positivo = le falta combustible (fuga de aire); negativo = le sobra.	Combien le calculateur corrige le mélange. Positif = manque de carburant (prise d'air) ; négatif = trop de carburant.
+Solo informativo: este dato no genera alertas.	Pour information seulement : cette valeur ne déclenche pas d'alerte.
+VEHÍCULO	VÉHICULE
+Qué muestra cada tarjeta	Ce qu'affiche chaque carte
+Música, el monitor del vehículo (temperatura, voltaje, RPM y alertas) o un gráfico en vivo	La musique, le moniteur du véhicule (température, tension, régime et alertes) ou un graphique en direct
+Gráfico en vivo	Graphique en direct
+Gráfico del reproductor	Graphique de la carte musique
+Dato del escáner que se grafica (últimos 5 minutos)	Valeur du scanner à tracer (5 dernières minutes)
+Tarjeta del centro	Carte du centre
+El mapa, el monitor del vehículo o un gráfico en vivo. Sin el mapa, Android Auto y CarPlay se abren desde la barra de botones	La carte, le moniteur du véhicule ou un graphique en direct. Sans la carte, Android Auto et CarPlay s'ouvrent depuis la barre de boutons
+Gráfico del centro	Graphique de la carte du centre
+Velocidad (GPS)	Vitesse (GPS)
+Recuadro de la velocidad	Encadré de la vitesse
+La velocidad del GPS o, en grande, otro dato del escáner (por ejemplo la temperatura del refrigerante)	La vitesse GPS ou, en grand, une autre valeur du scanner (par exemple la température du liquide de refroidissement)
+Esta tarjeta	Cette carte
+Cambiar esta tarjeta…	Changer cette carte…
+¿Qué dato graficar?	Quelle valeur tracer ?
+Cambiar qué muestra…	Changer ce qu'elle affiche…
+◀  Mover a la izquierda	◀  Déplacer à gauche
+Mover a la derecha  ▶	Déplacer à droite  ▶
+Ancho de la tarjeta…	Largeur de la carte…
+Ancho de la tarjeta	Largeur de la carte
+Volver al orden y tamaño de siempre	Revenir à l'ordre et à la taille habituels
+Ya está a la izquierda	Elle est déjà à gauche
+Ya está a la derecha	Elle est déjà à droite
+Ancha	Large
+Muy ancha	Très large
+✋  Ajustar con el dedo (mover y cambiar tamaño)	✋  Ajuster au doigt (déplacer et redimensionner)
+Arrastra la manija entre dos tarjetas para cambiar el ancho · arrastra una tarjeta para moverla	Faites glisser la poignée entre deux cartes pour changer la largeur · faites glisser une carte pour la déplacer
+se ajusta solo	s'ajuste seul
+VIAJE	TRAJET
+ALTITUD	ALTITUDE
+pendiente —	pente —
+Mantén presionado para reiniciar el viaje o cambiar los widgets	Appui long pour remettre le trajet à zéro ou changer les widgets
+Quitar este acceso	Retirer ce raccourci
+Acceso directo {}	Raccourci {}
+Altitud, pendiente y rumbo	Altitude, pente et cap
+Viaje (km, tiempo, consumo)	Trajet (km, temps, consommation)
+Dato del vehículo…	Valeur du véhicule…
+Accesos directos (3 apps)	Raccourcis (3 applis)
+Dato del vehículo	Valeur du véhicule
+Widget	Widget
+Reiniciar el viaje	Remettre le trajet à zéro
+Quitar la franja	Retirer la bande
+Franja de widgets	Bande de widgets
+¿Qué dato mostrar?	Quelle valeur afficher ?
+Viaje reiniciado	Trajet remis à zéro
+Quitar la franja de widgets de abajo	Retirer la bande de widgets du bas
+Franja de widgets debajo (altitud, viaje, apps…)	Bande de widgets en bas (altitude, trajet, applis…)
+Arrastra las manijas para cambiar tamaños · arrastra una tarjeta para moverla · toca un widget para cambiarlo	Faites glisser les poignées pour changer les tailles · faites glisser une carte pour la déplacer · touchez un widget pour le changer
+Agregar franja de widgets	Ajouter une bande de widgets
+Agregar un widget	Ajouter un widget
+Ajustar tamaños con el dedo	Ajuster les tailles au doigt
+Quitar este widget	Retirer ce widget
+Accesos directos (apps)	Raccourcis (applis)
+MÚSICA	MUSIQUE
+Música (canción y controles)	Musique (titre et commandes)
+Arrastra las manijas para cambiar tamaños · arrastra una tarjeta para moverla · toca un widget para cambiarlo · ✕ oculta una tarjeta	Faites glisser les poignées pour changer les tailles · faites glisser une carte pour la déplacer · touchez un widget pour le changer · ✕ masque une carte
+Ocultar la tarjeta del vehículo	Masquer la carte du véhicule
+Ocultar la tarjeta de música	Masquer la carte musique
+Mostrar la tarjeta del vehículo	Afficher la carte du véhicule
+Mostrar la tarjeta de música	Afficher la carte musique
+La IA recibe solo el código, el vehículo que escribiste y los datos del motor; nunca tu ubicación. El VIN solo se envía si lo activas aquí. Cada consulta la cobra tu proveedor con tu API key.	L'IA ne reçoit que le code, le véhicule que vous avez saisi et les données du moteur, jamais votre position. Le VIN n'est envoyé que si vous l'activez ici. Chaque requête est facturée par votre fournisseur sur votre clé API.
+Apps de Android Auto / CarPlay con notificación: {} · multimedia: {}	Applis Android Auto / CarPlay avec notification : {} · multimédia : {}
+▶ sin nada sonando abre tu app de música: {}	▶ sans lecture en cours ouvre votre appli de musique : {}
+no (Android Auto / CarPlay conectado)	non (Android Auto / CarPlay connecté)
+Música de cualquier app (Android 5+): {}	Musique de n'importe quelle appli (Android 5+) : {}
+no aplica en este Android	non disponible sur cet Android
+acceso a notificaciones {} · lector conectado {}	accès aux notifications {} · lecteur connecté {}
+SÍ	OUI
+NO	NON
+Sonido de música en el sistema: {}	Son de musique dans le système : {}
+Sesiones multimedia: {}	Sessions multimédia : {}
+ninguna (ninguna app publica lo que suena)	aucune (aucune appli ne publie ce qui joue)
+el lector no arrancó	le lecteur n'a pas démarré
+sin acceso ({})	pas d'accès ({})
+Pantalla HCN (servicio sourceinfo): {}	Écran HCN (service sourceinfo) : {}
+no aplica (esta pantalla no es HCN)	sans objet (cet écran n'est pas HCN)
+no se probó	non testé
+conectado, se consulta cada 2 s (sin avisos)	connecté, interrogé toutes les 2 s (sans événements)
+conectado, con avisos del servicio	connecté, avec événements du service
+Bluetooth del sistema (AVRCP): {}	Bluetooth du système (AVRCP) : {}
+ningún aviso	aucun événement
+{} avisos, el último hace {} s: {}	{} événements, le dernier il y a {} s : {}
+Tráfico en vivo: {}	Trafic en direct : {}
+activo	actif
+inactivo	inactif
+fuente del equipo: {}	source de l'appareil : {}
+última lectura: {}	dernière lecture : {}
+avisos recibidos: {}	événements reçus : {}
+etiquetas del archivo: {}	étiquettes du fichier : {}
+{} s, hace {} s	{} s, il y a {} s
+simulado (gancho de prueba)	simulé (crochet de test)
+leída: «{}» — {} · {}/{} s · {}	lue : «{}» — {} · {}/{} s · {}
+«{}» — {} · {} · {} s	«{}» — {} · {} · {} s
+sonando	en lecture
+en pausa	en pause
+estado ?	état ?
+Gris magnético	Gris magnétique
+Blanco perla	Blanc nacré
+Negro profundo	Noir profond
+Gris platino	Gris platine
+Grafito	Graphite
+Rojo carrera	Rouge course
+Azul ártico	Bleu arctique
+Beige moderno	Beige moderne
+Próximo mantenimiento	Prochain entretien
+El carro del tema Carbono, visto desde arriba. También se cambia con una presión larga sobre el carro.	La voiture du thème Carbono, vue de dessus. Vous pouvez aussi la changer par un appui long sur la voiture.
+Tarjetas limpias sobre un fondo carbón con textura y una luz suave desde abajo (o gris perla en claro). Tu vehículo en grande con el velocímetro y los dos mantenimientos más cercanos, el mapa con el reproductor y el clima flotando encima, y una barra de apps tipo píldora.	Des cartes épurées sur un fond carbone texturé avec une lumière douce venant du bas (ou gris perle en clair). Votre véhicule en grand avec le compteur et les deux entretiens les plus proches, la carte avec le lecteur et la météo par-dessus, et une barre d'applis en forme de pilule.
+# cuentarrevoluciones junto al velocímetro (Tach)
+Revoluciones junto al velocímetro	Régime à côté du compteur
+Un cuentarrevoluciones chico al lado, con las RPM del escáner OBD (solo mientras está conectado)	Un petit compte-tours à côté, avec le régime du scanner OBD (seulement quand il est connecté)
+# kilometraje con el escáner OBD (#52)
+Odómetro	Compteur kilométrique
+Kilometraje del auto (escáner OBD)	Kilométrage de la voiture (scanner OBD)
+El kilometraje del auto es {} y ya toca el cambio de aceite (cada {}).	Le kilométrage de la voiture est de {} et la vidange est due (tous les {}).
+# video en lugar del mapa (VideoCard)
+En la tarjeta del centro	Dans la carte du centre
+Mapa y video: desliza la tarjeta para pasar del mapa a los videos de la memoria y las USB	Carte et vidéo : faites glisser la carte pour passer de la carte aux vidéos de la mémoire et des clés USB
+Mapa y video	Carte et vidéo
+Carpeta de videos	Dossier des vidéos
+Toca para elegir. Si no eliges una, busca en toda la memoria y en las USB	Touchez pour choisir. Sans choix, la recherche porte sur toute la mémoire et les clés USB
+Todas	Toutes
+Video en movimiento	Vidéo en mouvement
+Sobre 5 km/h. La ley prohíbe ver video mientras se conduce	Au-dessus de 5 km/h. La loi interdit de regarder une vidéo en conduisant
+Tapar siempre	Toujours masquer
+Sin permiso de almacenamiento no se pueden buscar videos	Sans autorisation de stockage, impossible de chercher les vidéos
+Buscando videos…	Recherche des vidéos…
+videos	vidéos
+No se puede reproducir aquí	Lecture impossible ici
+ábrelo en pantalla completa	ouvrez-la en plein écran
+Buscando videos en la memoria y las USB…	Recherche des vidéos dans la mémoire et les clés USB…
+No hay videos. Copia videos (MP4 o MKV) a la memoria o a una USB, o elige la carpeta en Ajustes → Mapa y clima.	Aucune vidéo. Copiez des vidéos (MP4 ou MKV) dans la mémoire ou sur une clé USB, ou choisissez le dossier dans Réglages → Carte et météo.
+Ver en pantalla completa	Voir en plein écran
+No hay una app de video para la pantalla completa	Aucune app vidéo pour le plein écran
+¿Quieres seguir viendo el video?	Voulez-vous continuer à regarder la vidéo ?
+Imagen en pausa mientras manejas · el audio sigue	Image en pause pendant la conduite · le son continue
+Solo se muestra con el carro detenido	S'affiche seulement voiture à l'arrêt
+Sin GPS ni escáner no se sabe si el carro va andando	Sans GPS ni scanner, impossible de savoir si la voiture roule
+Elegir video	Choisir une vidéo
+Cuidado al manejar	Prudence au volant
+Mantén la vista en el camino. Ver video mientras manejas es peligroso y en muchos países está prohibido. Si sigues, lo haces bajo tu responsabilidad.	Gardez les yeux sur la route. Regarder une vidéo en conduisant est dangereux et interdit dans de nombreux pays. Si vous continuez, c'est sous votre responsabilité.
+Seguir viendo	Continuer à regarder
+Almacenamientos	Stockages
+No hay videos en esta carpeta	Aucune vidéo dans ce dossier
+Sin videos	Aucune vidéo
+Reproduciendo	En lecture
+Miniatura en curso: se abre igual	Miniature en cours : ouverture quand même
+Abrir	Ouvrir
+reintento	nouvel essai
+Preparado	Prêt
+Primer cuadro	Première image
+sin imagen	pas d'image
+La pantalla no puede mostrar la imagen de este video	L'écran ne peut pas afficher l'image de cette vidéo
+Mantén presionado el botón de pantalla completa para abrirlo en VLC u otra app	Maintenez le bouton plein écran pour l'ouvrir dans VLC ou une autre app
+Ningún video de la lista se pudo abrir	Aucune vidéo de la liste n'a pu être ouverte
+sin video	pas de vidéo
+Diagnóstico del video	Diagnostic vidéo
+Formato de cada video y lo que decodifica la pantalla	Format de chaque vidéo et ce que l'écran peut décoder
+Decodificadores de video	Décodeurs vidéo
+Últimos videos	Dernières vidéos
+Todavía no se ha abierto ningún video	Aucune vidéo n'a encore été ouverte
+Se guarda en StradaDiag/video.txt	Enregistré dans StradaDiag/video.txt
+se leen con el video detenido	lus avec la vidéo à l'arrêt
+la pantalla no tiene decodificador	l'écran n'a pas de décodeur
+pide más de lo que decodifica la pantalla	demande plus que ce que l'écran peut décoder
+No compatible con esta pantalla	Non compatible avec cet écran
+Conviértelo a H.264 de 720p o 1080p horizontal, a 30 cuadros por segundo	Convertissez-la en H.264 720p ou 1080p à l'horizontale, 30 images par seconde
+Sin miniatura	Pas de miniature
+Leer varios datos por consulta	Lire plusieurs données par requête
+Tu escáner no lo entiende: StradaOS lee de a un dato. Actívalo para volver a probar	Votre scanner ne le comprend pas : StradaOS lit une donnée à la fois. Activez-le pour réessayer
+Más rápido. Apágalo si tu escáner se desconecta a cada rato	Plus rapide. Désactivez-le si votre scanner se déconnecte sans arrêt
+Miniatura tomada del video	Miniature prise de la vidéo
+Enorme	Énorme
+«Muy grande» y «Enorme» también agrandan los nombres	«Très grand» et «Énorme» agrandissent aussi les noms
+Buscar carátulas en internet	Chercher les pochettes sur internet
+Si la canción llega sin carátula (p. ej. por Bluetooth), la busca en MusicBrainz y Cover Art Archive y, si no está, en iTunes o Deezer. Solo se envían el título y el artista	Si un morceau arrive sans pochette (p. ex. en Bluetooth), elle est cherchée sur MusicBrainz et Cover Art Archive puis, à défaut, sur iTunes ou Deezer. Seuls le titre et l'artiste sont envoyés
+Borrar carátulas guardadas	Supprimer les pochettes enregistrées
+Las que se bajaron de internet y se guardaron en el equipo	Celles téléchargées depuis internet et enregistrées sur l'appareil
+Carátulas borradas	Pochettes supprimées
+Probando…	Test en cours…
+Probar la búsqueda de carátulas	Tester la recherche des pochettes
+Prueba cada servidor con la canción que suena y muestra el error exacto	Teste chaque serveur avec le morceau en cours et affiche l'erreur exacte
+Prueba de carátulas	Test des pochettes
+Se guarda en StradaDiag/caratulas.txt	Enregistré dans StradaDiag/caratulas.txt
+# mapa: navegar hasta aquí y posición del carro (#68)
+Navegar hasta aquí	Naviguer jusqu'ici
+Posición del carro	Position de la voiture
+Abajo: al navegar ves más camino por delante (con el mapa según tu dirección)	En bas : pendant la navigation, voir plus de route devant vous (avec la carte selon votre direction)
+Centro	Centre
+Abajo	En bas
+# 2.38: bienvenida (#80, #48) y exportar la app Bluetooth de fábrica (#79)
+Bienvenida al encender	Accueil au démarrage
+Una luz pasa detrás del logo y del nombre, todo se ilumina y te saluda (unos 7 segundos). Tócala para saltarla	Une lumière passe derrière le logo et le nom, tout s'illumine et vous êtes salué (environ 7 secondes). Touchez pour passer
+Saludo por voz	Salutation vocale
+Con la voz de la pantalla, sin internet. Si no hay voz para tu idioma, solo sale el texto	Avec la voix de l'écran, sans internet. S'il n'y a pas de voix pour votre langue, seul le texte s'affiche
+Ver la bienvenida	Voir l'accueil
+Para que te salude por tu nombre, escríbelo en Tu vehículo → Tu nombre	Pour être salué par votre nom, saisissez-le dans Votre véhicule → Votre nom
+No se encontró una voz en esta pantalla	Aucune voix trouvée sur cet écran
+No hay voz para este idioma en esta pantalla: solo se muestra el texto	Pas de voix pour cette langue sur cet écran : seul le texte s'affiche
+Exportar la app de Bluetooth de fábrica	Exporter l'appli Bluetooth d'origine
+Si la música Bluetooth no aparece en el inicio: guarda esa app en un archivo .zip (en la pantalla o en una USB) para enviarlo y que StradaOS aprenda a leerla. Sin ADB	Si la musique Bluetooth n'apparaît pas sur l'accueil : enregistrez cette appli dans un fichier .zip (sur l'écran ou une clé USB) pour l'envoyer afin que StradaOS apprenne à la lire. Sans ADB
+Exportar app Bluetooth	Exporter l'appli Bluetooth
+No se encontraron apps de Bluetooth de fábrica	Aucune appli Bluetooth d'origine trouvée
+Todas las de Bluetooth y música de fábrica (recomendado)	Toutes les applis Bluetooth et musique d'origine (recommandé)
+detectada	détectée
+¿Qué app exportar?	Quelle appli exporter ?
+¿Dónde guardar el archivo?	Où enregistrer le fichier ?
+No se pudo exportar	Échec de l'export
+No se pudo guardar el archivo	Impossible d'enregistrer le fichier
+Adjunta ese archivo .zip en tu reporte de GitHub (o en el mensaje donde te lo pidieron). Si pesa más de 25 MB, súbelo a Google Drive y comparte el enlace.	Joignez ce fichier .zip à votre signalement sur GitHub (ou au message où on vous l'a demandé). S'il dépasse 25 Mo, envoyez-le sur Google Drive et partagez le lien.
+Exportación lista	Export terminé
+Tarjetas sobrias en tres columnas con tu color de acento: el reproductor alto con la carátula grande (se esconde hacia un lado y el mapa se agranda), el mapa con la ciudad, la hora en grande, el clima de los próximos días y el próximo mantenimiento con tres accesos a tus apps. La barra de apps va abajo o a un costado.	Des cartes sobres sur trois colonnes avec ta couleur d'accent : le lecteur haut avec une grande pochette (il se range sur le côté et la carte s'agrandit), la carte avec ta ville, l'heure en grand, la météo des prochains jours et le prochain entretien avec trois raccourcis vers tes applis. La barre d'applis va en bas ou sur un côté.
+Acceso directo	Raccourci
+Cambiar la app	Changer d'appli
+Quitar el acceso	Retirer le raccourci
+No se pudo abrir la app. Déjala presionada para elegir otra.	Impossible d'ouvrir l'appli. Appuie longuement pour en choisir une autre.
+Está oculta en Barra de apps → Diseño de la barra. A los costados, las tarjetas llegan hasta abajo.	Elle est masquée dans Barre d'applis → Disposition de la barre. Sur les côtés, les cartes descendent jusqu'en bas.
+A los costados, las tarjetas llegan hasta abajo.	Sur les côtés, les cartes descendent jusqu'en bas.
+Un tablero en píldora con tu color de acento: el velocímetro deportivo y el mapa redondos con el logo al medio, y la hora, el clima y la fecha en su pestaña. Desliza la píldora para agrandar el mapa o ver un video. Abajo, el reproductor con la carátula redonda y tus próximos mantenimientos (cámbialos de lado). La barra de apps va a un costado o abajo.	Un tableau de bord en forme de pilule à votre couleur d'accent : le compteur sportif et la carte en cercles avec le logo au milieu, et l'heure, la météo et la date dans son onglet. Faites glisser la pilule pour agrandir la carte ou regarder une vidéo. En bas, le lecteur avec la pochette ronde et vos prochains entretiens (inversez leurs côtés). La barre d'applis se place sur un côté ou en bas.
+Próximos mantenimientos	Prochains entretiens
+Los mantenimientos van del otro lado.	Les entretiens passent de l'autre côté.
+A un costado o abajo de todo.	Sur un côté ou tout en bas.
+Está oculta en Barra de apps → Diseño de la barra.	Elle est masquée dans Barre d'applis → Disposition de la barre.
+# ícono propio de cada app: el mismo para los dos temas o uno para cada tema
+Editar ícono	Modifier l'icône
+El mismo en los dos temas	La même pour les deux thèmes
+Uno para cada tema	Une par thème
+Toca un ícono para cambiarlo. Mejor una imagen PNG cuadrada con fondo transparente	Touchez une icône pour la changer. Idéalement une image PNG carrée à fond transparent
+Ícono para los dos temas	Icône pour les deux thèmes
+Ícono para el tema claro	Icône pour le thème clair
+Ícono para el tema oscuro	Icône pour le thème sombre
+Ícono original	Icône d'origine
+Elige la imagen	Choisissez l'image
+Buscando imágenes…	Recherche d'images…
+Abriendo la imagen…	Ouverture de l'image…
+No encontré imágenes (.png/.jpg). Cópialas a la memoria USB o a Download.	Aucune image trouvée (.png/.jpg). Copiez-les sur la clé USB ou dans Download.
+No se pudo guardar el ícono	Impossible d'enregistrer l'icône
+# 2.41: modo del mapa aparte (#86), unidad de los mantenimientos (#87) y reproducir al encender (#60)
+Modo del mapa	Mode de la carte
+Aparte del tema de la interfaz. Auto: por horario. Sistema: sigue el modo oscuro de la pantalla	Séparé du thème de l'interface. Auto : selon l'horaire. Système : suit le mode sombre de l'écran
+Igual que la interfaz	Comme l'interface
+Mapa oscuro desde	Carte sombre à partir de
+Mapa claro desde	Carte claire à partir de
+La de tu tablero, para el aceite y los mantenimientos (p. ej. un carro importado que marca millas)	Celle de votre tableau de bord, pour l'huile et les entretiens (p. ex. une voiture importée qui affiche des miles)
+Como la velocidad	Comme la vitesse
+Reproducir al abrir	Lire à l'ouverture
+Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	Demande à l'appli de lancer la lecture. Presque toutes les applis de musique l'acceptent ; certaines radios d'origine non
+No elegiste ninguna imagen: el ícono queda como estaba. Toca Claro u Oscuro para elegir una	Vous n'avez choisi aucune image : l'icône reste comme avant. Touchez Clair ou Sombre pour en choisir une
+# 2.41: aviso contra páginas falsas (stradaos.com)
+Cuidado con las estafas	Attention aux arnaques
+StradaOS es gratis y no se vende. stradaos.com y páginas parecidas no son nuestras: no pagues ni descargues nada de ahí. Las únicas fuentes oficiales son:	StradaOS est gratuit et n'est pas à vendre. stradaos.com et les sites similaires ne sont pas à nous : n'y payez rien et n'y téléchargez rien. Les seules sources officielles sont :
+Si algún día hay una página nueva, lo anunciaremos aquí y donde siempre hemos promocionado StradaOS.	Si un jour il y a un nouveau site, nous l'annoncerons ici et là où nous avons toujours présenté StradaOS.
+Descarga oficial	Téléchargement officiel
+StradaOS es gratis. Descárgalo solo desde GitHub o desde nuestra página	StradaOS est gratuit. Téléchargez-le uniquement depuis GitHub ou depuis notre site
+StradaOS es gratis y no se vende. Las únicas fuentes oficiales son GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página:	StradaOS est gratuit et n'est pas à vendre. Les seules sources officielles sont GitHub (github.com/lordnordic-debug/StradaOS) et notre site :
+# 2.42 (Bloque 28): opciones según el tema, Personalización y Ajustes en grupos
+Con {} el reproductor va sobre el mapa	Avec {}, le lecteur est posé sur la carte
+Con {} las tarjetas tienen un lugar fijo	Avec {}, les cartes ont une place fixe
+{} siempre muestra tu vehículo	{} affiche toujours votre véhicule
+{} no tiene tarjeta del vehículo	{} n'a pas de carte du véhicule
+{} tiene su propio velocímetro	{} a son propre compteur
+Con {} se navega con «Ir a…» del mapa	Avec {}, on navigue avec « Aller à… » sur la carte
+La barra de {} no tiene espacio para los nombres	La barre de {} n'a pas de place pour les noms
+{} tiene su propia tarjeta de mantenimientos	{} a sa propre carte d'entretiens
+Tema en uso: {}	Thème utilisé : {}
+Las opciones atenuadas no cambian nada con este tema. Vuelven a funcionar si cambias de tema.	Les options grisées ne changent rien avec ce thème. Elles refonctionnent si vous changez de thème.
+Cambiar tema	Changer de thème
+Con un tema premium, la barra se ve o se oculta. El lado está aquí debajo si el tema lo permite	Avec un thème premium, la barre est affichée ou masquée. Son côté est ci-dessous si le thème le permet
+Visible	Visible
+Lado de la barra	Côté de la barre
+Del lado del conductor (volante a la derecha: Derecha)	Côté conducteur (conduite à droite : Droite)
+Con {}, Muy grande y Enorme se ven como Grande	Avec {}, Très grande et Énorme s'affichent comme Grande
+Botones del mapa	Boutons de la carte
+Ajustes de {}	Réglages de {}
+Pantalla	Écran
+Tu carro	Votre voiture
+Aurora y Cobalto son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de StradaOS siguen siendo gratis.	Aurora et Cobalto sont gratuits. Les autres se débloquent avec un don de 5 USD, ou 8 USD pour deux thèmes. Toutes les fonctions de StradaOS restent gratuites.
+Aurora y Cobalto son gratis. Los demás se desbloquean con una donación. Todas las funciones de StradaOS siguen siendo gratis.	Aurora et Cobalto sont gratuits. Les autres se débloquent avec un don. Toutes les fonctions de StradaOS restent gratuites.
+Quitar	Retirer
+Ver más	Plus
+Vista del mapa	Vue de la carte
+3D: el mapa se inclina y ves más camino por delante (mejor con «Según tu dirección»). Si la pantalla va lenta, vuelve a 2D	3D : la carte s'incline et vous voyez plus de route devant (mieux avec «Selon votre direction»). Si l'écran ralentit, revenez en 2D
+Nombre de la calle	Nom de la rue
+Debajo del carro, como en Waze. Con el mapa sin conexión sale del archivo .map; si no, se pregunta por internet	Sous la voiture, comme dans Waze. Avec la carte hors ligne, il vient du fichier .map ; sinon, il est demandé par internet
+Mapa en 3D (inclinado) y nombre de la calle	Carte en 3D (inclinée) et nom de la rue
+nombre de la calle desde el mapa sin conexión	nom de la rue depuis la carte hors ligne
+nombre de la calle por internet (Photon)	nom de la rue par internet (Photon)
