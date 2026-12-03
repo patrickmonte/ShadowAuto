@@ -43,15 +43,36 @@ jobs:
         if: steps.check.outputs.skip != 'true'
 
       - name: Preparar la clave de firma
+        id: sign
         if: steps.check.outputs.skip != 'true'
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          if [ -z "$KEYSTORE_BASE64" ]; then
-            echo "::error::Falta el secreto KEYSTORE_BASE64 (Settings → Secrets and variables → Actions)."; exit 1
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "STRADAOS_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+            echo "STRADAOS_KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "STRADAOS_KEY_ALIAS=$KEY_ALIAS" >> "$GITHUB_ENV"
+            echo "STRADAOS_KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
+            echo "adhoc=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::KEYSTORE_BASE64 não configurado; gerando chave temporária para assinar o APK."
+            keytool -genkeypair -v \
+              -keystore "$RUNNER_TEMP/release.jks" \
+              -storepass shadowauto \
+              -keypass shadowauto \
+              -alias shadowauto \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=ShadowAuto, OU=Launcher, O=ShadowAuto, L=BR, S=BR, C=BR"
+            echo "STRADAOS_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+            echo "STRADAOS_KEYSTORE_PASSWORD=shadowauto" >> "$GITHUB_ENV"
+            echo "STRADAOS_KEY_ALIAS=shadowauto" >> "$GITHUB_ENV"
+            echo "STRADAOS_KEY_PASSWORD=shadowauto" >> "$GITHUB_ENV"
+            echo "adhoc=true" >> "$GITHUB_OUTPUT"
           fi
-          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
-          echo "STRADAOS_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
 
       - name: Comprobar que la versión coincide con la etiqueta
         if: steps.check.outputs.skip != 'true'
@@ -62,23 +83,28 @@ jobs:
 
       - name: Compilar APK firmado
         if: steps.check.outputs.skip != 'true'
-        env:
-          STRADAOS_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          STRADAOS_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          STRADAOS_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: ./gradlew --no-daemon assembleRelease
+
+      - name: Subir APK como artifact
+        if: steps.check.outputs.skip != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ShadowAuto-${{ env.VERSION }}
+          path: app/build/outputs/apk/release/StradaOS-*.apk
 
       - name: Notas de la versión
         if: steps.check.outputs.skip != 'true'
         run: |
           F="changelogs/$VERSION.md"
           if [ -f "$F" ]; then cp "$F" "$RUNNER_TEMP/notes.md"; else echo "Mejoras y correcciones." > "$RUNNER_TEMP/notes.md"; fi
+          if [ "${{ steps.sign.outputs.adhoc }}" = "true" ]; then
+            echo "" >> "$RUNNER_TEMP/notes.md"
+            echo "> ⚠️ **Nota de assinatura:** este APK foi assinado com chave temporária porque \`KEYSTORE_BASE64\` ainda não está configurado nos Secrets do repositório." >> "$RUNNER_TEMP/notes.md"
+          fi
           {
             echo ""
             echo "---"
-            echo "**Cómo instalar:** descarga \`StradaOS-$VERSION.apk\`, cópialo a una memoria USB, pásalo a la memoria interna de la pantalla e instálalo. Guía completa: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY#-instalación"
-            echo ""
-            echo "**How to install:** download \`StradaOS-$VERSION.apk\`, copy it to a USB stick, move it to the screen's internal storage and install it. Full guide: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY#-instalación"
+            echo "**Como instalar:** baixe \`StradaOS-$VERSION.apk\`, copie para um pendrive USB ou memória interna da central multimídia e instale."
           } >> "$RUNNER_TEMP/notes.md"
 
       - name: Crear el Release
