@@ -1,0 +1,6 @@
+2026-12-03 20:18:01 · v2.43.1-prueba · Android 14 (API 34) · unknown Android SDK built for x86_64
+PRUEBA verificar-apk: propio=true otro=false
+
+2026-12-03 20:19:29 · v2.43.1-prueba · Android 14 (API 34) · unknown Android SDK built for x86_64
+PRUEBA odo-sim: ok=true sumo=7.4492188 esperado=7.450246
+
