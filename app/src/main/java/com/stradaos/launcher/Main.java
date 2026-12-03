@@ -9247,6 +9247,17 @@ public class Main extends Activity {
         if ("cache".equals(r.source)) title = title + " (" + I18n.t("ruta guardada") + ")";
         else if (r.offline) title = title + " (" + I18n.t("sin conexión · aproximada") + ")";
         else if ("tomtom".equals(r.source)) title = title + " (" + I18n.t("con tráfico") + ")";
+        new TB(this, dlg()).raw()
+            .setTitle(title)
+            .setItems(labels.toArray(new String[0]), new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface d, int w) {
+                    if (w >= 0 && w < actions.size()) actions.get(w).run();
+                }
+            })
+            .setNegativeButton(I18n.t("Cerrar"), null)
+            .show();
+    }
+
     private boolean launchComponent(ComponentName cn) {
         try {
             Intent i = new Intent(Intent.ACTION_MAIN);
