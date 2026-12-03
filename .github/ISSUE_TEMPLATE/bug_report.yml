@@ -1,47 +1,47 @@
-name: 🐞 Reportar un problema
-description: Algo no funciona en tu pantalla
+name: 🐞 Reportar um problema
+description: Algo não funciona na sua central multimídia
 labels: [bug]
 body:
   - type: markdown
     attributes:
       value: |
-        ¡Gracias por ayudar a mejorar StradaOS! Cada pantalla es distinta, así que los detalles importan mucho.
+        Obrigado por ajudar a melhorar o ShadowAuto! Informe os detalhes abaixo para facilitar o diagnóstico.
   - type: input
     id: version
     attributes:
-      label: Versión de StradaOS
-      description: Engranaje → Acerca de → Versión
-      placeholder: "2.8.0"
+      label: Versão do ShadowAuto
+      description: Ajustes → Sobre → Versão
+      placeholder: "1.0.0"
     validations:
       required: true
   - type: input
     id: android
     attributes:
-      label: Android real de la pantalla
-      description: Engranaje → Acerca de → «Android de la pantalla» (incluye el número de API)
-      placeholder: "6.0.1 (API 17)"
+      label: Android real da central
+      description: Ajustes → Sobre → Android da tela (incluindo número da API)
+      placeholder: "9 (API 28)"
     validations:
       required: true
   - type: input
     id: device
     attributes:
-      label: Pantalla y vehículo
-      description: Marca/modelo de la pantalla (si lo sabes), chip y carro
-      placeholder: "Pantalla genérica AC8227 · Kia Picanto 2019"
+      label: Central multimídia e veículo
+      description: Marca/modelo da central (se souber), chip e carro
+      placeholder: "Central Android 9 · 2GB RAM"
   - type: textarea
     id: what
     attributes:
-      label: ¿Qué pasó?
-      description: Qué hiciste, qué esperabas y qué ocurrió. Las fotos de la pantalla ayudan muchísimo.
+      label: O que aconteceu?
+      description: O que você fez, o que esperava que acontecesse e o que ocorreu.
     validations:
       required: true
   - type: dropdown
     id: area
     attributes:
       label: Área
-      options: [Instalación, Pantalla de inicio, Android Auto / CarPlay, Música / Bluetooth, Mapa, Clima, Ajustes, Otro]
+      options: [Instalação, Tela inicial, Player MP3, Tela Dividida / Waze, Música / Bluetooth, Mapa, Clima, Computador de Bordo / Velocidade, Ajustes, Outro]
   - type: textarea
     id: diag
     attributes:
       label: Diagnóstico (opcional)
-      description: Engranaje → Sistema → Exportar diagnóstico. Comprime la carpeta StradaDiag y arrástrala aquí.
+      description: Ajustes → Sistema → Exportar diagnóstico.

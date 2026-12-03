@@ -1,12 +1,11 @@
-name: Compilar (debug)
+name: Compilar (teste)
 
-# Compila la versión de prueba («StradaOS Prueba», paquete com.stradaos.launcher.debug) en cada push.
-# En main (o al lanzarlo a mano desde una rama) la publica en el Release «prueba» (prerelease, no cuenta como versión nueva) para instalarla en un
-# celular o en la pantalla junto a la normal. Se firma con la llave de siempre, así cada prueba se instala encima.
+# Compila a versão de teste («ShadowAuto Teste», pacote com.shadowauto.launcher.debug) a cada push.
+# Na branch main (ou via execução manual) publica na prerelease «teste» para instalação paralela ao app principal.
 on:
   push:
     branches: [ main ]
-    paths-ignore: [ '**.md', 'docs/**', 'fastlane/**', 'changelogs/**', 'update.json', '.github/ISSUE_TEMPLATE/**', '.github/FUNDING.yml', 'site/**' ]
+    paths-ignore: [ '**.md', 'docs/**', 'fastlane/**', 'changelogs/**', 'update.json', '.github/ISSUE_TEMPLATE/**', 'site/**' ]
   pull_request:
   workflow_dispatch:
 
@@ -23,7 +22,7 @@ jobs:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
-      - name: Llave de firma (si está disponible)
+      - name: Chave de assinatura (se configurada)
         if: github.event_name != 'pull_request'
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
@@ -32,7 +31,7 @@ jobs:
             echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
             echo "STRADAOS_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
           fi
-      - name: Compilar APK de prueba
+      - name: Compilar APK de teste
         env:
           STRADAOS_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           STRADAOS_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
@@ -40,23 +39,22 @@ jobs:
         run: ./gradlew --no-daemon assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: StradaOS-debug
+          name: ShadowAuto-debug
           path: app/build/outputs/apk/debug/*.apk
-      - name: Publicar en el Release «prueba»
-        # en main al hacer push, o a mano desde cualquier rama (para probar una versión antes de publicarla)
+      - name: Publicar na prerelease «teste»
         if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp app/build/outputs/apk/debug/*.apk StradaOS-prueba.apk
+          cp app/build/outputs/apk/debug/*.apk ShadowAuto-teste.apk
           SHORT=$(git rev-parse --short HEAD)
           MSG=$(git log -1 --pretty=%s)
-          NOTES=$(printf 'Versión de prueba de StradaOS (se instala junto a la normal como «StradaOS Prueba»).\n\nCompilada del commit %s: %s\n\nNo avisa actualizaciones: vuelve a esta página o usa el enlace fijo:\nhttps://github.com/%s/releases/download/prueba/StradaOS-prueba.apk' "$SHORT" "$MSG" "$GITHUB_REPOSITORY")
-          git tag -f prueba
-          git push -f origin refs/tags/prueba
-          if gh release view prueba >/dev/null 2>&1; then
-            gh release upload prueba StradaOS-prueba.apk --clobber
-            gh release edit prueba --title "Prueba · $SHORT" --notes "$NOTES" --prerelease --latest=false
+          NOTES=$(printf 'Versão de teste do ShadowAuto (instalada junto à principal como «ShadowAuto Teste»).\n\nCompilada do commit %s: %s\n\nLink direto:\nhttps://github.com/%s/releases/download/teste/ShadowAuto-teste.apk' "$SHORT" "$MSG" "$GITHUB_REPOSITORY")
+          git tag -f teste
+          git push -f origin refs/tags/teste
+          if gh release view teste >/dev/null 2>&1; then
+            gh release upload teste ShadowAuto-teste.apk --clobber
+            gh release edit teste --title "Teste · $SHORT" --notes "$NOTES" --prerelease --latest=false
           else
-            gh release create prueba StradaOS-prueba.apk --title "Prueba · $SHORT" --notes "$NOTES" --prerelease --latest=false
+            gh release create teste ShadowAuto-teste.apk --title "Teste · $SHORT" --notes "$NOTES" --prerelease --latest=false
           fi

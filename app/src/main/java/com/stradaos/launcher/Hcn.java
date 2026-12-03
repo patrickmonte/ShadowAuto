@@ -102,7 +102,7 @@ class Hcn {
                     } else if ("equals".equals(n)) {
                         return a != null && a.length > 0 && p == a[0];
                     } else if ("toString".equals(n)) {
-                        return "StradaOS";
+                        return "ShadowAuto";
                     }
                     return null;
                 }

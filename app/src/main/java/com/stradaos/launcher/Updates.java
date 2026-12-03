@@ -15,25 +15,12 @@ import org.json.JSONObject;
  */
 public class Updates {
 
-    public static final String OWNER = "lordnordic-debug";
-    public static final String REPO = "StradaOS";
+    public static final String OWNER = "patrickmonte";
+    public static final String REPO = "ShadowAuto";
     public static final String REPO_URL = "https://github.com/" + OWNER + "/" + REPO;
     public static final String RELEASES_URL = REPO_URL + "/releases/latest";
-    /** Página oficial (GitHub Pages). Con el repositorio, las únicas fuentes oficiales de StradaOS. */
-    public static final String SITE_URL = "https://" + OWNER + ".github.io/" + REPO + "/";
-
-    /**
-     * 2.41: aviso contra estafas en la ventana de «Nueva versión» (stradaos.com se hizo pasar por el sitio oficial y
-     * cobraba por un «StradaOS Pro»). Sale siempre, salvo que las notas de la versión nueva traigan una línea
-     * «[](#sin-aviso)». Para retirarlo cuando todo vuelva a la normalidad basta con poner esa línea en
-     * changelogs/X.md de la próxima versión: así también lo dejan de mostrar las 2.41 ya instaladas, sin tocar el
-     * código. (Las versiones anteriores convierten esa línea en una línea en blanco.)
-     */
-    public static boolean scamNotice(String notes) {
-        return notes == null || !notes.contains("[](#sin-aviso)");
-    }
+    public static final String SITE_URL = REPO_URL;
     public static final String ISSUES_URL = REPO_URL + "/issues";
-    public static final String DONATE_DEFAULT = REPO_URL + "#-apoya-el-proyecto";
     /** Único lugar del que se descarga el APK (los Releases del repositorio). */
     static final String APK_PREFIX = REPO_URL + "/releases/download/v";
 
@@ -64,11 +51,6 @@ public class Updates {
         if (m.contains("imeout")) return "tiempo agotado";
         if (m.contains("HTTP ")) return m.substring(m.indexOf("HTTP "));
         return "error de red";
-    }
-
-    public static String donateUrl(Context c) {
-        String u = c.getSharedPreferences("launcher", 0).getString("donate_url", "");
-        return trustedDonate(u) ? u : DONATE_DEFAULT;
     }
 
     public static String currentVersion(Context c) {
@@ -149,9 +131,6 @@ public class Updates {
         r.notes = o.optString("notes", "");
         // los enlaces no se toman del archivo: se arman siempre hacia los Releases del repositorio
         links(r);
-        // el enlace de donación solo se acepta por una fuente cifrada y hacia sitios conocidos
-        String d = o.optString("donate_url", "");
-        if (url.startsWith("https://") && trustedDonate(d)) c.getSharedPreferences("launcher", 0).edit().putString("donate_url", d).apply();
         return r;
     }
 
@@ -162,15 +141,10 @@ public class Updates {
         return v;
     }
 
-    /** Página y APK de la versión, siempre en github.com/lordnordic-debug/StradaOS. */
+    /** Página y APK de la versión, siempre en github.com/patrickmonte/ShadowAuto. */
     static void links(Release r) {
         r.pageUrl = REPO_URL + "/releases/tag/v" + r.version;
-        r.apkUrl = APK_PREFIX + r.version + "/StradaOS-" + r.version + ".apk";
-    }
-
-    static boolean trustedDonate(String u) {
-        return u != null && (u.startsWith("https://ko-fi.com/") || u.startsWith("https://github.com/sponsors/")
-                || u.startsWith("https://www.paypal.com/") || u.startsWith(REPO_URL));
+        r.apkUrl = APK_PREFIX + r.version + "/ShadowAuto-" + r.version + ".apk";
     }
 
     static String clean(String tag) {
@@ -201,7 +175,7 @@ public class Updates {
     public static String localNotes(String md) {
         if (md == null) return "";
         java.util.Map<String, StringBuilder> secs = new java.util.LinkedHashMap<String, StringBuilder>();
-        String cur = "es";
+        String cur = "pt";
         secs.put(cur, new StringBuilder());
         boolean cut = false;
         for (String line : md.replace("\r", "").split("\n")) {
@@ -215,10 +189,10 @@ public class Updates {
             if (line.trim().equals("---")) cut = true;
             if (!cut) secs.get(cur).append(line).append('\n');
         }
-        String lang = I18n.lang != null ? I18n.lang : "es";
+        String lang = I18n.lang != null ? I18n.lang : "pt";
         StringBuilder pick = secs.get(lang);
-        if ((pick == null || pick.toString().trim().length() == 0) && !"es".equals(lang)) pick = secs.get("en");
-        if (pick == null || pick.toString().trim().length() == 0) pick = secs.get("es");
+        if ((pick == null || pick.toString().trim().length() == 0) && !"pt".equals(lang)) pick = secs.get("en");
+        if (pick == null || pick.toString().trim().length() == 0) pick = secs.get("pt");
         return pick.toString().trim();
     }
 

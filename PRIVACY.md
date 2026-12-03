@@ -1,30 +1,26 @@
-# Privacidad
+# Privacidade
 
-StradaOS **no tiene cuentas, anuncios, rastreadores ni analíticas**, y no envía tus datos a servidores propios.
+O **ShadowAuto** **não possui contas, anúncios, rastreadores ou telemetria**, e não envia seus dados a nenhum servidor próprio.
 
-## Qué usa y para qué
+## Dados utilizados e finalidade
 
-| Dato | Para qué | ¿Sale del equipo? |
+| Dado | Finalidade | Sai do aparelho? |
 |---|---|---|
-| Ubicación (GPS) | Velocímetro, mapa, clima y, si lo activas, el recordatorio de cambio de aceite (solo se guarda en el equipo la distancia recorrida, no los lugares) | Para el mapa, los servidores de mapas reciben qué zona descargar, como en cualquier mapa web. Para el clima, la latitud y longitud aproximadas se envían a [Open-Meteo](https://open-meteo.com) y, si el equipo no sabe el nombre de la ciudad, a [BigDataCloud](https://www.bigdatacloud.com). |
-| Pista en reproducción | Mostrar la canción en el reproductor | No, salvo que actives *Ajustes → Música → Buscar carátulas en internet*: entonces, si una canción llega sin carátula, su título y artista se envían a [MusicBrainz](https://musicbrainz.org) y, si ahí no está, a iTunes (Apple) para encontrar la portada. |
-| Foto del vehículo | Mostrarla en la pantalla de inicio | No. Se procesa y se guarda en el equipo. |
-| Lista de apps instaladas | Accesos directos y cajón de apps | No. |
-| Datos del motor (OBD-II), VIN y códigos de falla | Pantalla «Vehículo» y alertas por voz, si conectas un escáner | No, salvo que configures una IA: entonces, al explicar un código, se envían a tu proveedor (Anthropic u otro compatible con OpenAI, con tu propia API key) el código, el vehículo que escribiste y los datos del motor de ese momento. El VIN solo se envía si lo activas en *⚙ → Inteligencia artificial*. Nunca la ubicación. Las respuestas se guardan en el equipo. |
+| Localização (GPS) | Velocímetro, alerta de velocidade, computador de bordo (Trip A/B), mapa, clima e lembretes por km (apenas a distância percorrida é salva localmente) | Para mapas online, os servidores de mapas recebem apenas os blocos da região exibida. Para o clima, coordenadas aproximadas são enviadas ao [Open-Meteo](https://open-meteo.com) e, se necessário, ao [BigDataCloud](https://www.bigdatacloud.com) para identificar a cidade. |
+| Faixa em reprodução | Exibir título, artista e capa no player | Não, exceto se você ativar *Ajustes → Música → Buscar capas na internet*: nesse caso, apenas título e artista são consultados em [MusicBrainz](https://musicbrainz.org), iTunes ou Deezer para baixar a capa localmente. |
+| Foto do veículo | Exibir na tela inicial | Não. Processada e salva apenas no aparelho. |
+| Lista de apps instalados | Atalhos e gaveta de aplicativos | Não. |
+| Dados do motor (OBD-II), VIN e códigos de falha | Tela de veículo e alertas, quando um scanner estiver conectado | Não, salvo se você configurar uma chave de API de IA opcional em *Veículo → ⚙*. |
 
-## Conexiones de red
+## Conexões de rede opcionais
 
-- **Mapas:** OpenStreetMap (servidores comunitarios), OpenTopoMap y Esri.
-- **Clima:** Open-Meteo (y BigDataCloud para el nombre de la ciudad).
-- **Mapa sin conexión:** solo si eliges *Descargar un mapa*, el archivo del país se baja de `download.mapsforge.org`. Después el mapa se dibuja en el equipo, sin conexión.
-- **IA para códigos de falla (opcional):** solo si pones tu API key en *Vehículo → ⚙ → Inteligencia artificial*: `api.anthropic.com` o la dirección que escribas.
-- **Carátulas (opcional):** solo si activas *Buscar carátulas en internet*: `musicbrainz.org` (título y artista) y `coverartarchive.org` / `archive.org` (la imagen); si ahí no está, `itunes.apple.com` (título y artista) y `mzstatic.com` (la imagen), y si tampoco, `api.deezer.com` (título y artista) y `dzcdn.net` (la imagen). Las carátulas se guardan en el equipo. En Android 4.x, si la pantalla no logra la conexión segura con esos servidores, esa consulta se repite sin cifrar (http): viajan los mismos datos, el título y el artista o la imagen.
-- **Actualizaciones:** GitHub (`api.github.com`, `raw.githubusercontent.com`) y jsDelivr, para saber si hay una versión nueva. Se puede desactivar en *Ajustes → Acerca de*.
+- **Mapas online:** OpenStreetMap, OpenTopoMap e Esri.
+- **Mapas offline:** download de arquivos `.map` via `download.mapsforge.org`.
+- **Clima:** Open-Meteo e BigDataCloud.
+- **Atualizações:** GitHub Releases (`api.github.com`, `raw.githubusercontent.com`) e jsDelivr. Pode ser desativado em *Ajustes → Sobre*.
 
-## Permisos
+## Permissões
 
-- **Accesibilidad** («Carátula de Android Auto»): solo escucha las notificaciones de Open Headunit para leer la carátula. Es opcional.
-- **Acceso a notificaciones** (Android 5+): solo para leer la canción que suena. Es opcional.
-- **Almacenamiento:** solo para buscar o guardar el archivo del mapa sin conexión (`Download/StradaOS`). Es opcional.
-
-El diagnóstico de *Ajustes → Sistema → Exportar diagnóstico* se guarda en la memoria del equipo y solo lo compartes tú, si quieres.
+- **Acessibilidade** (*Capa do Android Auto*): opcional, lê apenas a notificação do Open Headunit para exibir a capa do álbum.
+- **Acesso a notificações** (Android 5+): opcional, lê metadados dos players instalados (Spotify, Amazon Music, YouTube Music).
+- **Armazenamento / Áudio:** opcional, para ler MP3 locais, mapas offline e salvar backups em USB.

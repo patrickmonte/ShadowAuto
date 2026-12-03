@@ -163,6 +163,10 @@ public class Main extends Activity {
     private LiveMapView liveMap;
     private MediaWatcher mediaWatcher;
     private Hcn hcn;   // pantallas HCN / Hengchen (issue #5)
+    private NightDimmer dimmer;
+    private SpeedAlert speedAlert;
+    private TripComputer trip;
+    private SpeedVolume sdv;
     private boolean askedPerms;
     static final int SDK = android.os.Build.VERSION.SDK_INT;
     private PlayerArt playerArt;
@@ -304,6 +308,10 @@ public class Main extends Activity {
         LocalMusic.setListener(this, new NowPlaying.Listener() {
             public void onTrack(NowPlaying.Track t) { showTrack(t); }
         });
+        dimmer = new NightDimmer(this);
+        speedAlert = new SpeedAlert(this);
+        trip = new TripComputer(this);
+        sdv = new SpeedVolume(this);
         if ("internal".equals(prefs.getString("music_app", null))) MusicPicker.prewarm(this);
         clwBt = BtBridge.available(this);
         prefs.registerOnSharedPreferenceChangeListener(backupWatch);
@@ -492,6 +500,8 @@ public class Main extends Activity {
         try { lm.removeUpdates(odoListener); } catch (Throwable ignored) { }
         odoRunning = false;
         if (odoPending > 0) prefs.edit().putFloat("odo_gps_m", prefs.getFloat("odo_gps_m", 0) + odoPending).apply();
+        if (trip != null) trip.flush();
+        if (sdv != null) sdv.restore();
         Nav.shutdownTts();
         Guard.stopWatchdog();
         super.onDestroy();
@@ -896,11 +906,6 @@ public class Main extends Activity {
                     // tema-premium:aurora lo aplica; «tema-premium:» lo quita
                     applyPremium(v.length() > 13 ? v.substring(13) : null);
                 }
-                else if (v.startsWith("lic-prueba:")) prefs.edit().putBoolean("lic_test", v.endsWith("1")).apply();
-                else if (v.startsWith("desbloquear:")) unlockDialog(v.substring(12));
-                else if (v.startsWith("paquete:")) Prem.forceBundle = v.endsWith("1");
-                else if (v.startsWith("lic-codigo:")) checkCode(Faro.ID, v.substring(11));
-                else if ("lic-usb".equals(v)) importLicense(Faro.ID);
                 else if ("solo-mapa-anim".equals(v)) toggleMapOnly();
                 else if (v.startsWith("foto-demo:")) {
                     // foto-demo:recorte (fondo transparente), foto-demo:normal (con fondo), «foto-demo:» la quita
@@ -1361,6 +1366,7 @@ public class Main extends Activity {
     private void build(int W, int H) {
         build0(W, H);
         attachVehicle();
+        if (dimmer != null) dimmer.attach(root, !LIGHT);
     }
 
     private void build0(int W, int H) {
@@ -2057,6 +2063,7 @@ public class Main extends Activity {
 
     private void odoStep(Location l) {
         if (!validLoc(l)) return;
+        if (l.hasSpeed() && sdv != null) sdv.onSpeed(l.getSpeed() * 3.6f, true);
         if (!odoNeeded()) return;
         // con el escáner OBD entregando la velocidad, la distancia la pone el escáner (#52): el GPS no suma, pero
         // sigue la posición para no sumar de golpe el tramo recorrido cuando el escáner se desconecte
@@ -2073,6 +2080,7 @@ public class Main extends Activity {
 
     /** Suma metros al kilometraje estimado; se guarda cada 200 m o cada minuto. */
     private void odoAdd(float d) {
+        if (trip != null) trip.onDistance(d);
         odoPending += d;
         long now = SystemClock.elapsedRealtime();
         if (odoPending >= 200 || now - odoSavedAt > 60000) {
@@ -2112,6 +2120,7 @@ public class Main extends Activity {
         double m = Obd.takeDistance();
         if (!obdOn() || obdDemoAddr()) return;
         if (odoFromCar()) {
+            if (m > 0 && trip != null) trip.onDistance((float) m);
             float km = Obd.ODO.value;
             if (Math.abs(km - prefs.getFloat("odo_base_km", -1)) >= 0.1f || prefs.getFloat("odo_gps_m", 0) != 0 || odoPending != 0) {
                 odoPending = 0;
@@ -2500,6 +2509,7 @@ public class Main extends Activity {
 
     /** El odómetro estimado se necesita para el aceite o para alguna tarea por kilómetros. */
     private boolean odoNeeded() {
+        if (TripComputer.isEnabled(this)) return true;
         if (oilOn()) return true;
         for (org.json.JSONObject o : maint()) if (o.optDouble("km", 0) > 0) return true;
         return false;
@@ -4528,15 +4538,9 @@ public class Main extends Activity {
         return id != null && premiumUnlocked(id);
     }
 
-    /** Aurora y Cobalto son gratis para todos desde la 2.24. Los temas siguientes: en StradaOS Prueba sin código
-     *  y, en la versión normal, con el código atado al ID de la pantalla (Fase 3). */
+    /** Todos os temas visuais são livres e gratuitos no ShadowAuto. */
     private boolean premiumUnlocked(String id) {
-        return Prem.known(id) && (Prem.free(id) || debugUnlock() || Lic.has(this, id));
-    }
-
-    /** StradaOS Prueba aplica los temas sin código, salvo que se quiera probar el desbloqueo como en la versión normal. */
-    private boolean debugUnlock() {
-        return getPackageName().endsWith(".debug") && !prefs.getBoolean("lic_test", false);
+        return Prem.known(id);
     }
 
     /** Tarjeta translúcida con un borde fino de luz. */
@@ -8080,10 +8084,9 @@ public class Main extends Activity {
         else toast("Tema premium quitado");
     }
 
-    /** Temas premium (2.42): en cuadrícula, 2 por fila (3 con la vista vertical, que es alta), una miniatura por tema. */
+    /** Temas visuais (2 por linha, 3 na vertical). Todos são livres e gratuitos no ShadowAuto. */
     private void premiumGallery(LinearLayout body, boolean portrait) {
-        TextView note = tv(Prem.bundle() ? "Aurora y Cobalto son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de StradaOS siguen siendo gratis."
-            : "Aurora y Cobalto son gratis. Los demás se desbloquean con una donación. Todas las funciones de StradaOS siguen siendo gratis.", 12, MUTED, false);
+        TextView note = tv("Todos os temas visuais são livres e gratuitos no ShadowAuto.", 12, MUTED, false);
         multiLine(note);
         note.setPadding((int) (6 * s), 0, (int) (6 * s), (int) (10 * s));
         body.addView(note);
@@ -8123,8 +8126,7 @@ public class Main extends Activity {
     /** Una tarjeta de tema premium: la miniatura en el modo de la pantalla (con su selector Oscuro | Claro), el nombre,
      *  la descripción corta («Ver más» la abre completa) y el botón. */
     private View premiumCell(final boolean portrait, final String id) {
-        final boolean unlocked = premiumUnlocked(id), inUse = premiumActive() && id.equals(prefs.getString("premium_theme", null));
-        final boolean free = Prem.free(id);
+        final boolean inUse = premiumActive() && id.equals(prefs.getString("premium_theme", null));
         LinearLayout cell = new LinearLayout(this);
         cell.setOrientation(LinearLayout.VERTICAL);
         cell.setBackground(round(inUse ? RED_DARK : CARD, 16));
@@ -8160,7 +8162,7 @@ public class Main extends Activity {
         nameRow.setPadding((int) (2 * s), (int) (9 * s), (int) (2 * s), 0);
         TextView nm = tv(Prem.name(id), 15, TEXT, true);
         nameRow.addView(nm, new LinearLayout.LayoutParams(0, -2, 1));
-        TextView badge = tv(inUse ? "En uso" : free ? "Gratis" : "Premium", 11, inUse ? 0xFFFFFFFF : RED, true);
+        TextView badge = tv(inUse ? "En uso" : "Gratis", 11, inUse ? 0xFFFFFFFF : RED, true);
         badge.setBackground(inUse ? round(RED, 10) : round(RED_DARK, 10));
         badge.setPadding((int) (8 * s), (int) (2 * s), (int) (8 * s), (int) (2 * s));
         nameRow.addView(badge);
@@ -8175,7 +8177,7 @@ public class Main extends Activity {
         LinearLayout br = new LinearLayout(this);
         br.setGravity(Gravity.CENTER_VERTICAL);
         br.setPadding(0, (int) (9 * s), 0, 0);
-        TextView btn = tv(!unlocked ? "Desbloquear" : inUse ? "Quitar" : "Aplicar", 13, inUse ? TEXT : 0xFFFFFFFF, true);
+        TextView btn = tv(inUse ? "Quitar" : "Aplicar", 13, inUse ? TEXT : 0xFFFFFFFF, true);
         btn.setText(btn.getText() + " ");   // en negrita la última letra se recortaba
         btn.setEllipsize(null);
         btn.setGravity(Gravity.CENTER);
@@ -8187,7 +8189,7 @@ public class Main extends Activity {
         br.addView(more);
         cell.addView(br);
         View.OnClickListener act = new View.OnClickListener() { public void onClick(View v) {
-            if (!unlocked) unlockDialog(id); else applyPremium(inUse ? null : id);
+            applyPremium(inUse ? null : id);
         }};
         btn.setOnClickListener(act);
         if (!inUse) cell.setOnClickListener(act);
@@ -8198,144 +8200,7 @@ public class Main extends Activity {
                 .setPositiveButton(I18n.t("Cerrar"), null)
                 .show();
         }});
-        if (getPackageName().endsWith(".debug") && !free) {
-            // solo en StradaOS Prueba: probar el desbloqueo de verdad (con el ID y el código de esta pantalla)
-            final boolean t = prefs.getBoolean("lic_test", false);
-            TextView tt = tv(t ? "Prueba: volver a aplicar sin código" : "Prueba: desbloquear como en la versión normal", 11, RED, true);
-            multiLine(tt);
-            tt.setPadding((int) (2 * s), (int) (6 * s), 0, 0);
-            cell.addView(tt);
-            tt.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
-                prefs.edit().putBoolean("lic_test", !t).apply();
-                showSettings(C_STYLE); }});
-        }
         return cell;
-    }
-
-    // ── Desbloqueo con donación (Fase 3, 2.27): ID de la pantalla → donación en Ko-fi → código STRD-XXXX-XXXX ──
-
-    private void unlockDialog(final String id) {
-        String du = Updates.donateUrl(this);
-        final String url = du.startsWith("https://ko-fi.com/") ? du : "https://ko-fi.com/stradaos";
-        LinearLayout box = new LinearLayout(this);
-        box.setGravity(Gravity.CENTER_VERTICAL);
-        int pad = (int) (20 * s);
-        box.setPadding(pad, pad, pad, (int) (6 * s));
-        android.util.DisplayMetrics dm = getResources().getDisplayMetrics();
-        boolean narrow = dm.widthPixels < dm.heightPixels;
-        box.setOrientation(narrow ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
-        ImageView qr = new ImageView(this);
-        qr.setImageBitmap(qrBitmap(url, (int) (170 * s)));
-        box.addView(qr, new LinearLayout.LayoutParams((int) (170 * s), (int) (170 * s)));
-        LinearLayout col = new LinearLayout(this);
-        col.setOrientation(LinearLayout.VERTICAL);
-        col.setPadding(narrow ? 0 : (int) (20 * s), narrow ? (int) (14 * s) : 0, 0, 0);
-        final boolean pack = Prem.bundle();   // con dos o más temas de pago: 8 USD por dos
-        TextView m1 = tv(I18n.t(pack ? "1. Dona en Ko-fi 5 USD por un tema o 8 USD por dos: escanea el código con tu celular o entra a {}."
-            : "1. Dona 5 USD en Ko-fi: escanea el código con tu celular o entra a {}.").replace("{}", url.replace("https://", "")), 13, SOFT, false);
-        multiLine(m1);
-        col.addView(m1);
-        TextView m2 = tv(pack ? "2. En el mensaje de la donación escribe el ID de esta pantalla y qué temas quieres:"
-            : "2. En el mensaje de la donación escribe el ID de esta pantalla:", 13, SOFT, false);
-        multiLine(m2);
-        m2.setPadding(0, (int) (10 * s), 0, (int) (4 * s));
-        col.addView(m2);
-        TextView idv = tv("", 24, RED, true);
-        idv.setText(Lic.shown(this));
-        idv.setPadding(0, 0, 0, (int) (4 * s));
-        col.addView(idv);
-        TextView m3 = tv("3. Te enviamos un código STRD-XXXX-XXXX, casi siempre el mismo día. Escríbelo en «Tengo un código».", 13, SOFT, false);
-        multiLine(m3);
-        m3.setPadding(0, (int) (6 * s), 0, 0);
-        col.addView(m3);
-        TextView m4 = tv("El tema queda en esta pantalla. Si cambias de radio o la restableces, escríbenos con el ID nuevo y te enviamos otro código sin costo.", 11, MUTED, false);
-        multiLine(m4);
-        m4.setPadding(0, (int) (10 * s), 0, 0);
-        col.addView(m4);
-        box.addView(col, narrow ? new LinearLayout.LayoutParams(-1, -2) : new LinearLayout.LayoutParams(0, -2, 1f));
-        android.widget.ScrollView sv = new android.widget.ScrollView(this);
-        sv.addView(box);
-        new TB(this, dlg()).wide()
-            .setTitle(I18n.t("Desbloquear {}").replace("{}", Prem.name(id)))
-            .setView(sv)
-            .setPositiveButton("Tengo un código", new DialogInterface.OnClickListener() {
-                public void onClick(DialogInterface d, int w) { codeDialog(id); } })
-            .setNeutralButton("Archivo por USB", new DialogInterface.OnClickListener() {
-                public void onClick(DialogInterface d, int w) { importLicense(id); } })
-            .setNegativeButton("Cerrar", null)
-            .show();
-    }
-
-    private void codeDialog(final String id) {
-        final android.widget.EditText et = field();
-        et.setSingleLine(true);
-        et.setHint("STRD-XXXX-XXXX");
-        et.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS
-            | android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
-        LinearLayout box = new LinearLayout(this);
-        box.setOrientation(LinearLayout.VERTICAL);
-        int pad = (int) (20 * s);
-        box.setPadding(pad, (int) (10 * s), pad, 0);
-        box.addView(et, new LinearLayout.LayoutParams(-1, -2));
-        TextView hint = tv(I18n.t("ID de esta pantalla: {}. Necesitas internet solo esta vez.").replace("{}", Lic.shown(this)), 12, MUTED, false);
-        multiLine(hint);
-        hint.setPadding(0, (int) (8 * s), 0, 0);
-        box.addView(hint);
-        new TB(this, dlg())
-            .setTitle("Escribe tu código")
-            .setView(box)
-            .setPositiveButton("Desbloquear", new DialogInterface.OnClickListener() {
-                public void onClick(DialogInterface d, int w) { checkCode(id, et.getText().toString()); } })
-            .setNegativeButton("Cancelar", null)
-            .show();
-    }
-
-    private void checkCode(final String id, String typed) {
-        final String code = Lic.normCode(typed);
-        if (code == null) { toast("El código tiene 8 letras o números después de STRD, por ejemplo STRD-7KQ2-M9XA."); return; }
-        toast("Comprobando el código…");
-        new Thread(new Runnable() { public void run() {
-            final int r = Lic.fetch(Main.this, code);
-            h.post(new Runnable() { public void run() { codeResult(id, r, Lic.lastThemes); } });
-        }}).start();
-    }
-
-    private void codeResult(final String id, int r, java.util.List<String> themes) {
-        if (r == Lic.OK) { unlocked(id, themes); return; }
-        String msg = r == Lic.NO_NET
-            ? "No hay internet. Conéctate un momento (por ejemplo, con el celular como módem) y vuelve a intentarlo, o pide el archivo de licencia y pásalo por USB."
-            : I18n.t("No encontramos ese código para esta pantalla. Revisa que esté bien escrito y que el ID que enviaste sea {}.").replace("{}", Lic.shown(this));
-        new TB(this, dlg()).setTitle("No se pudo desbloquear").setMessage(msg)
-            .setPositiveButton("Intentar de nuevo", new DialogInterface.OnClickListener() {
-                public void onClick(DialogInterface d, int w) { codeDialog(id); } })
-            .setNegativeButton("Cerrar", null).show();
-    }
-
-    private void importLicense(final String id) {
-        toast("Buscando la licencia en la pantalla y en las USB…");
-        new Thread(new Runnable() { public void run() {
-            final java.util.List<String> got = Lic.importUsb(Main.this);
-            h.post(new Runnable() { public void run() {
-                if (!got.isEmpty()) { unlocked(id, got); return; }
-                new TB(Main.this, dlg()).setTitle("No encontramos la licencia")
-                    .setMessage(I18n.t("Copia el archivo que te enviamos (stradaos-licencia.txt) en la raíz de una USB, conéctala y vuelve a intentarlo. Tiene que ser para el ID {}.").replace("{}", Lic.shown(Main.this)))
-                    .setPositiveButton("Intentar de nuevo", new DialogInterface.OnClickListener() {
-                        public void onClick(DialogInterface d, int w) { importLicense(id); } })
-                    .setNegativeButton("Cerrar", null).show();
-            }});
-        }}).start();
-    }
-
-    private void unlocked(final String id, java.util.List<String> themes) {
-        final String th = themes != null && themes.contains(id) ? id : themes != null && !themes.isEmpty() ? themes.get(0) : id;
-        if (settingsView != null && settingsCat == C_STYLE) showSettings(C_STYLE);
-        new TB(this, dlg())
-            .setTitle("¡Listo!")
-            .setMessage(I18n.t("{} quedó desbloqueado en esta pantalla. Gracias por apoyar StradaOS.").replace("{}", Prem.known(th) ? Prem.name(th) : th))
-            .setPositiveButton("Aplicar ahora", new DialogInterface.OnClickListener() {
-                public void onClick(DialogInterface d, int w) { if (Prem.known(th)) applyPremium(th); } })
-            .setNegativeButton("Después", null)
-            .show();
     }
 
     private void runDock(int i) {
@@ -9490,30 +9355,42 @@ public class Main extends Activity {
         speedFromObd = fromObd;
         boolean ok = fromObd || lastOk;
         float kmh = fromObd ? ob : lastKmh;
+        if (trip != null) trip.onSpeed(kmh, ok);
+        if (sdv != null) sdv.onSpeed(kmh, ok);
+        boolean over = speedAlert != null && speedAlert.update(kmh, ok);
+        int effLim = speedAlert != null ? speedAlert.effectiveLimitKmh() : (Nav.active != null && Nav.curSpeedLimitKmh > 0 ? Nav.curSpeedLimitKmh : 0);
+        int limDisp = effLim > 0 ? (useMph() ? Math.max(5, (int) (Math.round((effLim / 1.60934) / 5.0) * 5)) : effLim) : 0;
         float conv = useMph() ? kmh * 0.621371f : kmh;
         if (!fromObd) conv = speedFix(conv);      // la corrección del velocímetro es para el GPS
         if (idleView != null) {
             float iv = conv;
-            if (idleSpeedTv != null) idleSpeedTv.setText(ok ? String.valueOf(Math.round(kmh < 2 ? 0 : iv)) : "--");
-            if (idleGauge != null) idleGauge.setSpeed(kmh < 2 ? 0 : iv, ok);
+            if (idleSpeedTv != null) {
+                idleSpeedTv.setText(ok ? String.valueOf(Math.round(kmh < 2 ? 0 : iv)) : "--");
+                idleSpeedTv.setTextColor(over ? 0xFFFF3B30 : Color.WHITE);
+            }
+            if (idleGauge != null) {
+                idleGauge.setSpeed(kmh < 2 ? 0 : iv, ok);
+                idleGauge.setAlert(over);
+            }
         }
         if (speedTv == null) return;
         float v = conv;
         speedTv.setText(ok ? String.valueOf(Math.round(kmh < 2 ? 0 : v)) : "--");
-        if (carGauge != null) carGauge.setSpeed(kmh < 2 ? 0 : v, ok);
-        if (mapGauge != null) mapGauge.setSpeed(kmh < 2 ? 0 : v, ok);
+        speedTv.setTextColor(over ? 0xFFFF3B30 : TEXT);
+        if (carGauge != null) { carGauge.setSpeed(kmh < 2 ? 0 : v, ok); carGauge.setAlert(over); }
+        if (mapGauge != null) { mapGauge.setSpeed(kmh < 2 ? 0 : v, ok); mapGauge.setAlert(over); }
         if (faroGauge != null) {
             faroGauge.setSpeed(kmh < 2 ? 0 : v, ok);
-            int lim = Nav.active != null && Nav.curSpeedLimitKmh > 0
-                ? (useMph() ? Math.max(5, (int) (Math.round((Nav.curSpeedLimitKmh / 1.60934) / 5.0) * 5)) : Nav.curSpeedLimitKmh) : 0;
-            faroGauge.setLimit(lim);
+            faroGauge.setLimit(limDisp);
         }
         if (ckGauge != null) {
             ckGauge.setSpeed(kmh < 2 ? 0 : v, ok);
-            ckGauge.setLimit(Nav.active != null && Nav.curSpeedLimitKmh > 0
-                ? (useMph() ? Math.max(5, (int) (Math.round((Nav.curSpeedLimitKmh / 1.60934) / 5.0) * 5)) : Nav.curSpeedLimitKmh) : 0);
+            ckGauge.setLimit(limDisp);
         }
-        if (topSpeedTv != null) topSpeedTv.setText((ok ? String.valueOf(Math.round(kmh < 2 ? 0 : v)) : "--") + " " + (useMph() ? "mph" : "km/h"));
+        if (topSpeedTv != null) {
+            topSpeedTv.setText((ok ? String.valueOf(Math.round(kmh < 2 ? 0 : v)) : "--") + " " + (useMph() ? "mph" : "km/h"));
+            topSpeedTv.setTextColor(over ? 0xFFFF3B30 : TEXT);
+        }
         int gs = ok ? 0 : gpsState();
         gpsTv.setText(fromObd ? "OBD" : ok ? "GPS" : I18n.t(gs == 1 ? "Sin permiso" : gs == 2 ? "GPS apagado" : "Buscando GPS"));
         gpsDot.setBackground(round(ok ? 0xFF3DDC84 : MUTED, 4));
@@ -10343,7 +10220,7 @@ public class Main extends Activity {
 
     // ───────────────────────── universal: asistente, color, foto, CarPlay ─────────────────────────
 
-    static final String[] ACCENT_NAMES = {"StradaOS", "Rojo", "Naranja", "Amarillo", "Verde", "Turquesa", "Azul", "Morado", "Rosa", "Plata"};
+    static final String[] ACCENT_NAMES = {"ShadowAuto", "Rojo", "Naranja", "Amarillo", "Verde", "Turquesa", "Azul", "Morado", "Rosa", "Plata"};
     static final int[] ACCENT_COLORS = {0xFFFE3211, 0xFFE3262F, 0xFFFF7A1A, 0xFFF5B800, 0xFF2DBE6C, 0xFF14B8B0, 0xFF2F7CF6, 0xFF8E5CF7, 0xFFE8457C, 0xFF9AA3AF};
     static final String[] CARPLAY_PKGS = {"com.zjinnova.zlink", "com.zjinnova.zlink5", "com.autokit", "cn.manstep.phonemirrorBox",
             "cn.manstep.phonemirrorBox.nomap", "com.suding.speedplay", "com.tlink.carplay", "com.syu.carlink", "com.carlinkit.autokit"};
@@ -10858,6 +10735,7 @@ public class Main extends Activity {
             BG = 0xFF15171C; CARD = 0xFF1E2128; INNER = 0xFF262A33; BTN = 0xFF2A2E37; DOCK = 0xFF0D0E11;
             TEXT = 0xFFF2F3F5; MUTED = 0xFF8B9099; SOFT = 0xFFC5C8CE; CIRCLE = 0xFF23262E; ICON = 0xFFFFFFFF;
         }
+        if (dimmer != null) dimmer.sync(!LIGHT);
     }
 
     // ── Espera antes de cambiar de tema (Auto, Sistema y Luces) ──
@@ -11927,6 +11805,52 @@ public class Main extends Activity {
             offLbl, Math.max(0, java.util.Arrays.asList(SPEED_OFFSETS).indexOf(prefs.getString("speed_offset", "0"))), new IntCb() { public void on(int i) {
                 prefs.edit().putString("speed_offset", SPEED_OFFSETS[i]).apply(); rebuild(); showSettings(settingsCat);
             }});
+        LinearLayout tr = section(body, "Computador de bordo");
+        toggle(tr, "Registrar viagens (Trip A / Trip B)", "Salva distância, velocidade média, máxima e tempo em movimento",
+            TripComputer.isEnabled(this), new IntCb() { public void on(int i) {
+                TripComputer.setEnabled(Main.this, i == 1);
+                startOdo();
+                showSettings(settingsCat);
+            }});
+        if (TripComputer.isEnabled(this) && trip != null) {
+            row(tr, "Trip A (toque para zerar)", trip.summary(0, useMph()), "Zerar", new Runnable() { public void run() {
+                new TB(Main.this, dlg()).setTitle("Zerar Trip A").setMessage("Deseja zerar os contadores do Trip A?")
+                    .setPositiveButton("Zerar", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                        trip.reset(0); showSettings(settingsCat);
+                    }}).setNegativeButton("Cancelar", null).show();
+            }});
+            row(tr, "Trip B (toque para zerar)", trip.summary(1, useMph()), "Zerar", new Runnable() { public void run() {
+                new TB(Main.this, dlg()).setTitle("Zerar Trip B").setMessage("Deseja zerar os contadores do Trip B?")
+                    .setPositiveButton("Zerar", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                        trip.reset(1); showSettings(settingsCat);
+                    }}).setNegativeButton("Cancelar", null).show();
+            }});
+        }
+        LinearLayout sa = section(body, "Alerta de velocidade");
+        toggle(sa, "Alertar ao ultrapassar limite", "Destaca o velocímetro em vermelho (+5 km/h de tolerância)",
+            SpeedAlert.isEnabled(this), new IntCb() { public void on(int i) {
+                SpeedAlert.setEnabled(Main.this, i == 1);
+                showSpeed();
+                showSettings(settingsCat);
+            }});
+        if (SpeedAlert.isEnabled(this)) {
+            String[] limOpts = new String[SpeedAlert.LIMITS.length];
+            int curLim = SpeedAlert.getManualLimit(this), limSel = 3;
+            for (int i = 0; i < SpeedAlert.LIMITS.length; i++) {
+                limOpts[i] = SpeedAlert.LIMITS[i] + " km/h";
+                if (SpeedAlert.LIMITS[i] == curLim) limSel = i;
+            }
+            choice(sa, "Limite manual padrão", "Usado quando não há limite da via no mapa", limOpts, limSel, new IntCb() { public void on(int i) {
+                SpeedAlert.setManualLimit(Main.this, SpeedAlert.LIMITS[i]);
+                showSpeed();
+                showSettings(settingsCat);
+            }});
+            toggle(sa, "Alerta sonoro", "Emite um aviso discreto ao exceder o limite",
+                SpeedAlert.isSoundEnabled(this), new IntCb() { public void on(int i) {
+                    SpeedAlert.setSoundEnabled(Main.this, i == 1);
+                    showSettings(settingsCat);
+                }});
+        }
         // Equipo: marca de la pantalla. Automático detecta FYT (com.syu.ms); con FYT se ofrecen las luces y los datos del carro
         LinearLayout eq = section(body, "Equipo");
         final String[] hws = {"auto", "generic", "fyt"};
@@ -12087,6 +12011,33 @@ public class Main extends Activity {
                     askDarkTime("dark_end", 6 * 60, "Claro desde");
                 }});
             }
+        }
+        LinearLayout dm = section(body, "Filtro noturno (Dimmer)");
+        segmented(dm, "Escurecimento noturno", "Reduz o brilho além do mínimo da central sem precisar de permissões extras",
+            new String[]{"Desligado", "Automático", "Sempre"}, NightDimmer.getMode(this), new IntCb() { public void on(int i) {
+                NightDimmer.setMode(Main.this, i);
+                if (dimmer != null) dimmer.sync(!LIGHT);
+                showSettings(settingsCat);
+            }});
+        if (NightDimmer.getMode(this) > 0) {
+            final int[] dLv = {20, 30, 40, 50, 60, 70};
+            String[] dLbl = new String[dLv.length];
+            int dCur = NightDimmer.getLevel(this), dSel = 2;
+            for (int i = 0; i < dLv.length; i++) {
+                dLbl[i] = dLv[i] + " %";
+                if (dLv[i] == dCur) dSel = i;
+            }
+            choice(dm, "Intensidade do filtro", "Trava máxima em 70% para manter a leitura segura", dLbl, dSel, new IntCb() { public void on(int i) {
+                NightDimmer.setLevel(Main.this, dLv[i]);
+                if (dimmer != null) dimmer.sync(!LIGHT);
+                showSettings(settingsCat);
+            }});
+            toggle(dm, "Tom âmbar suave", "Conforto visual extra para viagens noturnas",
+                NightDimmer.isWarm(this), new IntCb() { public void on(int i) {
+                    NightDimmer.setWarm(Main.this, i == 1);
+                    if (dimmer != null) dimmer.sync(!LIGHT);
+                    showSettings(settingsCat);
+                }});
         }
         // Espera antes de cambiar de tema, en cada sentido (por defecto sin espera, como siempre)
         // primero solo el interruptor; las dos esperas aparecen al activarlo (menos cosas para quien no lo usa)
@@ -13004,6 +12955,19 @@ public class Main extends Activity {
             new Runnable() { public void run() { pickMusic(); } });
         row(ma, "Modo Tela Dividida (Waze + Música)", "Fonte gigante e alto contraste para MP3, Spotify e Amazon Music ao lado do Waze", null,
             new Runnable() { public void run() { openSplitDrive(); } });
+        toggle(ma, "Volume automático por velocidade", "Aumenta e reduz o volume gradualmente acima de 50, 80 e 110 km/h",
+            SpeedVolume.isEnabled(this), new IntCb() { public void on(int i) {
+                SpeedVolume.setEnabled(Main.this, i == 1);
+                if (i == 0 && sdv != null) sdv.restore();
+                showSettings(settingsCat);
+            }});
+        if (SpeedVolume.isEnabled(this)) {
+            segmented(ma, "Sensibilidade do volume automático", "Define o quanto o volume sobe com a velocidade",
+                new String[]{"Suave", "Médio", "Forte"}, SpeedVolume.getLevel(this) - 1, new IntCb() { public void on(int i) {
+                    SpeedVolume.setLevel(Main.this, i + 1);
+                    showSettings(settingsCat);
+                }});
+        }
         LinearLayout c = section(body, "Pista en reproducción");
         row(c, "Carátula de Android Auto", "Lee la notificación de Open Headunit (accesibilidad)", NotifArt.running ? "Activada" : "Desactivada",
             new Runnable() { public void run() { openAccessibility(); } });
@@ -13598,29 +13562,26 @@ public class Main extends Activity {
     }
 
     private void catAbout(LinearLayout body) {
-        LinearLayout c = section(body, "StradaOS");
-        LinearLayout r = rowBase(c, "StradaOS · Auto Head Unit UI", "Gratis y de código abierto. Una nueva vida para las pantallas Android del carro.");
+        LinearLayout c = section(body, "ShadowAuto");
+        LinearLayout r = rowBase(c, "ShadowAuto · Central Multimídia Android", "Gratuito e de código aberto. Uma interface feita para centrais automotivas.");
         ImageView logo = new ImageView(this);
         logo.setImageBitmap(asset("logo.png"));
         r.addView(logo, 0, new LinearLayout.LayoutParams((int) (56 * s), (int) (56 * s)));
         ((LinearLayout.LayoutParams) r.getChildAt(1).getLayoutParams()).leftMargin = (int) (14 * s);
-        // 2.41: descarga oficial (por la página falsa stradaos.com)
-        row(c, "Descarga oficial", "StradaOS es gratis. Descárgalo solo desde GitHub o desde nuestra página", null,
-            new Runnable() { public void run() { linkDialog("Descarga oficial", "StradaOS es gratis y no se vende. Las únicas fuentes oficiales son GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página:", Updates.SITE_URL); } });
         row(c, "Versión", null, Updates.currentVersion(this), null);
         row(c, "Android de la pantalla", "Real: " + androidName(SDK) + " · ver qué funciona aquí", android.os.Build.VERSION.RELEASE + " (API " + SDK + ")", new Runnable() { public void run() { showCompat(); } });
-        row(c, "Registro de fallos", "Cierres inesperados o bloqueos de StradaOS en esta pantalla", Guard.read(this) == null ? "Sin fallos" : "Ver",
+        row(c, "Registro de fallos", "Cierres inesperados o bloqueos de ShadowAuto en esta pantalla", Guard.read(this) == null ? "Sin fallos" : "Ver",
             new Runnable() { public void run() { showGuardLog(); } });
 
         LinearLayout u = section(body, "Actualizaciones");
         final boolean fd = Updates.fromFdroid(this);
         if (fd) row(u, "Instalado desde " + Updates.storeName(this), "Las actualizaciones llegan por esa app", null, null);
         toggle(u, fd ? "Avisar también de versiones en GitHub" : "Comprobar actualizaciones automáticamente",
-            fd ? "Opcional: las descargas de GitHub no pasan por la revisión de la tienda" : "Al abrir StradaOS con internet, una vez al día",
+            fd ? "Opcional: las descargas de GitHub no pasan por la revisión de la tienda" : "Al abrir ShadowAuto con internet, una vez al día",
             prefs.getBoolean("auto_update", !fd), new IntCb() { public void on(final int i) {
                 if (i == 1 && fd) {
                     new TB(Main.this, dlg()).setTitle("Actualizaciones desde GitHub")
-                        .setMessage("Instalaste StradaOS desde " + Updates.storeName(Main.this) + ". Si activas esto, StradaOS revisará una vez al día las versiones publicadas en github.com/" + Updates.OWNER + "/" + Updates.REPO + " y te ofrecerá descargarlas desde ahí.\n\nEsas descargas no pasan por la revisión de la tienda. Puede que GitHub tenga una versión un poco antes que la tienda.")
+                        .setMessage("Instalaste ShadowAuto desde " + Updates.storeName(Main.this) + ". Si activas esto, ShadowAuto revisará una vez al día las versiones publicadas en github.com/" + Updates.OWNER + "/" + Updates.REPO + " y te ofrecerá descargarlas desde ahí.\n\nEsas descargas no pasan por la revisión de la tienda. Puede que GitHub tenga una versión un poco antes que la tienda.")
                         .setPositiveButton("Activar", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
                             prefs.edit().putBoolean("auto_update", true).apply(); showSettings(settingsCat); } })
                         .setNegativeButton("Cancelar", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { showSettings(settingsCat); } })
@@ -13635,15 +13596,11 @@ public class Main extends Activity {
                 : "Última comprobación: " + new SimpleDateFormat("yyyy-MM-dd HH:mm", ES).format(new Date(last)), null,
             new Runnable() { public void run() { checkUpdates(true); } });
 
-        LinearLayout k = section(body, "Comunidad");
-        row(k, "Dar una estrella en GitHub", "Ayuda a que más personas encuentren StradaOS", "★",
-            new Runnable() { public void run() { linkDialog("Dar una estrella ⭐", "Abre el repositorio y toca «Star». ¡Gracias!", Updates.REPO_URL); } });
-        row(k, "Donar", "Si StradaOS revivió tu pantalla, invítame un café", "☕",
-            new Runnable() { public void run() { linkDialog("Apoya el proyecto ☕", "StradaOS es gratis. Las donaciones ayudan a mantenerlo y a probarlo en más pantallas.", Updates.donateUrl(Main.this)); } });
-        row(k, "Reportar un problema o sugerir algo", "Crea un «issue» en GitHub (adjunta el diagnóstico)", null,
-            new Runnable() { public void run() { linkDialog("Reportar un problema", "Cuenta tu modelo de pantalla y su versión de Android. Puedes adjuntar la carpeta StradaDiag (Sistema → Exportar diagnóstico).", Updates.ISSUES_URL); } });
-        row(k, "Código fuente", Updates.REPO_URL.replace("https://", ""), null,
-            new Runnable() { public void run() { linkDialog("Código fuente", "Licencia GPL-3.0", Updates.REPO_URL); } });
+        LinearLayout k = section(body, "Projeto");
+        row(k, "Reportar um problema ou sugerir algo", "Crie uma «issue» no GitHub", null,
+            new Runnable() { public void run() { linkDialog("Reportar problema", "Informe o modelo da sua central multimídia e a versão do Android.", Updates.ISSUES_URL); } });
+        row(k, "Código fonte", Updates.REPO_URL.replace("https://", ""), null,
+            new Runnable() { public void run() { linkDialog("Código fonte", "Licença GNU GPL-3.0", Updates.REPO_URL); } });
 
         LinearLayout l = section(body, "Créditos y licencias");
         row(l, "Licencia", "GNU General Public License v3.0", null, null);
@@ -13718,35 +13675,30 @@ public class Main extends Activity {
         box.setPadding(pad, pad / 2, pad, 0);
         TextView v = tv("Tienes la " + Updates.currentVersion(this) + " · nueva: " + r.version, 13, MUTED, false);
         box.addView(v);
-        // 2.41: aviso contra páginas falsas antes de las notas (se retira con «[](#sin-aviso)» en las notas; ver Updates)
-        if (Updates.scamNotice(r.notes)) box.addView(scamCard());
         android.widget.ScrollView sc = new android.widget.ScrollView(this);
-        // las notas vienen en español y en inglés (y a veces en más idiomas): se muestra la del idioma elegido
         String nt = Updates.plain(Updates.localNotes(r.notes));
         TextView notes = tv("Mejoras y correcciones.", 14, TEXT, false);
         if (nt.length() > 0) notes.setText(nt);
         notes.setSingleLine(false);
         notes.setPadding(0, (int) (10 * s), 0, (int) (10 * s));
         sc.addView(notes);
-        // con el aviso contra estafas las notas quedan un poco más bajas, para que la ventana quepa en 600 px
-        box.addView(sc, new LinearLayout.LayoutParams(-1, (int) ((Updates.scamNotice(r.notes) ? 150 : 200) * s)));
+        box.addView(sc, new LinearLayout.LayoutParams(-1, (int) (200 * s)));
         AlertDialog.Builder b = new TB(this, dlg())
-            .setTitle("Nueva versión de StradaOS")
+            .setTitle("Nova versão do ShadowAuto")
             .setView(box);
         if (Updates.fromFdroid(this) && !prefs.getBoolean("auto_update", false)) {
-            // instalada desde una tienda: se actualiza por ahí; GitHub queda como opción explícita
             v.setText(I18n.t("Tienes la " + Updates.currentVersion(this) + " · en GitHub: " + r.version
                 + "\nActualiza desde " + Updates.storeName(this) + " cuando llegue. Descargar de GitHub omite la revisión de la tienda."));
             b.setPositiveButton("Entendido", null)
              .setNeutralButton("Ver en GitHub", new DialogInterface.OnClickListener() {
-                 public void onClick(DialogInterface d, int w) { linkDialog("StradaOS " + r.version, "Descarga desde GitHub:", r.pageUrl); } })
+                 public void onClick(DialogInterface d, int w) { linkDialog("ShadowAuto " + r.version, "Baixar pelo GitHub:", r.pageUrl); } })
              .show();
             return;
         }
         b
             .setPositiveButton(r.apkUrl != null ? "Descargar e instalar" : "Ver en GitHub", new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface d, int w) {
-                    if (r.apkUrl != null) downloadUpdate(r); else linkDialog("StradaOS " + r.version, "Descarga la nueva versión desde:", r.pageUrl);
+                    if (r.apkUrl != null) downloadUpdate(r); else linkDialog("ShadowAuto " + r.version, "Baixe a nova versão em:", r.pageUrl);
                 }
             })
             .setNeutralButton("Omitir esta versión", new DialogInterface.OnClickListener() {
@@ -13756,44 +13708,10 @@ public class Main extends Activity {
         b.show();
     }
 
-    /**
-     * 2.41: tarjeta de aviso contra estafas (stradaos.com y páginas parecidas no son de StradaOS). Va en la ventana de
-     * «Nueva versión», antes de las notas. Los textos pasan por I18n como todos, así que entran en cada idioma nuevo.
-     */
-    private View scamCard() {
-        LinearLayout card = new LinearLayout(this);
-        card.setOrientation(LinearLayout.VERTICAL);
-        int p = (int) (12 * s);
-        card.setPadding(p, (int) (10 * s), p, (int) (10 * s));
-        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
-        bg.setCornerRadius(12 * s);
-        bg.setColor((RED & 0x00FFFFFF) | 0x22000000);
-        bg.setStroke(Math.max(1, (int) (1.5f * s)), (RED & 0x00FFFFFF) | 0x99000000);
-        card.setBackgroundDrawable(bg);
-        TextView t = tv("Cuidado con las estafas", 14, RED, true);
-        card.addView(t);
-        TextView m = tv("StradaOS es gratis y no se vende. stradaos.com y páginas parecidas no son nuestras: no pagues ni descargues nada de ahí. Las únicas fuentes oficiales son:", 13, TEXT, false);
-        m.setSingleLine(false);
-        m.setPadding(0, (int) (4 * s), 0, 0);
-        card.addView(m);
-        TextView links = tv(Updates.REPO_URL.replace("https://", "") + "\n" + Updates.SITE_URL.replace("https://", "").replaceAll("/$", ""), 13, TEXT, true);
-        links.setSingleLine(false);
-        links.setPadding(0, (int) (4 * s), 0, 0);
-        card.addView(links);
-        TextView f = tv("Si algún día hay una página nueva, lo anunciaremos aquí y donde siempre hemos promocionado StradaOS.", 12, MUTED, false);
-        f.setSingleLine(false);
-        f.setPadding(0, (int) (4 * s), 0, 0);
-        card.addView(f);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
-        lp.topMargin = (int) (10 * s);
-        card.setLayoutParams(lp);
-        return card;
-    }
-
     /** Descarga el APK y abre el instalador; si esta pantalla no puede conectarse, muestra el código QR. */
     private void downloadUpdate(final Updates.Release r) {
         if (!unknownSourcesOk()) return;
-        final ProgressDialogLite pd = new ProgressDialogLite("Descargando StradaOS " + r.version + "…");
+        final ProgressDialogLite pd = new ProgressDialogLite("Baixando ShadowAuto " + r.version + "…");
         new Thread(new Runnable() { public void run() {
             File out = null;
             try {
@@ -13803,13 +13721,13 @@ public class Main extends Activity {
                 File dir = SDK >= 24 ? new File(getFilesDir(), "updates") : getExternalFilesDir(null);
                 if (dir == null) dir = getFilesDir();
                 dir.mkdirs();
-                out = new File(dir, "StradaOS-" + r.version + ".apk");
+                out = new File(dir, "ShadowAuto-" + r.version + ".apk");
                 java.io.FileOutputStream os = new java.io.FileOutputStream(out);
                 os.write(data);
                 os.close();
                 if (SDK < 24) out.setReadable(true, false);
                 if (!verifyApk(out)) {
-                    Guard.log("Actualización rechazada: el APK descargado no es StradaOS firmado con la misma llave.");
+                    Guard.log("Atualização rejeitada: o APK baixado não possui a assinatura do ShadowAuto.");
                     out.delete();
                     out = null;
                 }
@@ -13817,7 +13735,7 @@ public class Main extends Activity {
             final File f = out;
             runOnUiThread(new Runnable() { public void run() {
                 pd.dismiss();
-                if (f != null) installFile(f, "StradaOS " + r.version);
+                if (f != null) installFile(f, "ShadowAuto " + r.version);
                 else linkDialog("Descárgala desde tu celular", "Esta pantalla no pudo descargar el archivo. Escanea el código, descarga el APK y pásalo por USB.", r.pageUrl);
             }});
         }}).start();
@@ -13832,26 +13750,20 @@ public class Main extends Activity {
         ImageView logo = new ImageView(this);
         logo.setImageBitmap(asset("logo.png"));
         box.addView(logo, new LinearLayout.LayoutParams((int) (64 * s), (int) (64 * s)));
-        TextView t = tv("¿Disfrutando StradaOS?", 20, TEXT, true);
+        TextView t = tv("Curtindo o ShadowAuto?", 20, TEXT, true);
         t.setGravity(Gravity.CENTER);
         t.setPadding(0, (int) (14 * s), 0, (int) (8 * s));
         box.addView(t);
-        TextView m = tv("Si te gusta usar StradaOS, dale una estrella en GitHub. Y si revivió tu pantalla, considera invitarme un café ☕", 14, SOFT, false);
+        TextView m = tv("O ShadowAuto é gratuito e de código aberto. Deixe uma estrela no repositório no GitHub para acompanhar as novidades.", 14, SOFT, false);
         m.setSingleLine(false);
         m.setGravity(Gravity.CENTER);
         box.addView(m);
         new TB(this, dlg())
             .setView(box)
-            .setPositiveButton("Dar una estrella", new DialogInterface.OnClickListener() {
+            .setPositiveButton("Dar uma estrela", new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface d, int w) {
                     prefs.edit().putBoolean("enjoy_done", true).apply();
-                    linkDialog("Dar una estrella ⭐", "Abre el repositorio y toca «Star». ¡Gracias!", Updates.REPO_URL);
-                }
-            })
-            .setNeutralButton("Donar", new DialogInterface.OnClickListener() {
-                public void onClick(DialogInterface d, int w) {
-                    prefs.edit().putBoolean("enjoy_done", true).apply();
-                    linkDialog("Apoya el proyecto ☕", "StradaOS es gratis. Las donaciones ayudan a mantenerlo.", Updates.donateUrl(Main.this));
+                    linkDialog("Dar uma estrela ⭐", "Abra o repositório e toque em «Star».", Updates.REPO_URL);
                 }
             })
             .setNegativeButton("Más tarde", new DialogInterface.OnClickListener() {
@@ -14151,7 +14063,7 @@ public class Main extends Activity {
             Intent i = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME);
             for (ResolveInfo r : getPackageManager().queryIntentActivities(i, 0)) {
                 String p = r.activityInfo.packageName, n = r.activityInfo.name;
-                if (getPackageName().equals(p) || p.startsWith("com.stradaos.") || n.endsWith("FallbackHome")
+                if (getPackageName().equals(p) || p.startsWith("com.shadowauto.") || n.endsWith("FallbackHome")
                         || "com.android.provision".equals(p) || r.priority < 0) continue;
                 out.add(r);
             }
@@ -15137,7 +15049,7 @@ public class Main extends Activity {
         i.addCategory(Intent.CATEGORY_LAUNCHER);
         List<ResolveInfo> out = new ArrayList<ResolveInfo>();
         for (ResolveInfo r : getPackageManager().queryIntentActivities(i, 0))
-            if (!r.activityInfo.packageName.startsWith("com.stradaos.launcher")) out.add(r);
+            if (!r.activityInfo.packageName.equals(getPackageName())) out.add(r);
         Collections.sort(out, new Comparator<ResolveInfo>() {
             public int compare(ResolveInfo a, ResolveInfo b) { return a.activityInfo.packageName.compareTo(b.activityInfo.packageName); }
         });

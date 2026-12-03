@@ -1,8 +1,8 @@
-name: Publicar versión
+name: Publicar versão
 
-# Se ejecuta cuando cambia versionName en app/build.gradle (rama main) o al subir una etiqueta vX.Y.Z.
-# Si esa versión aún no tiene Release: compila el APK firmado, crea la etiqueta y el Release con las
-# notas de changelogs/X.Y.Z.md y actualiza update.json (lo que StradaOS consulta para avisar).
+# Executa quando versionName muda em app/build.gradle (branch main) ou ao enviar uma tag vX.Y.Z.
+# Se a versão ainda não tiver Release: compila o APK assinado, cria a tag/Release com as notas
+# de changelogs/X.Y.Z.md e atualiza update.json.
 on:
   push:
     branches: [ main ]
@@ -21,7 +21,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: ¿Hay versión nueva por publicar?
+      - name: Verificar se há nova versão para publicar
         id: check
         env:
           GH_TOKEN: ${{ github.token }}
@@ -30,7 +30,7 @@ jobs:
           echo "VERSION=$VN" >> "$GITHUB_ENV"
           echo "TAG=v$VN" >> "$GITHUB_ENV"
           if gh release view "v$VN" >/dev/null 2>&1; then
-            echo "La versión v$VN ya está publicada; no hay nada que hacer."
+            echo "A versão v$VN já está publicada; nada a fazer."
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
 
@@ -42,7 +42,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         if: steps.check.outputs.skip != 'true'
 
-      - name: Preparar la clave de firma
+      - name: Preparar chave de assinatura
         id: sign
         if: steps.check.outputs.skip != 'true'
         env:
@@ -74,29 +74,29 @@ jobs:
             echo "adhoc=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Comprobar que la versión coincide con la etiqueta
+      - name: Conferir versão com a tag
         if: steps.check.outputs.skip != 'true'
         run: |
           if [ "${GITHUB_REF_TYPE}" = "tag" ] && [ "${GITHUB_REF_NAME}" != "$TAG" ]; then
-            echo "::error::versionName ($VERSION) no coincide con la etiqueta (${GITHUB_REF_NAME})"; exit 1
+            echo "::error::versionName ($VERSION) não coincide com a tag (${GITHUB_REF_NAME})"; exit 1
           fi
 
-      - name: Compilar APK firmado
+      - name: Compilar APK assinado
         if: steps.check.outputs.skip != 'true'
         run: ./gradlew --no-daemon assembleRelease
 
-      - name: Subir APK como artifact
+      - name: Enviar APK como artifact
         if: steps.check.outputs.skip != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: ShadowAuto-${{ env.VERSION }}
-          path: app/build/outputs/apk/release/StradaOS-*.apk
+          path: app/build/outputs/apk/release/ShadowAuto-*.apk
 
-      - name: Notas de la versión
+      - name: Notas da versão
         if: steps.check.outputs.skip != 'true'
         run: |
           F="changelogs/$VERSION.md"
-          if [ -f "$F" ]; then cp "$F" "$RUNNER_TEMP/notes.md"; else echo "Mejoras y correcciones." > "$RUNNER_TEMP/notes.md"; fi
+          if [ -f "$F" ]; then cp "$F" "$RUNNER_TEMP/notes.md"; else echo "Melhorias e correções." > "$RUNNER_TEMP/notes.md"; fi
           if [ "${{ steps.sign.outputs.adhoc }}" = "true" ]; then
             echo "" >> "$RUNNER_TEMP/notes.md"
             echo "> ⚠️ **Nota de assinatura:** este APK foi assinado com chave temporária porque \`KEYSTORE_BASE64\` ainda não está configurado nos Secrets do repositório." >> "$RUNNER_TEMP/notes.md"
@@ -104,29 +104,28 @@ jobs:
           {
             echo ""
             echo "---"
-            echo "**Como instalar:** baixe \`StradaOS-$VERSION.apk\`, copie para um pendrive USB ou memória interna da central multimídia e instale."
+            echo "**Como instalar:** baixe \`ShadowAuto-$VERSION.apk\`, copie para um pendrive USB ou memória interna da central multimídia e instale. Guia completo: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY#-instala%C3%A7%C3%A3o"
           } >> "$RUNNER_TEMP/notes.md"
 
-      - name: Crear el Release
+      - name: Criar Release
         if: steps.check.outputs.skip != 'true'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ env.TAG }}
           target_commitish: ${{ github.sha }}
-          name: StradaOS ${{ env.VERSION }}
+          name: ShadowAuto ${{ env.VERSION }}
           body_path: ${{ runner.temp }}/notes.md
-          files: app/build/outputs/apk/release/StradaOS-*.apk
+          files: app/build/outputs/apk/release/ShadowAuto-*.apk
 
-      - name: Actualizar update.json (aviso dentro de la app)
+      - name: Atualizar update.json
         if: steps.check.outputs.skip != 'true'
         run: |
           REPO_URL="https://github.com/${GITHUB_REPOSITORY}"
           jq -n --arg v "$VERSION" --rawfile n "changelogs/$VERSION.md" \
                 --arg url "$REPO_URL/releases/tag/$TAG" \
-                --arg apk "$REPO_URL/releases/download/$TAG/StradaOS-$VERSION.apk" \
-                --arg donate "$(jq -r '.donate_url // empty' update.json 2>/dev/null)" \
-                '{version:$v, notes:$n, url:$url, apk:$apk} + (if $donate != "" then {donate_url:$donate} else {} end)' > "$RUNNER_TEMP/update.json" \
-            || jq -n --arg v "$VERSION" --arg url "$REPO_URL/releases/tag/$TAG" --arg apk "$REPO_URL/releases/download/$TAG/StradaOS-$VERSION.apk" \
+                --arg apk "$REPO_URL/releases/download/$TAG/ShadowAuto-$VERSION.apk" \
+                '{version:$v, notes:$n, url:$url, apk:$apk}' > "$RUNNER_TEMP/update.json" \
+            || jq -n --arg v "$VERSION" --arg url "$REPO_URL/releases/tag/$TAG" --arg apk "$REPO_URL/releases/download/$TAG/ShadowAuto-$VERSION.apk" \
                 '{version:$v, notes:"", url:$url, apk:$apk}' > "$RUNNER_TEMP/update.json"
           git fetch origin main
           git checkout -B main origin/main
@@ -137,7 +136,7 @@ jobs:
           git diff --cached --quiet || git commit -m "update.json → $VERSION"
           git push origin main
 
-      - name: Refrescar la copia de jsDelivr (las pantallas con Android 4.x la usan)
+      - name: Atualizar cache do jsDelivr
         if: steps.check.outputs.skip != 'true'
         run: |
           for i in 1 2 3; do

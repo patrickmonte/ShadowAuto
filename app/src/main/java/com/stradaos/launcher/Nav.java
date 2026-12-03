@@ -1016,7 +1016,7 @@ public class Nav {
         if (conn instanceof HttpsURLConnection && f != null) ((HttpsURLConnection) conn).setSSLSocketFactory(f);
         conn.setConnectTimeout(timeoutMs);
         conn.setReadTimeout(timeoutMs);
-        conn.setRequestProperty("User-Agent", "StradaOS/2.1 (Android head unit launcher)");
+        conn.setRequestProperty("User-Agent", "ShadowAuto/1.0 (Android head unit launcher)");
         try {
             int code = conn.getResponseCode();
             if (code != 200) throw new Exception("HTTP " + code);

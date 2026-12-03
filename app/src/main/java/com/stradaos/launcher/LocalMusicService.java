@@ -22,10 +22,10 @@ import android.os.IBinder;
 public class LocalMusicService extends Service {
     private static final int ID = 7312;
     private static final String CHANNEL = "local_music";
-    private static final String ACT_SYNC = "com.stradaos.launcher.LM_SYNC";
-    private static final String ACT_PLAY_PAUSE = "com.stradaos.launcher.LM_TOGGLE";
-    private static final String ACT_NEXT = "com.stradaos.launcher.LM_NEXT";
-    private static final String ACT_PREV = "com.stradaos.launcher.LM_PREV";
+    private static final String ACT_SYNC = "com.shadowauto.launcher.LM_SYNC";
+    private static final String ACT_PLAY_PAUSE = "com.shadowauto.launcher.LM_TOGGLE";
+    private static final String ACT_NEXT = "com.shadowauto.launcher.LM_NEXT";
+    private static final String ACT_PREV = "com.shadowauto.launcher.LM_PREV";
 
     private Object sessionObj; // MediaSession en API 21+
 

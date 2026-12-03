@@ -26,9 +26,15 @@ public class Gauge extends View {
     private int accent, ring, soft;
     private float max = 200, step = 20;
     private String unit = "km/h";
-    private boolean number = true, ok = false, small = false;
+    private boolean number = true, ok = false, small = false, alert = false;
     private float target = 0, val = 0;
     private long last = 0;
+
+    public void setAlert(boolean on) {
+        if (this.alert == on) return;
+        this.alert = on;
+        invalidate();
+    }
 
     private final Paint pRing = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint pFill = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -147,9 +153,10 @@ public class Gauge extends View {
         pFill.setShader(null);
         pFill.setColor((ring & 0x00FFFFFF) | 0x10000000);
         c.drawArc(rect, START, SWEEP, false, pFill);
+        int useAcc = alert ? 0xFFFF3B30 : accent;
         if (sweepNow > 0.6f) {
             float f = sweepNow / 360f;
-            int a0 = (accent & 0x00FFFFFF) | 0x10000000, a1 = (accent & 0x00FFFFFF) | 0x80000000, a2 = (accent & 0x00FFFFFF) | 0xF2000000;
+            int a0 = (useAcc & 0x00FFFFFF) | 0x10000000, a1 = (useAcc & 0x00FFFFFF) | 0x80000000, a2 = (useAcc & 0x00FFFFFF) | 0xF2000000;
             SweepGradient sg = new SweepGradient(cx, cy, new int[]{a0, a1, a2, a2}, new float[]{0f, f * 0.55f, f, 1f});
             rot.setRotate(START, cx, cy);
             sg.setLocalMatrix(rot);
@@ -160,7 +167,7 @@ public class Gauge extends View {
             // borde exterior encendido
             float re = r * 0.925f;
             rect.set(cx - re, cy - re, cx + re, cy + re);
-            pEdge.setColor(accent);
+            pEdge.setColor(useAcc);
             pEdge.setStrokeWidth(Math.max(1.5f, r * 0.022f));
             c.drawArc(rect, START, sweepNow, false, pEdge);
         }
@@ -198,10 +205,10 @@ public class Gauge extends View {
         c.drawLine(cx + ncs * n1, cy + nsn * n1, cx + ncs * n2, cy + nsn * n2, pNeedle);
 
         // centro: número grande (mixto) y la unidad
-        pUnit.setColor(accent);
+        pUnit.setColor(useAcc);
         pUnit.setTextSize(r * (small ? 0.16f : 0.12f));
         if (number) {
-            pBig.setColor(ring);
+            pBig.setColor(alert ? 0xFFFF3B30 : ring);
             pBig.setTextSize(r * (small ? 0.46f : 0.40f));
             String s = ok ? String.valueOf(Math.round(val < 1.5f && target == 0 ? 0 : val)) : "--";
             c.drawText(s, cx, cy + r * (small ? 0.16f : 0.14f), pBig);

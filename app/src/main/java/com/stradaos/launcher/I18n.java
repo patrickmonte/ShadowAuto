@@ -24,8 +24,8 @@ public class I18n {
     static final String[] CODES = {"es", "en", "pt", "it", "de", "ms", "ar", "tr", "fr", "zh", "hu", "pl", "ru"};
     static final String[] NAMES = {"Español", "English", "Português", "Italiano", "Deutsch", "Melayu", "العربية", "Türkçe", "Français", "中文", "Magyar", "Polski", "Русский"};
 
-    static String lang = "es";
-    static Locale loc = new Locale("es", "CO");
+    static String lang = "pt";
+    static Locale loc = new Locale("pt", "BR");
     /** Locale de los números: en árabe se usan dígitos latinos (0-9), no ٠-٩. */
     static Locale num = loc;
     private static final HashMap<String, String> map = new HashMap<String, String>();
@@ -42,21 +42,21 @@ public class I18n {
         int lit;   // letras fijas: se prueban primero los patrones más específicos
     }
 
-    /** Idioma guardado («auto», «es», «en», «pt», «it», «de», «ms», «ar», «tr», «fr», «zh», «hu»). Instalaciones anteriores a los idiomas siguen en español. */
+    /** Idioma guardado («auto», «es», «en», «pt»…). Padrão no ShadowAuto: Português do Brasil («pt»). */
     static String pref(SharedPreferences p) {
         String v = p.getString("lang", null);
         if (v == null) {
-            v = p.getBoolean("setup_done", false) ? "es" : "auto";
+            v = "pt";
             p.edit().putString("lang", v).apply();
         }
         return v;
     }
 
-    /** Idioma del sistema si es uno de los disponibles; si no, inglés. */
+    /** Idioma del sistema si es uno de los disponibles; si no, portugués. */
     static String system() {
         String l = Locale.getDefault().getLanguage();
         for (String c : CODES) if (c.equals(l)) return l;
-        return "en";
+        return "pt";
     }
 
     static void init(Context c, SharedPreferences p) {
@@ -65,7 +65,7 @@ public class I18n {
     }
 
     static synchronized void set(Context c, String code) {
-        if (code == null) code = "es";
+        if (code == null) code = "pt";
         lang = code;
         audit = c != null && c.getPackageName().endsWith(".debug");
         missed.clear();
@@ -122,8 +122,9 @@ public class I18n {
     static String t(CharSequence cs) {
         if (cs == null) return null;
         String s = cs.toString();
-        if ("es".equals(lang) || s.length() == 0) return s;
-        return tr(s, 0);
+        if (s.length() == 0) return s;
+        String out = "es".equals(lang) ? s : tr(s, 0);
+        return out.replace("StradaOS", "ShadowAuto");
     }
 
     /** ¿Hay traducción exacta de este texto en el idioma de ahora? (en español, siempre) */
@@ -134,7 +135,8 @@ public class I18n {
 
     /** Texto de varias líneas (diagnósticos): se traduce cada línea por separado. */
     static String lines(String s) {
-        if (s == null || "es".equals(lang)) return s;
+        if (s == null) return null;
+        if ("es".equals(lang)) return s.replace("StradaOS", "ShadowAuto");
         String[] ls = s.split("\n", -1);
         StringBuilder b = new StringBuilder();
         for (int i = 0; i < ls.length; i++) {

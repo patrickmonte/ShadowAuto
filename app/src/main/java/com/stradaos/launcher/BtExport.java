@@ -114,7 +114,7 @@ final class BtExport {
     /** Informe: equipo, cada app con sus servicios/receptores/proveedores y los servicios que están corriendo. */
     static String report(Context c, List<App> apps) {
         StringBuilder b = new StringBuilder();
-        b.append("StradaOS · exportación de apps de Bluetooth (#79)\n");
+        b.append("ShadowAuto · exportación de apps de Bluetooth (#79)\n");
         b.append("Equipo: ").append(Build.MANUFACTURER).append(" / ").append(Build.MODEL).append(" / ").append(Build.DEVICE)
          .append(" / ").append(Build.PRODUCT).append(" / placa ").append(Build.BOARD).append(" / hw ").append(Build.HARDWARE).append('\n');
         b.append("Android: ").append(Build.VERSION.RELEASE).append(" (API ").append(Build.VERSION.SDK_INT).append(") ").append(Build.DISPLAY).append('\n');
@@ -146,7 +146,7 @@ final class BtExport {
             String[] fw = new File("/system/framework").list();
             if (fw != null) { java.util.Arrays.sort(fw); for (String f : fw) b.append("  ").append(f).append('\n'); }
         } catch (Throwable ignored) { }
-        b.append("\nEventos Bluetooth de StradaOS:\n").append(BtBridge.logText()).append('\n');
+        b.append("\nEventos Bluetooth de ShadowAuto:\n").append(BtBridge.logText()).append('\n');
         return b.toString();
     }
 

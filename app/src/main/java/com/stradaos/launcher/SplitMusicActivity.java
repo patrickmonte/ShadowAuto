@@ -77,7 +77,7 @@ public class SplitMusicActivity extends Activity {
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        SharedPreferences prefs = getSharedPreferences("strada", MODE_PRIVATE);
+        SharedPreferences prefs = getSharedPreferences("launcher", MODE_PRIVATE);
         I18n.init(this, prefs);
         accent = Main.RED != 0 ? Main.RED : 0xFFFE3211;
 
@@ -98,6 +98,7 @@ public class SplitMusicActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
+        NightDimmer.applyWindow(this);
         updateHint();
         updateClock();
         h.removeCallbacks(ticker);
