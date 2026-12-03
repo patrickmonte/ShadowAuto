@@ -301,6 +301,10 @@ public class Main extends Activity {
             });
             hcn.start();   // en cualquier otra pantalla no hace nada
         } catch (Throwable e) { hcn = null; }
+        LocalMusic.setListener(this, new NowPlaying.Listener() {
+            public void onTrack(NowPlaying.Track t) { showTrack(t); }
+        });
+        if ("internal".equals(prefs.getString("music_app", null))) MusicPicker.prewarm(this);
         clwBt = BtBridge.available(this);
         prefs.registerOnSharedPreferenceChangeListener(backupWatch);
         try {
@@ -484,6 +488,7 @@ public class Main extends Activity {
         h.removeCallbacks(aaWait);
         try { if (mediaWatcher != null) mediaWatcher.stop(); } catch (Throwable ignored) { }
         try { if (hcn != null) hcn.stop(); } catch (Throwable ignored) { }
+        LocalMusic.setListener(this, null);
         try { lm.removeUpdates(odoListener); } catch (Throwable ignored) { }
         odoRunning = false;
         if (odoPending > 0) prefs.edit().putFloat("odo_gps_m", prefs.getFloat("odo_gps_m", 0) + odoPending).apply();
@@ -8554,6 +8559,10 @@ public class Main extends Activity {
     }
 
     private void openMusicApp() {
+        if ("local".equals(curOrigin) || "internal".equals(prefs.getString("music_app", null))) {
+            pickMusic();
+            return;
+        }
         if (notifHint && wantsNotifAccess()) { askNotifAccess(); return; }
         if (launchSaved("music_app")) return;
         if ("Android Auto".equals(curSource) && launchPkg(PKG_HUR)) return;
@@ -9226,17 +9235,6 @@ public class Main extends Activity {
         if ("cache".equals(r.source)) title = title + " (" + I18n.t("ruta guardada") + ")";
         else if (r.offline) title = title + " (" + I18n.t("sin conexión · aproximada") + ")";
         else if ("tomtom".equals(r.source)) title = title + " (" + I18n.t("con tráfico") + ")";
-        new TB(this, dlg()).raw()
-            .setTitle(title)
-            .setItems(labels.toArray(new String[0]), new DialogInterface.OnClickListener() {
-                public void onClick(DialogInterface d, int w) {
-                    if (w >= 0 && w < actions.size()) actions.get(w).run();
-                }
-            })
-            .setNegativeButton(I18n.t("Cerrar"), null)
-            .show();
-    }
-
     private boolean launchComponent(ComponentName cn) {
         try {
             Intent i = new Intent(Intent.ACTION_MAIN);
@@ -9252,6 +9250,9 @@ public class Main extends Activity {
         String c = prefs.getString(key, null);
         if ("nav_app".equals(key) && "internal".equals(c)) {
             return I18n.t("En el mapa de StradaOS");
+        }
+        if ("music_app".equals(key) && "internal".equals(c)) {
+            return I18n.t("Reproductor MP3 integrado");
         }
         if (c != null) return labelOf(c);
         String p = firstInstalled(pkgs);
@@ -9499,8 +9500,20 @@ public class Main extends Activity {
                 int which = code == KeyEvent.KEYCODE_MEDIA_NEXT ? 1 : code == KeyEvent.KEYCODE_MEDIA_PREVIOUS ? -1 : 0;
                 boolean done = false;
 
-                if (mediaWatcher != null && "ms".equals(curOrigin)) {
+                if ("local".equals(curOrigin) || LocalMusic.isPlaying()) {
+                    if (which == 1) { LocalMusic.next(Main.this); done = true; }
+                    else if (which == -1) { LocalMusic.prev(Main.this); done = true; }
+                    else {
+                        done = LocalMusic.togglePlay(Main.this);
+                        if (!done) { pickMusic(); done = true; }
+                    }
+                }
+                if (!done && mediaWatcher != null && "ms".equals(curOrigin)) {
                     try { done = mediaWatcher.command(which); } catch (Throwable ignored) { }
+                }
+                if (!done && which == 0 && "internal".equals(prefs.getString("music_app", null)) && !projectionActive()) {
+                    done = LocalMusic.togglePlay(Main.this);
+                    if (!done) { pickMusic(); done = true; }
                 }
                 if (!done && which == 0) done = startMusicApp();
                 if (!done && !sendBtCommand(code)) sendMediaKey(code);
@@ -9608,6 +9621,7 @@ public class Main extends Activity {
         // Pantalla HCN con una canción local sonando (issue #5): el celular conectado por Bluetooth manda su canción
         // aunque esté en pausa; no reemplaza la del equipo. Al cambiar de fuente, el equipo borra el archivo y entra.
         if ("bt".equals(t.origin) && "hcn".equals(curOrigin) && Hcn.blocksBt()) return;
+        if ("bt".equals(t.origin) && "local".equals(curOrigin) && LocalMusic.isPlaying() && !Boolean.TRUE.equals(t.playing)) return;
         boolean hasContent = t.title != null || t.artist != null;
         // Un aviso sin pista de otra fuente (p. ej. el sistema cuando entra la cámara de reversa)
         // no debe borrar ni pausar lo que muestra la fuente actual.
@@ -9774,6 +9788,7 @@ public class Main extends Activity {
 
     private final BroadcastReceiver usbOffReceiver = new BroadcastReceiver() {
         public void onReceive(Context c, Intent i) {
+            MusicPicker.invalidateCache();
             h.postDelayed(new Runnable() { public void run() { checkAaGone(true); } }, 1500);
         }
     };
@@ -12806,6 +12821,30 @@ public class Main extends Activity {
     /** El selector de videos abierto (para los ganchos de prueba). */
     private VideoPicker videoPicker;
 
+    /** Selector de carpetas y pistas MP3/audio integrado (memoria interna y USB). */
+    private void pickMusic() {
+        final AlertDialog[] dd = new AlertDialog[1];
+        final MusicPicker mp = new MusicPicker(this, LocalMusic.currentPath(), new MusicPicker.Cb() {
+            public void chosen(File folder, java.util.List<File> tracks, int index) {
+                if (!tracks.isEmpty() && index >= 0) {
+                    LocalMusic.playList(Main.this, folder, tracks, index);
+                }
+                try { if (dd[0] != null) dd[0].dismiss(); } catch (Throwable ignored) { }
+            }
+        });
+        dd[0] = new TB(this, dlg()).wide().setTitle("Elegir música").setView(mp).setNegativeButton("Cancelar", null).show();
+        dd[0].setOnDismissListener(new DialogInterface.OnDismissListener() {
+            public void onDismiss(DialogInterface d) { mp.stop(); }
+        });
+        dd[0].setOnKeyListener(new DialogInterface.OnKeyListener() {
+            public boolean onKey(DialogInterface d, int code, android.view.KeyEvent e) {
+                if (code != android.view.KeyEvent.KEYCODE_BACK) return false;
+                if (e.getAction() == android.view.KeyEvent.ACTION_UP && !mp.up()) d.dismiss();
+                return true;
+            }
+        });
+    }
+
     /**
      * En movimiento, «Sí, seguir viendo»: aviso de cuidado al manejar. Solo si lo confirma se ve el video (hasta que el
      * carro se detenga); la decisión queda en manos del conductor, avisado.
@@ -12932,6 +12971,9 @@ public class Main extends Activity {
         LinearLayout ma = section(body, "App de música");
         row(ma, "App de música preferida", "Se abre al tocar el reproductor del inicio", autoLabel("music_app", MUSIC_PKGS, "Toca para elegir"),
             new Runnable() { public void run() { pickFor("music_app", "Música"); } });
+        row(ma, "Elegir música (USB / memoria)", "Reproduce MP3 y audio local directamente en el launcher",
+            LocalMusic.isPlaying() ? LocalMusic.currentTitle() : null,
+            new Runnable() { public void run() { pickMusic(); } });
         LinearLayout c = section(body, "Pista en reproducción");
         row(c, "Carátula de Android Auto", "Lee la notificación de Open Headunit (accesibilidad)", NotifArt.running ? "Activada" : "Desactivada",
             new Runnable() { public void run() { openAccessibility(); } });
@@ -14230,6 +14272,7 @@ public class Main extends Activity {
         List<String[]> extra = new ArrayList<String[]>();
         extra.add(new String[]{"auto", "↺  Automático (por defecto)", "restart_alt"});
         if ("nav_app".equals(key)) extra.add(new String[]{"internal", "★  En el mapa de StradaOS (integrada)", "navigation"});
+        if ("music_app".equals(key)) extra.add(new String[]{"internal", "★  Reproductor MP3 de StradaOS (integrado)", "music_note"});
         String[] pin = "nav_app".equals(key) ? NAV_PKGS : "music_app".equals(key) ? MUSIC_PKGS : null;
         pickApp("¿Qué app abre «" + name + "»?", extra, pin, true, new TargetCb() { public void on(String target) {
             if ("auto".equals(target)) {
@@ -14237,7 +14280,12 @@ public class Main extends Activity {
                 toast("Restablecido");
             } else if ("internal".equals(target)) {
                 prefs.edit().putString(key, "internal").apply();
-                toast("Guardado: Navegación en el mapa");
+                if ("music_app".equals(key)) {
+                    MusicPicker.prewarm(Main.this);
+                    toast("Guardado: Reproductor MP3 integrado");
+                } else {
+                    toast("Guardado: Navegación en el mapa");
+                }
             } else {
                 String c = target.substring(4);
                 prefs.edit().putString(key, c).apply();

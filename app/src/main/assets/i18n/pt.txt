@@ -2034,3 +2034,19 @@ Debajo del carro, como en Waze. Con el mapa sin conexión sale del archivo .map;
 Mapa en 3D (inclinado) y nombre de la calle	Mapa em 3D (inclinado) e nome da rua
 nombre de la calle desde el mapa sin conexión	nome da rua do mapa offline
 nombre de la calle por internet (Photon)	nome da rua pela internet (Photon)
+
+Elegir música	Escolher música
+Elegir música (USB / memoria)	Escolher música (USB / memória)
+Reproduce MP3 y audio local directamente en el launcher	Reproduz MP3 e áudio local diretamente no launcher
+Reproductor MP3 integrado	Reprodutor MP3 integrado
+★  Reproductor MP3 de StradaOS (integrado)	★  Reprodutor MP3 do StradaOS (integrado)
+Guardado: Reproductor MP3 integrado	Salvo: Reprodutor MP3 integrado
+Música MP3	Música MP3
+Buscando música…	Procurando músicas…
+No hay música en esta carpeta	Não há músicas nesta pasta
+Sin música	Sem músicas
+canciones	músicas
+Aleatorio	Aleatório
+Repetir 1	Repetir 1
+Repetir carpeta	Repetir pasta
+Tocar carpeta	Tocar pasta

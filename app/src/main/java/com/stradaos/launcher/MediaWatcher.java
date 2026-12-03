@@ -68,7 +68,9 @@ public class MediaWatcher {
         all.clear();
         allCb.clear();
         if (list == null) return;
+        String self = ctx.getPackageName();
         for (final MediaController m : list) {
+            if (self.equals(m.getPackageName())) continue;
             MediaController.Callback c = new MediaController.Callback() {
                 public void onPlaybackStateChanged(PlaybackState st) {
                     // otra app empezó a sonar y la que se muestra no: pasar a la que suena
@@ -98,11 +100,13 @@ public class MediaWatcher {
         watchAll(list);
         MediaController best = null;
         if (list != null) {
-            for (MediaController m : list) if (playing(m)) { best = m; break; }
+            String self = ctx.getPackageName();
+            for (MediaController m : list) if (!self.equals(m.getPackageName()) && playing(m)) { best = m; break; }
             // nada suena: se mantiene la que se mostraba si sigue activa; si no, la primera de la lista
             if (best == null && current != null)
-                for (MediaController m : list) if (m.getSessionToken().equals(current.getSessionToken())) { best = m; break; }
-            if (best == null && !list.isEmpty()) best = list.get(0);
+                for (MediaController m : list) if (!self.equals(m.getPackageName()) && m.getSessionToken().equals(current.getSessionToken())) { best = m; break; }
+            if (best == null)
+                for (MediaController m : list) if (!self.equals(m.getPackageName())) { best = m; break; }
         }
         switchTo(best);
     }
