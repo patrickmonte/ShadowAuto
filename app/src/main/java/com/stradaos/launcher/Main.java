@@ -8576,12 +8576,24 @@ public class Main extends Activity {
     /** App de navegación elegida; si se elige integrada en el mapa, abre búsqueda/menú interno. */
     private void openNavApp() {
         String navPref = prefs.getString("nav_app", null);
+        if ("split".equals(navPref)) {
+            openSplitDrive();
+            return;
+        }
         if (prefs.getBoolean("map_live", true) && "internal".equals(navPref)) {
             if (Nav.active != null) openNavMenu();
             else openNavSearch();
             return;
         }
         openExternalNavApp();
+    }
+
+    /** Abre o Modo Tela Dividida (Waze + Música em fonte gigante, Android 7–9+). */
+    private void openSplitDrive() {
+        Intent i = new Intent(this, SplitMusicActivity.class);
+        i.putExtra("launch_nav", true);
+        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        try { startActivity(i); } catch (Throwable ignored) { }
     }
 
     private void openExternalNavApp() {
@@ -9250,6 +9262,9 @@ public class Main extends Activity {
         String c = prefs.getString(key, null);
         if ("nav_app".equals(key) && "internal".equals(c)) {
             return I18n.t("En el mapa de StradaOS");
+        }
+        if ("nav_app".equals(key) && "split".equals(c)) {
+            return I18n.t("Tela dividida (Waze + Música)");
         }
         if ("music_app".equals(key) && "internal".equals(c)) {
             return I18n.t("Reproductor MP3 integrado");
@@ -12515,6 +12530,8 @@ public class Main extends Activity {
         }});
         row(nv, "App de navegación preferida", "Se abre con el botón del mapa (Waze, Maps, OsmAnd… o integrada en el mapa)", autoLabel("nav_app", NAV_PKGS, "Toca para elegir"),
             new Runnable() { public void run() { pickFor("nav_app", "Navegación"); } });
+        row(nv, "Modo Tela Dividida (Waze + Música)", "Abre o player em fonte gigante preparado para dividir a tela com o Waze", null,
+            new Runnable() { public void run() { openSplitDrive(); } });
         final boolean navIn = "internal".equals(prefs.getString("nav_app", null));
         if (navIn) {
             toggle(nv, "Voz de navegación", "Indicaciones paso a paso habladas durante el recorrido", prefs.getBoolean("nav_voice", true), new IntCb() { public void on(int i) {
@@ -12974,6 +12991,8 @@ public class Main extends Activity {
         row(ma, "Elegir música (USB / memoria)", "Reproduce MP3 y audio local directamente en el launcher",
             LocalMusic.isPlaying() ? LocalMusic.currentTitle() : null,
             new Runnable() { public void run() { pickMusic(); } });
+        row(ma, "Modo Tela Dividida (Waze + Música)", "Fonte gigante e alto contraste para MP3, Spotify e Amazon Music ao lado do Waze", null,
+            new Runnable() { public void run() { openSplitDrive(); } });
         LinearLayout c = section(body, "Pista en reproducción");
         row(c, "Carátula de Android Auto", "Lee la notificación de Open Headunit (accesibilidad)", NotifArt.running ? "Activada" : "Desactivada",
             new Runnable() { public void run() { openAccessibility(); } });
@@ -14271,13 +14290,19 @@ public class Main extends Activity {
     private void pickFor(final String key, String name, final Runnable after) {
         List<String[]> extra = new ArrayList<String[]>();
         extra.add(new String[]{"auto", "↺  Automático (por defecto)", "restart_alt"});
-        if ("nav_app".equals(key)) extra.add(new String[]{"internal", "★  En el mapa de StradaOS (integrada)", "navigation"});
+        if ("nav_app".equals(key)) {
+            extra.add(new String[]{"internal", "★  En el mapa de StradaOS (integrada)", "navigation"});
+            extra.add(new String[]{"split", "★  Tela dividida (Waze + Música)", "navigation"});
+        }
         if ("music_app".equals(key)) extra.add(new String[]{"internal", "★  Reproductor MP3 de StradaOS (integrado)", "music_note"});
         String[] pin = "nav_app".equals(key) ? NAV_PKGS : "music_app".equals(key) ? MUSIC_PKGS : null;
         pickApp("¿Qué app abre «" + name + "»?", extra, pin, true, new TargetCb() { public void on(String target) {
             if ("auto".equals(target)) {
                 prefs.edit().remove(key).apply();
                 toast("Restablecido");
+            } else if ("split".equals(target)) {
+                prefs.edit().putString(key, "split").apply();
+                toast("Guardado: Tela dividida (Waze + Música)");
             } else if ("internal".equals(target)) {
                 prefs.edit().putString(key, "internal").apply();
                 if ("music_app".equals(key)) {

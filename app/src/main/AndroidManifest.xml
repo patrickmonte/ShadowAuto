@@ -53,6 +53,11 @@
         <activity android:name="com.stradaos.launcher.ObdActivity" android:label="@string/obd_label"
             android:excludeFromRecents="true" android:screenOrientation="unspecified"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"/>
+        <activity android:name="com.stradaos.launcher.SplitMusicActivity" android:label="Modo Direção · Música"
+            android:resizeableActivity="true" android:supportsPictureInPicture="false"
+            android:launchMode="singleTask" android:screenOrientation="unspecified"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar"/>
         <service android:name="com.stradaos.launcher.ObdService" android:exported="false"/>
         <service android:name="com.stradaos.launcher.LocalMusicService" android:exported="false"/>
         <receiver android:name="com.stradaos.launcher.BootReceiver" android:exported="true">
